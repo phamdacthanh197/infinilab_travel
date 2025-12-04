@@ -1,0 +1,20 @@
+{
+    "common": {
+        "login": "Đăng nhập",
+        "signup": "Đăng ký",
+        "welcome": "Chào mừng"
+    },
+    "auth": {
+        "email": "Email",
+        "password": "Mật khẩu",
+        "forgotPassword": "Quên mật khẩu?",
+        "rememberMe": "Ghi nhớ tôi"
+    },
+    "HomePage": {
+        "title": "Chào mừng đến với trang chủ!",
+        "about": "Đi đến trang về chúng tôi"
+    },
+    "LocaleSwitcher": {
+        "locale": "{locale, select, vi {🇻🇳 Tiếng Việt} en {🇺🇸 English} other {Không xác định}}"
+    }
+}
