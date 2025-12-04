@@ -4,6 +4,9 @@ import { useTheme } from '@mui/material/styles'
 // Third-party Imports
 import PerfectScrollbar from 'react-perfect-scrollbar'
 
+// i18n Imports
+import { useTranslations } from 'next-intl'
+
 // Type Imports
 import type { VerticalMenuContextProps } from '@menu/components/vertical-menu/Menu'
 
@@ -41,6 +44,7 @@ const VerticalMenu = ({ scrollMenu }: Props) => {
   // Hooks
   const theme = useTheme()
   const verticalNavOptions = useVerticalNav()
+  const tNavigation = useTranslations('navigation')
 
   // Vars
   const { isBreakpointReached, transitionDuration } = verticalNavOptions
@@ -68,7 +72,7 @@ const VerticalMenu = ({ scrollMenu }: Props) => {
         renderExpandedMenuItemIcon={{ icon: <i className='tabler-circle text-xs' /> }}
         menuSectionStyles={menuSectionStyles(verticalNavOptions, theme)}
       >
-        <GenerateVerticalMenu menuData={verticalMenuData()} />
+        <GenerateVerticalMenu menuData={verticalMenuData(tNavigation)} />
       </Menu>
     </ScrollWrapper>
   )

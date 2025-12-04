@@ -16,5 +16,21 @@
     },
     "LocaleSwitcher": {
         "locale": "{locale, select, vi {🇻🇳 Tiếng Việt} en {🇺🇸 English} other {Không xác định}}"
+    },
+    "navigation": {
+        "quan_ly_danh_muc": "Quản lý danh mục",
+        "dia_diem_du_lich": "Địa điểm du lịch",
+        "dia_diem_luu_tru": "Địa điểm lưu trú",
+        "nha_hang_quan_an": "Nhà hàng quán ăn",
+        "san_pham_ocop": "Sản phẩm OCOP",
+        "quan_ly_tin_tuc": "Quản lý tin tức",
+        "bai_viet_chia_se": "Bài viết Chia sẻ",
+        "le_hoi_su_kien": "Lễ hội & Sự kiện",
+        "tin_tuc": "Tin tức",
+        "quan_ly_nguoi_dung": "Quản lý người dùng",
+        "quan_ly_tai_khoan_quan_tri": "Quản lý tài khoản quản trị",
+        "quan_ly_phan_hoi": "Quản lý phản hồi",
+        "bao_cao": "Báo cáo",
+        "cai_dat": "Cài đặt"
     }
 }

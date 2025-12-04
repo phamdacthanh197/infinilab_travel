@@ -16,5 +16,21 @@
     },
     "LocaleSwitcher": {
         "locale": "{locale, select, vi {🇻🇳 Tiếng Việt} en {🇺🇸 English} other {Unknown}}"
+    },
+    "navigation": {
+        "quan_ly_danh_muc": "Category Management",
+        "dia_diem_du_lich": "Tourist Locations",
+        "dia_diem_luu_tru": "Accommodations",
+        "nha_hang_quan_an": "Restaurants & Eateries",
+        "san_pham_ocop": "OCOP Products",
+        "quan_ly_tin_tuc": "News Management",
+        "bai_viet_chia_se": "Shared Posts",
+        "le_hoi_su_kien": "Festivals & Events",
+        "tin_tuc": "News",
+        "quan_ly_nguoi_dung": "User Management",
+        "quan_ly_tai_khoan_quan_tri": "Admin Management",   
+        "quan_ly_phan_hoi": "Feedback Management",
+        "bao_cao": "Reports",
+        "cai_dat": "Settings"
     }
 }
