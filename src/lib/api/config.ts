@@ -1,3 +1,4 @@
+import { QueryClient } from '@tanstack/react-query';
 import type { AxiosError, AxiosInstance, InternalAxiosRequestConfig } from 'axios';
 import axios from 'axios';
 import { getSession, signOut } from 'next-auth/react';
@@ -100,6 +101,15 @@ axiosInstance.interceptors.response.use(
 
         return Promise.reject(error);
     }
+
 );
+export const queryClient = new QueryClient({
+    defaultOptions: {
+      queries: {
+        retry: 1,
+        refetchOnWindowFocus: false,
+      },
+    },
+  });
 
 export default axiosInstance; 

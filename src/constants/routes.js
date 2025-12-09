@@ -3,7 +3,7 @@ export const ROUTES = {
     DASHBOARD: '/dashboard',
   
     CATEGORY: {
-      TOURISM: '/category/tourism',          
+      TOURISM: '/category/tourism', 
       ACCOMMODATION: '/category/accommodation',
       RESTAURANT: '/category/restaurant',    
       OCOP: '/category/ocop',               
