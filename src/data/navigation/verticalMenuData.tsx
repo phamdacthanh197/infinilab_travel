@@ -1,44 +1,111 @@
 // Type Imports
 import type { VerticalMenuDataType } from '@/types/menuTypes'
+import { useTranslations } from 'next-intl'
+import { ROUTES } from '@/constants/routes';
 
-const verticalMenuData = (): VerticalMenuDataType[] => [
-  {
-    label: 'Thống kê',
-    href: '/dashboard',
-    icon: 'tabler-layout-grid'
-  },
-  {
-    label: 'Chức năng quản lý',
-    isSection: true,
-    children: [
-      {
-        label: 'Quản lý tổ chức',
-        href: '/organization',
-        icon: 'tabler-sitemap'
-      },
-      {
-        label: 'Gói dịch vụ',
-        href: '/package',
-        icon: 'tabler-bookmark'
-      }
-    ]
-  },
-  {
-    label: 'Hỗ trợ',
-    isSection: true,
-    children: [
-      {
-        label: 'Cài đặt',
-        href: '/setting',
-        icon: 'tabler-settings'
-      },
-      {
-        label: 'Hỗ trợ',
-        href: '/support',
-        icon: 'tabler-headset'
-      }
-    ]
-  }
-]
+
+const getNavigationTranslations = (t: ReturnType<typeof useTranslations>) => {
+  return {    
+    quan_ly_danh_muc: t('quan_ly_danh_muc'),
+    dia_diem_du_lich: t('dia_diem_du_lich'),
+    dia_diem_luu_tru: t('dia_diem_luu_tru'),
+    nha_hang_quan_an: t('nha_hang_quan_an'),
+    san_pham_ocop: t('san_pham_ocop'),
+    
+    quan_ly_tin_tuc: t('quan_ly_tin_tuc'),
+    bai_viet_chia_se: t('bai_viet_chia_se'),
+    le_hoi_su_kien: t('le_hoi_su_kien'),
+    tin_tuc: t('tin_tuc'),
+    quan_ly_nguoi_dung: t('quan_ly_nguoi_dung'),
+    quan_ly_tai_khoan_quan_tri: t('quan_ly_tai_khoan_quan_tri'),
+    quan_ly_phan_hoi: t('quan_ly_phan_hoi'),
+    bao_cao: t('bao_cao'),
+    cai_dat: t('cai_dat'),
+  };
+};
+
+const verticalMenuData = (t: ReturnType<typeof useTranslations>): VerticalMenuDataType[] => {
+  const translations = getNavigationTranslations(t)
+
+  return [
+    {
+      label: 'Thống kê', 
+      href: '/dashboard',
+      icon: 'tabler-layout-grid'
+    },
+
+    {
+      label: translations.quan_ly_danh_muc,
+      icon: 'tabler-list',
+      children: [
+        {
+          label: translations.dia_diem_du_lich,
+          href: ROUTES.CATEGORY.TOURISM
+        },
+        {
+          label: translations.dia_diem_luu_tru,
+          href: ROUTES.CATEGORY.ACCOMMODATION
+        },
+        {
+          label: translations.nha_hang_quan_an,
+          href: ROUTES.CATEGORY.RESTAURANT
+        },
+        {
+          label: translations.san_pham_ocop,
+          href: ROUTES.CATEGORY.OCOP
+        }
+      ]
+    },
+
+    {
+      label: translations.quan_ly_tin_tuc,
+      icon: 'tabler-news',
+      children: [
+        {
+          label: translations.bai_viet_chia_se,
+          href: ROUTES.NEWS.SHARED
+        },
+        {
+          label: translations.le_hoi_su_kien,
+          href: ROUTES.NEWS.EVENTS
+        },
+        {
+          label: translations.tin_tuc,
+          href: ROUTES.NEWS.GENERAL
+        }
+      ]
+    },
+
+    {
+      label: translations.quan_ly_nguoi_dung,
+      href: ROUTES.USER_MANAGEMENT,
+      icon: 'tabler-users'
+    },
+
+    {
+      label: translations.quan_ly_tai_khoan_quan_tri,
+      href: ROUTES.ADMIN_ACCOUNTS,
+      icon: 'tabler-user-shield'
+    },
+
+    {
+      label: translations.quan_ly_phan_hoi,
+      href: ROUTES.FEEDBACKS,
+      icon: 'tabler-message-circle'
+    },
+
+    {
+      label: translations.bao_cao,
+      href: ROUTES.REPORTS,
+      icon: 'tabler-chart-pie'
+    },
+
+    {
+      label: translations.cai_dat,
+      href: ROUTES.SETTINGS,
+      icon: 'tabler-settings'
+    },
+  ];
+};
 
 export default verticalMenuData

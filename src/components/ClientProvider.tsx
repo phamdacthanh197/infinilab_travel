@@ -8,10 +8,12 @@ import { SnackbarProvider } from 'notistack'
 import { DialogsProvider } from '@toolpad/core/useDialogs';
 
 import type { ChildrenType } from '@/@core/types';
+import { QueryProvider } from '@/providers/query-provider';
 
 const ClientProviders = ({ children }: ChildrenType) => {
 
   return (
+    <QueryProvider>
     <SessionProvider>
       <ConfirmProvider defaultOptions={{
         buttonOrder: ['confirm', 'cancel'],
@@ -54,6 +56,7 @@ const ClientProviders = ({ children }: ChildrenType) => {
         </SnackbarProvider>
       </ConfirmProvider>
     </SessionProvider>
+    </QueryProvider>
   )
 }
 

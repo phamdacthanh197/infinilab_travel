@@ -1,0 +1,320 @@
+'use client';
+
+import { useMemo, useState } from 'react';
+
+import {
+  Box,
+  Button,
+  IconButton,
+  InputAdornment,
+  MenuItem,
+  Paper,
+  Switch,
+  TableCell,
+  TableRow,
+  Tooltip,
+  Typography,
+} from '@mui/material';
+
+import { useDialogs } from '@toolpad/core/useDialogs';
+
+import { useTranslations } from 'next-intl';
+
+import ContentHeader from '@/components/share/ContentHeader';
+import ContentPagination from '@/components/share/ContentPagination';
+import type { Column } from '@/components/share/ContentTable';
+import ContentTable from '@/components/share/ContentTable';
+import { useAppActions } from '@/utils/use-app-actions';
+import CustomTextField from '@core/components/mui/TextField';
+import TouristDestinationForm from './_form';
+import { useActions } from './action';
+
+// API
+import CustomIconButton from '@/@core/components/mui/IconButton';
+import ChipStatus from '@/components/share/ChipStatus';
+import { StatsSummary } from '@/components/share/StatsSummary';
+import { usePagination } from '@/hooks/common/pagination';
+import { useTouristDestinations } from '@/hooks/category/tourism/tourist-destination';
+import type { TouristDestinationDto } from '@/lib/api/services/category/tourism/tourist-destination.service';
+import type { TouristDestinationListQueryParams } from '@/lib/api/services/category/tourism/tourist-destination.service';
+import DateTime from '@/utils/date-time';
+import { Link as NextLink } from '@/i18n/navigation';
+
+type Row = TouristDestinationDto;
+
+export default function Page() {
+  const dialogs = useDialogs();
+  const { showNotification } = useAppActions();
+  const { handleDelete, handleSuspend, handleActivate, loading: actionLoading } = useActions();
+
+  // State for pagination and filtering
+  const { page, rowsPerPage, searchTerm, debouncedSearchTerm, setPage, setRowsPerPage, setSearchTerm } =
+    usePagination();
+
+  const [statusFilter, setStatusFilter] = useState<'active' | 'inactive' | 'pending' | 'all'>('all');
+
+  const params: TouristDestinationListQueryParams = {
+    page: page + 1, // API uses 1-based pagination
+    perPage: rowsPerPage,
+    search: debouncedSearchTerm || undefined,
+    status: statusFilter === 'all' ? undefined : statusFilter,
+  };
+
+  const { data, isFetching: loadingTable, refetch } = useTouristDestinations(params);
+
+  const totalEntries = data?._metadata?.pagination?.total ?? 0;
+  const responsePage = data?._metadata?.pagination?.page ?? 0;
+  const tableData = data?.data ?? [];
+
+  // Calculate stats from all data
+  const statsData = useMemo(() => {
+    if (typeof window === 'undefined') {
+      return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 };
+    }
+
+    try {
+      const stored = sessionStorage.getItem('tourist_destinations');
+      if (!stored) {
+        return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 };
+      }
+
+      const allData: TouristDestinationDto[] = JSON.parse(stored);
+      const thirtyDaysAgo = new Date();
+      thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+
+      return {
+        total: allData.length,
+        totalNew: allData.filter(
+          item => item.createdAt && new Date(item.createdAt) >= thirtyDaysAgo
+        ).length,
+        totalActive: allData.filter(item => item.status === 'active').length,
+        totalInactive: allData.filter(item => item.status === 'inactive' || item.status === 'pending').length,
+      };
+    } catch (error) {
+      return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 };
+    }
+  }, [data]); // Recalculate when data changes
+
+  const openAddDialog = (isEdit: boolean, data?: Row) => {
+    dialogs.open(TouristDestinationForm, {
+      onSubmit: (success: boolean) => {
+        if (success) {
+          showNotification({
+            message: isEdit ? t('cap_nhat_thanh_cong') : t('tao_moi_thanh_cong'),
+            title: t('thanh_cong'),
+          });
+          
+        }
+      },
+      data,
+      isEdit,
+    });
+  };
+
+  const handleDeleteItem = async (data: Row) => {
+    await handleDelete(data.id);
+  };
+
+  const handleToggleItemStatus = async (data: Row) => {
+    const isActive = data.status === 'active';
+
+    let success = false;
+
+    if (isActive) {
+      success = await handleSuspend(data.id);
+    } else {
+      success = await handleActivate(data.id);
+    }
+
+    if (success) {
+      refetch();
+    }
+  };
+
+  const t = useTranslations('touristDestinations');
+
+  const stats = useMemo(() => {
+    return [
+      {
+        value: statsData.total,
+        label: t('dia_diem_du_lich'),
+        iconBg: '#F3F4F6',
+        iconColor: 'text-gray-900',
+        icon: 'tabler-map-pin',
+        showDivider: true,
+      },
+      {
+        value: statsData.totalNew,
+        label: t('moi_30_ngay_gan_nhat'),
+        iconBg: '#DBEAFF',
+        iconColor: 'text-blue-600',
+        icon: 'tabler-map-pin',
+      },
+      {
+        value: statsData.totalActive,
+        label: t('dang_hoat_dong'),
+        iconBg: '#D1FAE5',
+        iconColor: 'text-green-600',
+        icon: 'tabler-map-pin',
+      },
+      {
+        value: statsData.totalInactive,
+        label: t('chua_duyet'),
+        iconBg: '#FEE2E2',
+        iconColor: 'text-red-600',
+        icon: 'tabler-map-pin',
+      },
+    ];
+  }, [statsData, t]);
+
+  const columns: Column[] = [
+    { width: 60, align: 'center', label: t('stt') },
+    { width: 220, label: t('dia_diem') },
+    { label: t('ngay_dang') },
+    { label: t('trang_thai') },
+    { width: 140, label: '' },
+  ];
+
+  const renderRow = (row: Row, idx: number) => {
+    const isActive = row.status === 'active';
+    const globalIndex = (responsePage - 1) * rowsPerPage + idx + 1;
+
+    return (
+      <TableRow key={row.id} hover sx={{ height: 50 }}>
+        <TableCell align="center">{globalIndex}</TableCell>
+        <TableCell>
+          <Typography className="w-[220px] truncate" color="text.primary" variant="body1">
+            {row.name}
+          </Typography>
+        </TableCell>
+        <TableCell>{DateTime.format(row.createdAt)}</TableCell>
+        <TableCell>
+          
+          <ChipStatus status={row.status} />
+        </TableCell>
+        <TableCell>
+          <Box display="flex" gap={1}>
+            <Tooltip placement="top" title={isActive ? t('khoa') : t('mo_khoa')}>
+              <Switch
+                checked={isActive}
+                onChange={() => handleToggleItemStatus(row)}
+                disabled={actionLoading.activating || actionLoading.suspending}
+              />
+            </Tooltip>
+            <Tooltip placement="top" title={t('sua')}>
+              <IconButton component={NextLink}
+             href={`/category/tourism/update/${row.id}`}>
+                <i className="tabler-edit" />
+              </IconButton>
+            </Tooltip>
+            <Tooltip placement="top" title={t('xoa')}>
+              <IconButton onClick={() => handleDeleteItem(row)} loading={actionLoading.deleting}>
+                <i className="tabler-trash" />
+              </IconButton>
+            </Tooltip>
+          </Box>
+        </TableCell>
+      </TableRow>
+    );
+  };
+
+  const handleSearch = (value: string) => {
+    setSearchTerm(value);
+    setPage(0); // Reset to first page when searching
+  };
+
+  const handleStatusFilterChange = (value: 'active' | 'inactive' | 'pending' | 'all') => {
+    setStatusFilter(value);
+    setPage(0); // Reset to first page when filtering
+  };
+
+  const headerLeft = (
+    <Box display="flex" gap={2}>
+      <CustomTextField
+        slotProps={{
+          input: {
+            startAdornment: (
+              <InputAdornment position="start">
+                <i className="tabler-search" />
+              </InputAdornment>
+            ),
+          },
+        }}
+        placeholder={t('tim_kiem')}
+        sx={{ minWidth: 300 }}
+        value={searchTerm}
+        onChange={e => handleSearch(e.target.value)}
+      />
+      <CustomTextField
+        select
+        value={statusFilter}
+        onChange={e => handleStatusFilterChange(e.target.value as 'active' | 'inactive' | 'pending' | 'all')}
+        sx={{ minWidth: 160 }}
+      >
+        <MenuItem value="all">{t('tat_ca_trang_thai')}</MenuItem>
+        <MenuItem value="active">{t('hoat_dong')}</MenuItem>
+        <MenuItem value="pending">{t('chua_duyet')}</MenuItem>
+        <MenuItem value="inactive">Tạm dừng</MenuItem>
+      </CustomTextField>
+    </Box>
+  );
+
+  const headerRight = (
+    <>
+      <Tooltip placement="top" title={t('them')}>
+        <CustomIconButton
+          component={NextLink}
+          href="/category/tourism/created"
+          variant="contained"
+          className="flex md:hidden"
+          color="primary"
+        >
+          <i className="tabler-plus" />
+        </CustomIconButton>
+      </Tooltip>
+      <Button
+        component={NextLink}
+        href="/category/tourism/created"
+        variant="contained"
+        startIcon={<i className="tabler-plus" />}
+        color="primary"
+        className="hidden md:flex"
+        sx={{ width: 175, height: 40 }}
+      >
+        {t('them')}
+      </Button>
+    </>
+  );
+
+  return (
+    <Box display="flex" flexDirection="column" gap={6} flex={1}>
+      <StatsSummary stats={stats} />
+
+      <Paper className="flex flex-col flex-1 p-0 common-paper" elevation={0}>
+        <Box p={6} pb={0}>
+          <ContentHeader title={t('danh_sach_dia_diem_du_lich')} left={headerLeft} right={headerRight} />
+        </Box>
+        <Box flex={1} display="flex" flexDirection="column">
+          <ContentTable
+            columns={columns}
+            rows={tableData ?? []}
+            loading={loadingTable}
+            renderRow={renderRow}
+            emptyText={t('chua_co_du_lieu')}
+            calcheight={400}
+          />
+          <ContentPagination
+            page={page}
+            rowsPerPage={rowsPerPage}
+            count={totalEntries}
+            onPageChange={newPage => setPage(newPage)}
+            onRowsPerPageChange={e => {
+              setRowsPerPage(parseInt(e.target.value, 10));
+              setPage(0);
+            }}
+          />
+        </Box>
+      </Paper>
+    </Box>
+  );
+}
