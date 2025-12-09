@@ -1,7 +1,4 @@
-// React Imports
-import type { SVGAttributes } from 'react'
-
-const Logo = (props: SVGAttributes<SVGElement>) => {
+const Logo = () => {
   return (
     <svg width="127" height="32" viewBox="0 0 127 32" fill="none" xmlns="http://www.w3.org/2000/svg">
       <g clipPath="url(#clip0_2289_30850)">

@@ -1,6 +1,5 @@
 import { BaseApiService } from '../../base.service'
-import type { ResponseDto, ResponsePagingDto, RequestConfig } from '../../../types/common'
-import type { PaginationRequest } from '../../../types/common'
+import type { ResponseDto, ResponsePagingDto, PaginationRequest } from '../../../types/common'
 import { touristDestinationMockService } from '@/lib/mock/tourist-destination.mock'
 
 /**
@@ -61,8 +60,7 @@ export class TouristDestinationService extends BaseApiService {
    * Get all tourist destinations with pagination
    */
   list = async (
-    params?: TouristDestinationListQueryParams,
-    config?: RequestConfig
+    params?: TouristDestinationListQueryParams
   ): Promise<ResponsePagingDto<TouristDestinationDto>> => {
     // Use mock service for now
     return touristDestinationMockService.list(params)
@@ -72,8 +70,7 @@ export class TouristDestinationService extends BaseApiService {
    * Get a single tourist destination by ID
    */
   getById = async (
-    id: string,
-    config?: RequestConfig
+    id: string
   ): Promise<ResponseDto<TouristDestinationDto>> => {
     // Use mock service for now
     return touristDestinationMockService.getById(id)
@@ -83,8 +80,7 @@ export class TouristDestinationService extends BaseApiService {
    * Create a new tourist destination
    */
   create = async (
-    data: TouristDestinationCreateRequestDto,
-    config?: RequestConfig
+    data: TouristDestinationCreateRequestDto
   ): Promise<ResponseDto<{ id: string }>> => {
     // Use mock service for now
     return touristDestinationMockService.create(data)
@@ -95,8 +91,7 @@ export class TouristDestinationService extends BaseApiService {
    */
   update = async (
     id: string,
-    data: TouristDestinationUpdateRequestDto,
-    config?: RequestConfig
+    data: TouristDestinationUpdateRequestDto
   ): Promise<ResponseDto<{ id: string }>> => {
     // Use mock service for now
     return touristDestinationMockService.update(id, data)
@@ -106,8 +101,7 @@ export class TouristDestinationService extends BaseApiService {
    * Delete a tourist destination
    */
   deleteById = async (
-    id: string,
-    config?: RequestConfig
+    id: string
   ): Promise<ResponseDto<{ id: string }>> => {
     // Use mock service for now
     return touristDestinationMockService.deleteById(id)
@@ -117,8 +111,7 @@ export class TouristDestinationService extends BaseApiService {
    * Activate a tourist destination
    */
   activate = async (
-    id: string,
-    config?: RequestConfig
+    id: string
   ): Promise<ResponseDto<{ id: string }>> => {
     // Use mock service for now
     return touristDestinationMockService.activate(id)
@@ -128,8 +121,7 @@ export class TouristDestinationService extends BaseApiService {
    * Suspend a tourist destination
    */
   suspend = async (
-    id: string,
-    config?: RequestConfig
+    id: string
   ): Promise<ResponseDto<{ id: string }>> => {
     // Use mock service for now
     return touristDestinationMockService.suspend(id)
@@ -137,4 +129,3 @@ export class TouristDestinationService extends BaseApiService {
 }
 
 export const touristDestinationService = new TouristDestinationService()
-

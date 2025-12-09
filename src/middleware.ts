@@ -22,7 +22,7 @@ const authMiddleware = withAuth(
     (req) => intlMiddleware(req),
     {
         callbacks: {
-            authorized: ({ token }) => true
+            authorized: () => true
         },
         pages: {
             signIn: '/login'

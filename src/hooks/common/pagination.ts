@@ -1,4 +1,5 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState } from 'react'
+
 import { useDebounce } from 'react-use'
 
 export function usePagination() {
@@ -26,4 +27,3 @@ export function usePagination() {
     setSearchTerm,
   }
 }
-

@@ -16,7 +16,6 @@ import {
   Typography,
 } from '@mui/material';
 
-import { useDialogs } from '@toolpad/core/useDialogs';
 
 import { useTranslations } from 'next-intl';
 
@@ -24,9 +23,7 @@ import ContentHeader from '@/components/share/ContentHeader';
 import ContentPagination from '@/components/share/ContentPagination';
 import type { Column } from '@/components/share/ContentTable';
 import ContentTable from '@/components/share/ContentTable';
-import { useAppActions } from '@/utils/use-app-actions';
 import CustomTextField from '@core/components/mui/TextField';
-import TouristDestinationForm from './_form';
 import { useActions } from './action';
 
 // API
@@ -35,16 +32,13 @@ import ChipStatus from '@/components/share/ChipStatus';
 import { StatsSummary } from '@/components/share/StatsSummary';
 import { usePagination } from '@/hooks/common/pagination';
 import { useTouristDestinations } from '@/hooks/category/tourism/tourist-destination';
-import type { TouristDestinationDto } from '@/lib/api/services/category/tourism/tourist-destination.service';
-import type { TouristDestinationListQueryParams } from '@/lib/api/services/category/tourism/tourist-destination.service';
+import type { TouristDestinationDto , TouristDestinationListQueryParams } from '@/lib/api/services/category/tourism/tourist-destination.service';
 import DateTime from '@/utils/date-time';
 import { Link as NextLink } from '@/i18n/navigation';
 
 type Row = TouristDestinationDto;
 
 export default function Page() {
-  const dialogs = useDialogs();
-  const { showNotification } = useAppActions();
   const { handleDelete, handleSuspend, handleActivate, loading: actionLoading } = useActions();
 
   // State for pagination and filtering
@@ -74,12 +68,14 @@ export default function Page() {
 
     try {
       const stored = sessionStorage.getItem('tourist_destinations');
+
       if (!stored) {
         return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 };
       }
 
       const allData: TouristDestinationDto[] = JSON.parse(stored);
       const thirtyDaysAgo = new Date();
+
       thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
 
       return {
@@ -93,23 +89,7 @@ export default function Page() {
     } catch (error) {
       return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 };
     }
-  }, [data]); // Recalculate when data changes
-
-  const openAddDialog = (isEdit: boolean, data?: Row) => {
-    dialogs.open(TouristDestinationForm, {
-      onSubmit: (success: boolean) => {
-        if (success) {
-          showNotification({
-            message: isEdit ? t('cap_nhat_thanh_cong') : t('tao_moi_thanh_cong'),
-            title: t('thanh_cong'),
-          });
-          
-        }
-      },
-      data,
-      isEdit,
-    });
-  };
+  }, []);
 
   const handleDeleteItem = async (data: Row) => {
     await handleDelete(data.id);

@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo } from 'react'
 
+import { useParams } from 'next/navigation'
+
 import { Box, Button, Grid, MenuItem, Paper, Typography } from '@mui/material'
 
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -9,7 +11,6 @@ import { Controller, useForm } from 'react-hook-form'
 import * as z from 'zod'
 
 import { useTranslations } from 'next-intl'
-import { useParams } from 'next/navigation'
 
 import CustomTextField from '@core/components/mui/TextField'
 import ImageUploadField from '@/components/share/ImageUploadField'
@@ -52,7 +53,7 @@ export default function Page() {
   const id = params?.id as string
 
   const { showNotification } = useAppActions()
-  const { mutateAsync: updateDestination, isPending } = useUpdateTouristDestination()
+  const { mutateAsync: updateDestination } = useUpdateTouristDestination()
   const { mutateAsync: uploadImage } = useUpload()
   const { data: destinationRes, isFetching } = useTouristDestination(id)
 
@@ -60,12 +61,16 @@ export default function Page() {
 
   const provinceOptions = useMemo(() => {
     const uniqueProvinces = Array.from(new Set(initialMockData.map(item => item.province).filter(Boolean)))
-    return uniqueProvinces.map(prov => ({ value: prov, label: prov }))
+
+    
+return uniqueProvinces.map(prov => ({ value: prov, label: prov }))
   }, [])
 
   const wardOptions = useMemo(() => {
     const uniqueWards = Array.from(new Set(initialMockData.map(item => item.ward).filter(Boolean)))
-    return uniqueWards.map(ward => ({ value: ward, label: ward }))
+
+    
+return uniqueWards.map(ward => ({ value: ward, label: ward }))
   }, [])
 
   const {
@@ -93,6 +98,7 @@ export default function Page() {
   // hydrate data
   useEffect(() => {
     const detail = destinationRes?.data
+
     if (detail) {
       reset({
         topic: 'nghi-duong',
@@ -283,7 +289,8 @@ export default function Page() {
                             type: 'validate',
                             message: 'Định dạng ảnh không hợp lệ. Chỉ hỗ trợ jpg, png, webp',
                           })
-                          return
+                          
+return
                         }
 
                         clearErrors('image')
@@ -369,4 +376,3 @@ export default function Page() {
     </Box>
   )
 }
-

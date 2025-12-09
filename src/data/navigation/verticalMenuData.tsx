@@ -1,6 +1,7 @@
 // Type Imports
+import type { useTranslations } from 'next-intl'
+
 import type { VerticalMenuDataType } from '@/types/menuTypes'
-import { useTranslations } from 'next-intl'
 import { ROUTES } from '@/constants/routes';
 
 

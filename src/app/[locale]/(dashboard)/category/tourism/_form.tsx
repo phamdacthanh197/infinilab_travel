@@ -1,6 +1,8 @@
 'use client';
 
 // MUI Imports
+import { useCallback, useEffect } from 'react';
+
 import {
   Button,
   Dialog,
@@ -15,7 +17,6 @@ import {
 import type { DialogProps } from '@toolpad/core/useDialogs';
 
 // React
-import { useEffect } from 'react';
 
 // React Hook Form + Zod
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -68,7 +69,7 @@ const TouristDestinationForm = ({ open, onClose, payload }: DialogProps<FormProp
   const { mutateAsync: executeUpdate } = useUpdateTouristDestination();
 
   // Transform API data to form data
-  const getDefaultValues = (): FormValues => {
+  const getDefaultValues = useCallback((): FormValues => {
     if (payload?.data) {
       return {
         name: payload.data.name,
@@ -78,7 +79,7 @@ const TouristDestinationForm = ({ open, onClose, payload }: DialogProps<FormProp
     }
 
     return initialData;
-  };
+  }, [payload?.data]);
 
   // Set up form
   const formSchema = createFormSchema(t);
@@ -98,7 +99,7 @@ const TouristDestinationForm = ({ open, onClose, payload }: DialogProps<FormProp
   // Reset form when data changes
   useEffect(() => {
     reset(getDefaultValues());
-  }, [payload?.data, open, reset]);
+  }, [getDefaultValues, open, reset]);
 
   const { displayError } = useDisplayApiError(setError);
 

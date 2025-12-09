@@ -146,6 +146,9 @@ function ImageUploadField({
             onChange={handleFileChange}
             ref={fileInputRef}
           />
+          <Button variant="tonal" color="secondary" size="small" onClick={handleClearImage} disabled={!previewSrc}>
+            {t('xoa_anh')}
+          </Button>
           <Box sx={{ mt: 1 }}>
             <Typography variant="caption" color="text.secondary" display="block">
               {t('ti_le', { ratio: imageRatio })}

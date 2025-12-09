@@ -230,7 +230,7 @@ const OrganizationForm = ({ open, onClose, payload }: DialogProps<FormProps>) =>
                 shouldValidate: true
             })
         }
-    }, [setValue, username])
+    }, [domainState.isDirty, setValue, username])
 
     useEffect(() => {
         fetchPackages();

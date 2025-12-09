@@ -6,15 +6,11 @@ import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Grid from '@mui/material/Grid';
 import Typography from '@mui/material/Typography';
-import { useTranslations } from 'next-intl';
 
 // Third-party Imports
-import { useDialogs } from '@toolpad/core/useDialogs';
 import { useDropzone } from 'react-dropzone';
 
 import type { DocumentResponseDto } from '@/types/api';
-import { getMaterialIcon } from '@/utils/get-material-icon';
-import FormCopyUploadedFiles from '@/views/share/form-copy-uploaded-files';
 
 const ACCEPT = {
   'application/pdf': ['.pdf'],
@@ -35,10 +31,6 @@ type FileUploaderMultipleProps = {
 };
 
 const FileUploaderMultiple = ({ files, setFiles }: FileUploaderMultipleProps) => {
-  const dialogs = useDialogs();
-  const t = useTranslations('common');
-
-  // Hooks
   const { getRootProps, getInputProps } = useDropzone({
     accept: ACCEPT,
     onDrop: (acceptedFiles: File[]) => {
@@ -55,14 +47,14 @@ const FileUploaderMultiple = ({ files, setFiles }: FileUploaderMultipleProps) =>
   const fileList = (
     <Grid container spacing={3} mt={1}>
       {files.map((file: File | DocumentResponseDto) => {
-        const iconSrc = getMaterialIcon({ type: 'file', name: file.name } as any);
+        // const iconSrc = getMaterialIcon({ type: 'file', name: file.name } as any);
 
         return (
           <Grid key={file.name} size={{ xs: 12, sm: 6, md: 3, lg: 3, xl: 2 }}>
             <div className="border border-gray-200 rounded-xl bg-white min-h-[180px] flex flex-col overflow-hidden">
               {/* Card Header */}
               <div className="bg-gray-100 h-20 flex items-center justify-center relative min-h-[120px]">
-                <img src={`/images/documents/${iconSrc}`} alt={file.name} className="w-16 h-16 object-contain" />
+                {/* <img src={`/images/documents/${iconSrc}`} alt={file.name} className="w-16 h-16 object-contain" /> */}
                 <button
                   type="button"
                   onClick={() => handleRemoveFile(file)}
@@ -88,19 +80,20 @@ const FileUploaderMultiple = ({ files, setFiles }: FileUploaderMultipleProps) =>
   );
 
   const openAssignDocumentDialog = () => {
-    dialogs.open(FormCopyUploadedFiles, {
-      onSubmit: (docs: DocumentResponseDto[]) => {
-        setFiles(prev => {
-          // Create a Set of existing document IDs for efficient lookup
-          const existingIds = new Set(prev.filter(file => '_id' in file).map(file => file._id));
+    // dialogs.open(FormCopyUploadedFiles, {
 
-          // Filter out documents that already exist in the array
-          const newDocs = docs.filter(doc => !existingIds.has(doc._id));
+    //   onSubmit: (docs: DocumentResponseDto[]) => {
+    //     setFiles(prev => {
+    //       // Create a Set of existing document IDs for efficient lookup
+    //       const existingIds = new Set(prev.filter(file => '_id' in file).map(file => file._id));
 
-          return [...prev, ...newDocs];
-        });
-      },
-    });
+    //       // Filter out documents that already exist in the array
+    //       const newDocs = docs.filter(doc => !existingIds.has(doc._id));
+
+    //       return [...prev, ...newDocs];
+    //     });
+    //   },
+    // });
   };
 
   return (
@@ -122,10 +115,10 @@ const FileUploaderMultiple = ({ files, setFiles }: FileUploaderMultipleProps) =>
           <i className="tabler-upload" />
         </Avatar>
         <Typography variant="h5" fontWeight={700} mb={1}>
-          {t('keo_va_tha_tai_day')}
+          {/* {t('keo_va_tha_tai_day')} */}
         </Typography>
         <Typography color="text.secondary" fontSize={15} mb={1}>
-          {t('hoac')}
+          {/* {t('hoac')} */}
         </Typography>
         <Box display="flex" justifyContent="center" gap={2} mb={1}>
           <Button
@@ -137,21 +130,21 @@ const FileUploaderMultiple = ({ files, setFiles }: FileUploaderMultipleProps) =>
             }}
             size="small"
           >
-            {t('sao_chep_tu_du_lieu')}
+            {/* {t('sao_chep_tu_du_lieu')} */}
           </Button>
           <Button variant="tonal" color="primary" size="small">
-            {t('tai_len_tu_may_tinh')}
+            {/* {t('tai_len_tu_may_tinh')} */}
           </Button>
         </Box>
         <Typography color="text.secondary" fontSize={13}>
-          {t('dinh_dang_ho_tro')}
+          {/* {t('dinh_dang_ho_tro')} */}
         </Typography>
       </Box>
       {/* Danh sách file đã tải lên */}
       {files.length > 0 && (
         <Box>
           <Typography fontWeight={600} mb={2} fontSize={16}>
-            {t('cac_file_da_tai_len')}
+            {/* {t('cac_file_da_tai_len')} */}
           </Typography>
           {fileList}
         </Box>

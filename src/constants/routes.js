@@ -54,6 +54,8 @@ export const ROUTES = {
   export const getRouteWithLocale = (route, locale) => {
     // Đảm bảo route bắt đầu bằng /
     const cleanRoute = route.startsWith('/') ? route : `/${route}`;
-    return `/${locale}${cleanRoute}`;
+
+    
+return `/${locale}${cleanRoute}`;
   };
   

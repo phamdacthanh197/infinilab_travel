@@ -16,7 +16,9 @@ import useExtensions from './useExtensions';
 function fileListToImageFiles(fileList: FileList): File[] {
   return Array.from(fileList).filter(file => {
     const mimeType = (file.type || '').toLowerCase();
-    return mimeType.startsWith('image/');
+
+    
+return mimeType.startsWith('image/');
   });
 }
 
@@ -166,7 +168,8 @@ export default function Editor({
 
       if (pastedImageFiles.length > 0) {
         handleNewImageFiles(pastedImageFiles);
-        return true;
+        
+return true;
       }
 
       return false;

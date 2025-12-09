@@ -131,19 +131,14 @@ export const initialMockData: TouristDestinationDto[] = [
     updatedAt: '2025-10-25T00:00:00Z',
   },
 ]
-const getOverview = async (): Promise<ResponseDto<{ total: number, totalNew: number, totalActive: number, totalInactive: number }>> => {
-  return {
-    statusCode: 200,
-    message: 'Success',
-    data: { total: initialMockData.length, totalNew: initialMockData.length, totalActive: initialMockData.length, totalInactive: initialMockData.length },
-  }
-}
+
 // Helper functions for sessionStorage
 const getStorageData = (): TouristDestinationDto[] => {
   if (typeof window === 'undefined') return initialMockData
 
   try {
     const stored = sessionStorage.getItem(STORAGE_KEY)
+
     if (stored) {
       return JSON.parse(stored)
     }
@@ -153,7 +148,8 @@ const getStorageData = (): TouristDestinationDto[] => {
 
   // Initialize with mock data if empty
   setStorageData(initialMockData)
-  return initialMockData
+  
+return initialMockData
 }
 
 const setStorageData = (data: TouristDestinationDto[]): void => {
@@ -179,6 +175,7 @@ export const touristDestinationMockService = {
     // Apply search filter
     if (params?.search) {
       const searchLower = params.search.toLowerCase()
+
       data = data.filter(
         (item) =>
           item.name.toLowerCase().includes(searchLower) ||
@@ -200,7 +197,8 @@ export const touristDestinationMockService = {
 
         if (aValue < bValue) return params.orderDirection === 'asc' ? -1 : 1
         if (aValue > bValue) return params.orderDirection === 'asc' ? 1 : -1
-        return 0
+        
+return 0
       })
     }
 
@@ -253,6 +251,7 @@ export const touristDestinationMockService = {
 
     const storageData = getStorageData()
     const newId = String(Date.now())
+
     const newItem: TouristDestinationDto = {
       id: newId,
       name: data.name,
@@ -369,4 +368,3 @@ export const touristDestinationMockService = {
     }
   },
 }
-

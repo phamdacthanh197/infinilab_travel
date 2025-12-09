@@ -53,20 +53,25 @@ import { initialMockData } from '@/lib/mock/tourist-destination.mock'
     const t = useTranslations('touristDestinations')
     const router = useRouter()
     const { showNotification } = useAppActions()
-    const { mutateAsync: createDestination, isPending } = useCreateTouristDestination()
+    const { mutateAsync: createDestination } = useCreateTouristDestination()
     const { mutateAsync: uploadImage } = useUpload()
 
     const formSchema = useMemo(() => createFormSchema(t), [t])
 
     const provinceOptions = useMemo(() => {
       const uniqueProvinces = Array.from(new Set(initialMockData.map(item => item.province).filter(Boolean)))
-      return uniqueProvinces.map(prov => ({ value: prov, label: prov }))
+
+      
+return uniqueProvinces.map(prov => ({ value: prov, label: prov }))
     }, [])
  
     const wardOptions = useMemo(() => {
       const uniqueWards = Array.from(new Set(initialMockData.map(item => item.ward).filter(Boolean)))
-      return uniqueWards.map(ward => ({ value: ward, label: ward }))
+
+      
+return uniqueWards.map(ward => ({ value: ward, label: ward }))
     }, [])
+
     const {
       control,
       handleSubmit,
@@ -291,7 +296,8 @@ import { initialMockData } from '@/lib/mock/tourist-destination.mock'
                               type: 'validate',
                               message: 'Định dạng ảnh không hợp lệ. Chỉ hỗ trợ jpg, png, webp',
                             })
-                            return
+                            
+return
                           }
 
                           clearErrors('image')
@@ -337,4 +343,3 @@ import { initialMockData } from '@/lib/mock/tourist-destination.mock'
       </Box>
     )
   }
-
