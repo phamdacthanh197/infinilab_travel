@@ -6,7 +6,7 @@ interface ChipStatusProps {
 }
 
 export default function ChipStatus({ status }: ChipStatusProps) {
-  const isActive = status === ENUM_COMMON_STATUS.Active || status === 'active'
+  const isActive = status === ENUM_COMMON_STATUS.Active
   const isPending = status === 'pending'
 
   let label = 'Hoạt động'
