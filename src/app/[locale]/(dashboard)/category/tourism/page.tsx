@@ -163,17 +163,18 @@ export default function Page() {
       <TableRow key={row.id} hover sx={{ height: 50 }}>
         <TableCell align="center">{globalIndex}</TableCell>
         <TableCell>
-          <Typography className="w-[220px] truncate" color="text.primary" variant="body1">
-            {row.name}
-          </Typography>
+          <Tooltip placement="top" title={row.name}>
+            <Typography className="w-[220px] truncate" color="text.primary" variant="body1">
+              {row.name}
+            </Typography>
+          </Tooltip>
         </TableCell>
         <TableCell>{DateTime.format(row.createdAt)}</TableCell>
         <TableCell>
-          
           <ChipStatus status={row.status} />
         </TableCell>
-        <TableCell>
-          <Box display="flex" gap={1}>
+        <TableCell align="right">
+          <Box display="flex" gap={1} justifyContent="flex-end">
             <Tooltip placement="top" title={isActive ? t('khoa') : t('mo_khoa')}>
               <Switch
                 checked={isActive}
@@ -182,8 +183,7 @@ export default function Page() {
               />
             </Tooltip>
             <Tooltip placement="top" title={t('sua')}>
-              <IconButton component={NextLink}
-             href={`/category/tourism/update/${row.id}`}>
+              <IconButton component={NextLink} href={`/category/tourism/update/${row.id}`}>
                 <i className="tabler-edit" />
               </IconButton>
             </Tooltip>

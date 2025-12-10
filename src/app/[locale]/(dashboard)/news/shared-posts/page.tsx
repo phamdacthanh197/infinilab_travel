@@ -172,9 +172,11 @@ export default function Page() {
                 </TableCell>
                 <TableCell padding="none">
                     <Box>
-                        <Typography className="w-[220px] truncate" color="text.primary" variant="body1">
-                            {row.title}
-                        </Typography>
+                        <Tooltip placement="top" title={row.title}>
+                            <Typography className="w-[220px] truncate" color="text.primary" variant="body1">
+                                {row.title}
+                            </Typography>
+                        </Tooltip>
                         <Typography className="text-xs text-gray-500" variant="caption">
                             {topicLabel}
                         </Typography>
@@ -186,8 +188,8 @@ export default function Page() {
                 <TableCell align="center" padding="none">
                     <ChipStatus status={row.status} />
                 </TableCell>
-                <TableCell align="center" padding="none">
-                    <Box display="flex" gap={1}>
+                <TableCell align="right" padding="none">
+                    <Box display="flex" gap={1} justifyContent="flex-end">
                         <Tooltip placement="top" title={isActive ? t('khoa') : t('mo_khoa')}>
                             <Switch
                                 checked={isActive}
