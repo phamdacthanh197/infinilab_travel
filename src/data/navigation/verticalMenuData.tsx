@@ -6,13 +6,13 @@ import { ROUTES } from '@/constants/routes';
 
 
 const getNavigationTranslations = (t: ReturnType<typeof useTranslations>) => {
-  return {    
+  return {
     quan_ly_danh_muc: t('quan_ly_danh_muc'),
     dia_diem_du_lich: t('dia_diem_du_lich'),
     dia_diem_luu_tru: t('dia_diem_luu_tru'),
     nha_hang_quan_an: t('nha_hang_quan_an'),
     san_pham_ocop: t('san_pham_ocop'),
-    
+
     quan_ly_tin_tuc: t('quan_ly_tin_tuc'),
     bai_viet_chia_se: t('bai_viet_chia_se'),
     le_hoi_su_kien: t('le_hoi_su_kien'),
@@ -30,7 +30,7 @@ const verticalMenuData = (t: ReturnType<typeof useTranslations>): VerticalMenuDa
 
   return [
     {
-      label: 'Thống kê', 
+      label: 'Thống kê',
       href: '/dashboard',
       icon: 'tabler-layout-grid'
     },
@@ -45,7 +45,7 @@ const verticalMenuData = (t: ReturnType<typeof useTranslations>): VerticalMenuDa
         },
         {
           label: translations.dia_diem_luu_tru,
-          href: ROUTES.CATEGORY.ACCOMMODATION
+          href: ROUTES.CATEGORY.ACCOMMODATION.LIST
         },
         {
           label: translations.nha_hang_quan_an,
