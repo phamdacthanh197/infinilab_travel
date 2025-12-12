@@ -22,6 +22,7 @@ export const ROUTES = {
     USER_MANAGEMENT: '/users',
     ADMIN_ACCOUNTS: '/admin-accounts',
     FEEDBACKS: '/feedbacks',
+    FAQ: '/faq',
     REPORTS: '/reports',
     SETTINGS: '/settings',
     LOGIN: '/login',

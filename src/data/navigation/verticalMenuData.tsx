@@ -20,6 +20,8 @@ const getNavigationTranslations = (t: ReturnType<typeof useTranslations>) => {
     quan_ly_nguoi_dung: t('quan_ly_nguoi_dung'),
     quan_ly_tai_khoan_quan_tri: t('quan_ly_tai_khoan_quan_tri'),
     quan_ly_phan_hoi: t('quan_ly_phan_hoi'),
+    gop_y_va_phan_anh: t('gop_y_va_phan_anh'),
+    faq: t('faq'),
     bao_cao: t('bao_cao'),
     cai_dat: t('cai_dat'),
   };
@@ -91,8 +93,17 @@ const verticalMenuData = (t: ReturnType<typeof useTranslations>): VerticalMenuDa
 
     {
       label: translations.quan_ly_phan_hoi,
-      href: ROUTES.FEEDBACKS,
-      icon: 'tabler-message-circle'
+      icon: 'tabler-message-circle',
+      children: [
+        {
+          label: translations.gop_y_va_phan_anh,
+          href: ROUTES.FEEDBACKS,
+        },
+        {
+          label: translations.faq,
+          href: ROUTES.FAQ,
+        },
+      ],
     },
 
     {

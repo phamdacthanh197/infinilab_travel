@@ -1,0 +1,87 @@
+import { useTranslations } from 'next-intl'
+
+import { useActivateFeedback, useDeleteFeedback, useSuspendFeedback } from '@/hooks/feedback/feedback'
+import { useAppActions } from '@/utils/use-app-actions'
+
+export const useActions = () => {
+  const { showConfirmation, showNotification } = useAppActions()
+  const t = useTranslations('feedbacks')
+
+  const { mutateAsync: deletes, isPending: deleting } = useDeleteFeedback()
+  const { mutateAsync: suspend, isPending: suspending } = useSuspendFeedback()
+  const { mutateAsync: activate, isPending: activating } = useActivateFeedback()
+
+  const handleSuspend = async (id: string) => {
+    const { confirmed } = await showConfirmation({
+      description: t('ban_co_chac_chan_muon_tam_dung'),
+    })
+
+    if (confirmed) {
+      try {
+        await suspend(id)
+        showNotification({
+          message: t('chuyen_doi_trang_thai_thanh_cong'),
+        })
+
+        return true
+      } catch (error) {
+        return false
+      }
+    }
+
+    return false
+  }
+
+  const handleActivate = async (id: string) => {
+    const { confirmed } = await showConfirmation({
+      description: t('ban_co_chac_chan_muon_kich_hoat'),
+    })
+
+    if (confirmed) {
+      try {
+        await activate(id)
+        showNotification({
+          message: t('chuyen_doi_trang_thai_thanh_cong'),
+        })
+
+        return true
+      } catch (error) {
+        return false
+      }
+    }
+
+    return false
+  }
+
+  const handleDelete = async (id: string) => {
+    const { confirmed } = await showConfirmation({
+      description: t('ban_co_chac_chan_muon_xoa'),
+      confirmationButtonProps: {
+        color: 'error',
+      },
+    })
+
+    if (confirmed) {
+      try {
+        await deletes(id)
+        showNotification({
+          message: t('da_xoa_thanh_cong'),
+        })
+
+        return true
+      } catch (error) {
+        return false
+      }
+    }
+
+    return false
+  }
+
+  return {
+    handleDelete,
+    handleSuspend,
+    handleActivate,
+    loading: { deleting, suspending, activating },
+  }
+}
+
