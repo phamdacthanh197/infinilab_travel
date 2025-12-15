@@ -40,7 +40,7 @@ const NotFound = ({ }: { mode: SystemMode }) => {
           </Typography>
           <Typography variant='body1'>Chúng tôi không thể tìm thấy trang bạn đang tìm kiếm. Vui lòng thử lại</Typography>
         </div>
-        <Button href='/' component={Link} variant='contained'>
+        <Button href='/dashboard' component={Link} variant='contained'>
           Trở về trang chủ
         </Button>
       </div>
