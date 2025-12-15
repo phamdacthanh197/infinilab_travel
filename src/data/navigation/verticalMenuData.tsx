@@ -6,13 +6,13 @@ import { ROUTES } from '@/constants/routes';
 
 
 const getNavigationTranslations = (t: ReturnType<typeof useTranslations>) => {
-  return {    
+  return {
     quan_ly_danh_muc: t('quan_ly_danh_muc'),
     dia_diem_du_lich: t('dia_diem_du_lich'),
     dia_diem_luu_tru: t('dia_diem_luu_tru'),
     nha_hang_quan_an: t('nha_hang_quan_an'),
     san_pham_ocop: t('san_pham_ocop'),
-    
+
     quan_ly_tin_tuc: t('quan_ly_tin_tuc'),
     bai_viet_chia_se: t('bai_viet_chia_se'),
     le_hoi_su_kien: t('le_hoi_su_kien'),
@@ -20,6 +20,8 @@ const getNavigationTranslations = (t: ReturnType<typeof useTranslations>) => {
     quan_ly_nguoi_dung: t('quan_ly_nguoi_dung'),
     quan_ly_tai_khoan_quan_tri: t('quan_ly_tai_khoan_quan_tri'),
     quan_ly_phan_hoi: t('quan_ly_phan_hoi'),
+    gop_y_va_phan_anh: t('gop_y_va_phan_anh'),
+    faq: t('faq'),
     bao_cao: t('bao_cao'),
     cai_dat: t('cai_dat'),
   };
@@ -30,7 +32,7 @@ const verticalMenuData = (t: ReturnType<typeof useTranslations>): VerticalMenuDa
 
   return [
     {
-      label: 'Thống kê', 
+      label: 'Thống kê',
       href: '/dashboard',
       icon: 'tabler-layout-grid'
     },
@@ -45,7 +47,7 @@ const verticalMenuData = (t: ReturnType<typeof useTranslations>): VerticalMenuDa
         },
         {
           label: translations.dia_diem_luu_tru,
-          href: ROUTES.CATEGORY.ACCOMMODATION
+          href: ROUTES.CATEGORY.ACCOMMODATION.LIST
         },
         {
           label: translations.nha_hang_quan_an,
@@ -91,8 +93,17 @@ const verticalMenuData = (t: ReturnType<typeof useTranslations>): VerticalMenuDa
 
     {
       label: translations.quan_ly_phan_hoi,
-      href: ROUTES.FEEDBACKS,
-      icon: 'tabler-message-circle'
+      icon: 'tabler-message-circle',
+      children: [
+        {
+          label: translations.gop_y_va_phan_anh,
+          href: ROUTES.FEEDBACKS,
+        },
+        {
+          label: translations.faq,
+          href: ROUTES.FAQ,
+        },
+      ],
     },
 
     {

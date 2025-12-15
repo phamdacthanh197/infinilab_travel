@@ -37,7 +37,7 @@ import { useDialogs } from '@toolpad/core/useDialogs';
 import OrganizationForm from '../_form';
 import PackageForm from '../_service-form';
 import PasswordForm from '../_password-form';
-import { useActions } from '@/app/[locale]/(dashboard)/organization/actions';
+import { useActions } from '@/app/[locale]/(admin)/organization/actions';
 import { useAppActions } from '@/utils/use-app-actions';
 import AppReactApexCharts from '@/components/share/AppReactApexCharts';
 import type { TenantGetResponseDto } from '@/lib/api';

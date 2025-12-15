@@ -1,0 +1,91 @@
+import { BaseApiService } from '../../base.service'
+import type { PaginationRequest, RequestConfig, ResponseDto, ResponsePagingDto } from '../../../types/common'
+import { accommodationMockService } from '@/lib/mock/accommodation.mock'
+
+export interface AccommodationDto {
+  id: string
+  name: string
+  phoneNumber?: string
+  address?: string
+  province?: string
+  ward?: string
+  description?: string
+  images?: string[]
+  status: 'active' | 'inactive' | 'pending'
+  createdAt?: string
+  updatedAt?: string
+}
+
+export interface AccommodationCreateRequestDto {
+  name: string
+  phoneNumber?: string
+  address?: string
+  province?: string
+  ward?: string
+  description?: string
+  images?: string[]
+}
+
+export interface AccommodationUpdateRequestDto {
+  name?: string
+  phoneNumber?: string
+  address?: string
+  province?: string
+  ward?: string
+  description?: string
+  images?: string[]
+  status?: 'active' | 'inactive' | 'pending'
+}
+
+export interface AccommodationListQueryParams extends PaginationRequest {
+  status?: 'active' | 'inactive' | 'pending'
+  search?: string
+}
+
+export class AccommodationService extends BaseApiService {
+  constructor() {
+    super('/categories/accommodation')
+  }
+
+  list = async (
+    params?: AccommodationListQueryParams,
+    config?: RequestConfig
+  ): Promise<ResponsePagingDto<AccommodationDto>> => {
+    return accommodationMockService.list(params)
+  }
+
+  getById = async (id: string, config?: RequestConfig): Promise<ResponseDto<AccommodationDto>> => {
+    return accommodationMockService.getById(id)
+  }
+
+  create = async (
+    data: AccommodationCreateRequestDto,
+    config?: RequestConfig
+  ): Promise<ResponseDto<{ id: string }>> => {
+    return accommodationMockService.create(data)
+  }
+
+  update = async (
+    id: string,
+    data: AccommodationUpdateRequestDto,
+    config?: RequestConfig
+  ): Promise<ResponseDto<{ id: string }>> => {
+    return accommodationMockService.update(id, data)
+  }
+
+  deleteById = async (id: string, config?: RequestConfig): Promise<ResponseDto<{ id: string }>> => {
+    return accommodationMockService.deleteById(id)
+  }
+
+  activate = async (id: string, config?: RequestConfig): Promise<ResponseDto<{ id: string }>> => {
+    return accommodationMockService.activate(id)
+  }
+
+  suspend = async (id: string, config?: RequestConfig): Promise<ResponseDto<{ id: string }>> => {
+    return accommodationMockService.suspend(id)
+  }
+}
+
+export const accommodationService = new AccommodationService()
+
+

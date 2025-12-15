@@ -13,7 +13,7 @@ import type { Column } from '@/components/share/ContentTable';
 import ContentTable from '@/components/share/ContentTable';
 import ContentPagination from '@/components/share/ContentPagination';
 import ContentHeader from '@/components/share/ContentHeader';
-import { useActions } from '@/app/[locale]/(dashboard)/package/actions';
+import { useActions } from '@/app/[locale]/(admin)/package/actions';
 import { useAppActions } from '@/utils/use-app-actions';
 import PackageForm from './_form';
 

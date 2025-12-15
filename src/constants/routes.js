@@ -4,7 +4,11 @@ export const ROUTES = {
   
     CATEGORY: {
       TOURISM: '/category/tourism', 
-      ACCOMMODATION: '/category/accommodation',
+      ACCOMMODATION: {
+        LIST: '/category/accommodation',                 
+        CREATE: '/category/accommodation/create',        
+        UPDATE: (id) => `/category/accommodation/${id}/edit`, 
+      },
       RESTAURANT: '/category/restaurant',    
       OCOP: '/category/ocop',               
     },
@@ -18,6 +22,7 @@ export const ROUTES = {
     USER_MANAGEMENT: '/users',
     ADMIN_ACCOUNTS: '/admin-accounts',
     FEEDBACKS: '/feedbacks',
+    FAQ: '/faq',
     REPORTS: '/reports',
     SETTINGS: '/settings',
     LOGIN: '/login',
@@ -41,13 +46,7 @@ export const ROUTES = {
         DETAIL: (id) => `/superadmin/packages/${id}/edit`,
         EDIT: (id) => `/superadmin/packages/${id}/edit`,
       },
-    },
-  
-    DEMO: {
-      ROOT: '/demo',
-      WEBSOCKET: '/demo/websocket',
-    },
-  
+    }, 
   };
   
 
