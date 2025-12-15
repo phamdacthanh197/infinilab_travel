@@ -86,6 +86,7 @@ const getStorageData = (): FeedbackDto[] => {
 
   try {
     const stored = sessionStorage.getItem(STORAGE_KEY)
+
     if (stored) {
       return JSON.parse(stored)
     }
@@ -94,7 +95,8 @@ const getStorageData = (): FeedbackDto[] => {
   }
 
   setStorageData(initialFeedbackMockData)
-  return initialFeedbackMockData
+  
+return initialFeedbackMockData
 }
 
 const setStorageData = (data: FeedbackDto[]): void => {
@@ -115,6 +117,7 @@ export const feedbackMockService = {
 
     if (params?.search) {
       const searchLower = params.search.toLowerCase()
+
       data = data.filter(item => {
         return (
           item.fullName.toLowerCase().includes(searchLower) ||
@@ -179,6 +182,7 @@ export const feedbackMockService = {
 
     const storageData = getStorageData()
     const newId = String(Date.now())
+
     const newItem: FeedbackDto = {
       id: newId,
       fullName: data.fullName,

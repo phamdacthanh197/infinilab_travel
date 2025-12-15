@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo } from 'react'
 
+import { useParams } from 'next/navigation'
+
 import { Box, Button, Grid, Paper, Typography } from '@mui/material'
 
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -9,15 +11,13 @@ import { Controller, useForm } from 'react-hook-form'
 import * as z from 'zod'
 
 import { useTranslations } from 'next-intl'
-import { useParams } from 'next/navigation'
 
 import CustomTextField from '@core/components/mui/TextField'
 import Editor from '@/components/share/TextEditor/RichTextEditor'
 
 import { useDisplayApiError } from '@/hooks/common/error'
 import { useFaq } from '@/hooks/faq/faq'
-import { useRouter } from '@/i18n/navigation'
-import { Link as NextLink } from '@/i18n/navigation'
+import { useRouter , Link as NextLink } from '@/i18n/navigation'
 
 const createFormSchema = (t: any) =>
     z.object({
@@ -57,6 +57,7 @@ export default function Page() {
 
     useEffect(() => {
         const detail = faqRes?.data
+
         if (detail) {
             reset({
                 question: detail.question ?? '',

@@ -30,8 +30,7 @@ import ChipStatus from '@/components/share/ChipStatus'
 import { StatsSummary } from '@/components/share/StatsSummary'
 import { usePagination } from '@/hooks/common/pagination'
 import { useSharedPosts } from '@/hooks/news/shared-post'
-import type { SharedPostDto } from '@/lib/api/services/category/shared-post/shared-post.service'
-import type { SharedPostListQueryParams } from '@/lib/api/services/category/shared-post/shared-post.service'
+import type { SharedPostDto , SharedPostListQueryParams } from '@/lib/api/services/category/shared-post/shared-post.service'
 import DateTime from '@/utils/date-time'
 import { Link as NextLink } from '@/i18n/navigation'
 
@@ -74,12 +73,14 @@ export default function Page() {
 
         try {
             const stored = sessionStorage.getItem('sharedPosts')
+
             if (!stored) {
                 return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 }
             }
 
             const allData: SharedPostDto[] = JSON.parse(stored)
             const thirtyDaysAgo = new Date()
+
             thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30)
 
             return {
@@ -95,6 +96,7 @@ export default function Page() {
 
     const handleDeleteItem = async (data: Row) => {
         const success = await handleDelete(data.id)
+
         if (success) {
             refetch()
         }

@@ -172,6 +172,7 @@ function MultiImageUploader({
         const rejectionReasons = rejectedFiles
           .map(f => `${f.file.name}: ${f.errors[0]?.message || 'Unknown error'}`)
           .join(', ');
+
         onError?.(`File bị từ chối: ${rejectionReasons}`);
 
         return;

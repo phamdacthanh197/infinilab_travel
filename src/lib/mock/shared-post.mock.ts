@@ -96,6 +96,7 @@ const getStorageData = (): SharedPostDto[] => {
 
   try {
     const stored = sessionStorage.getItem(STORAGE_KEY)
+
     if (stored) {
       return JSON.parse(stored)
     }
@@ -104,7 +105,8 @@ const getStorageData = (): SharedPostDto[] => {
   }
 
   setStorageData(initialSharedPostMockData)
-  return initialSharedPostMockData
+  
+return initialSharedPostMockData
 }
 
 const setStorageData = (data: SharedPostDto[]): void => {
@@ -127,6 +129,7 @@ export const sharedPostMockService = {
 
     if (params?.search) {
       const searchLower = params.search.toLowerCase()
+
       data = data.filter(item => {
         return (
           item.title.toLowerCase().includes(searchLower) ||
@@ -151,7 +154,8 @@ export const sharedPostMockService = {
 
         if (aValue < bValue) return params.orderDirection === 'asc' ? -1 : 1
         if (aValue > bValue) return params.orderDirection === 'asc' ? 1 : -1
-        return 0
+        
+return 0
       })
     }
 
@@ -203,6 +207,7 @@ export const sharedPostMockService = {
 
     const storageData = getStorageData()
     const newId = String(Date.now())
+
     const newItem: SharedPostDto = {
       id: newId,
       topic: data.topic,

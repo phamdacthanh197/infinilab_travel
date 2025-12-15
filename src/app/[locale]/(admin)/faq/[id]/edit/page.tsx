@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo } from 'react'
 
+import { useParams } from 'next/navigation'
+
 import { Box, Button, Grid, Paper, Typography } from '@mui/material'
 
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -9,7 +11,6 @@ import { Controller, useForm } from 'react-hook-form'
 import * as z from 'zod'
 
 import { useTranslations } from 'next-intl'
-import { useParams } from 'next/navigation'
 
 import CustomTextField from '@core/components/mui/TextField'
 import Editor from '@/components/share/TextEditor/RichTextEditor'
@@ -60,6 +61,7 @@ export default function Page() {
 
     useEffect(() => {
         const detail = faqRes?.data
+
         if (detail) {
             reset({
                 question: detail.question ?? '',
@@ -160,6 +162,7 @@ export default function Page() {
                                         value={field.value || ''}
                                         onChange={e => {
                                             const value = e.target.value
+
                                             field.onChange(value === '' ? undefined : parseInt(value, 10))
                                         }}
                                     />

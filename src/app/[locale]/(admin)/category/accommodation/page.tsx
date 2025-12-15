@@ -30,8 +30,7 @@ import ChipStatus from '@/components/share/ChipStatus'
 import { StatsSummary } from '@/components/share/StatsSummary'
 import { usePagination } from '@/hooks/common/pagination'
 import { useAccommodations } from '@/hooks/category/accommodation/accommodation'
-import type { AccommodationDto } from '@/lib/api/services/category/accommodation/accommodation.service'
-import type { AccommodationListQueryParams } from '@/lib/api/services/category/accommodation/accommodation.service'
+import type { AccommodationDto , AccommodationListQueryParams } from '@/lib/api/services/category/accommodation/accommodation.service'
 import DateTime from '@/utils/date-time'
 import { Link as NextLink } from '@/i18n/navigation'
 
@@ -65,12 +64,14 @@ export default function Page() {
 
         try {
             const stored = sessionStorage.getItem('accommodations')
+
             if (!stored) {
                 return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 }
             }
 
             const allData: AccommodationDto[] = JSON.parse(stored)
             const thirtyDaysAgo = new Date()
+
             thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30)
 
             return {
@@ -86,6 +87,7 @@ export default function Page() {
 
     const handleDeleteItem = async (data: Row) => {
         const success = await handleDelete(data.id)
+
         if (success) {
             refetch()
         }

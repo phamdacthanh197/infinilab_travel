@@ -30,8 +30,7 @@ import ChipStatus from '@/components/share/ChipStatus'
 import { StatsSummary } from '@/components/share/StatsSummary'
 import { usePagination } from '@/hooks/common/pagination'
 import { useFeedbacks } from '@/hooks/feedback/feedback'
-import type { FeedbackDto } from '@/lib/api/services/feedback/feedback.service'
-import type { FeedbackListQueryParams } from '@/lib/api/services/feedback/feedback.service'
+import type { FeedbackDto , FeedbackListQueryParams } from '@/lib/api/services/feedback/feedback.service'
 import DateTime from '@/utils/date-time'
 import { Link as NextLink } from '@/i18n/navigation'
 
@@ -85,12 +84,14 @@ export default function Page() {
 
     try {
       const stored = sessionStorage.getItem('feedbacks')
+
       if (!stored) {
         return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 }
       }
 
       const allData: FeedbackDto[] = JSON.parse(stored)
       const thirtyDaysAgo = new Date()
+
       thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30)
 
       return {
@@ -106,6 +107,7 @@ export default function Page() {
 
   const handleDeleteItem = async (data: Row) => {
     const success = await handleDelete(data.id)
+
     if (success) {
       refetch()
     }
@@ -167,6 +169,7 @@ export default function Page() {
     { width: 60, align: 'center', label: t('stt') },
     { width: 200, label: t('ho_ten') },
     { width: 150, label: t('loai_phan_anh') },
+
     // { width: 150, label: t('loai_dia_diem') },
     // { width: 200, label: t('ten_dia_diem') },
     { width: 220, label: 'Email' },

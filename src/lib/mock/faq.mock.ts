@@ -72,6 +72,7 @@ const getStorageData = (): FaqDto[] => {
 
   try {
     const stored = sessionStorage.getItem(STORAGE_KEY)
+
     if (stored) {
       return JSON.parse(stored)
     }
@@ -80,7 +81,8 @@ const getStorageData = (): FaqDto[] => {
   }
 
   setStorageData(initialFaqMockData)
-  return initialFaqMockData
+  
+return initialFaqMockData
 }
 
 const setStorageData = (data: FaqDto[]): void => {
@@ -101,6 +103,7 @@ export const faqMockService = {
 
     if (params?.search) {
       const searchLower = params.search.toLowerCase()
+
       data = data.filter(item => {
         return (
           item.question.toLowerCase().includes(searchLower) ||
@@ -121,14 +124,17 @@ export const faqMockService = {
 
         if (aValue < bValue) return params.orderDirection === 'asc' ? -1 : 1
         if (aValue > bValue) return params.orderDirection === 'asc' ? 1 : -1
-        return 0
+        
+return 0
       })
     } else {
       // Default sort by order
       data.sort((a, b) => {
         const aOrder = a.order ?? 999
         const bOrder = b.order ?? 999
-        return aOrder - bOrder
+
+        
+return aOrder - bOrder
       })
     }
 

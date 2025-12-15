@@ -62,23 +62,23 @@ export const useDeleteFaq = () => {
   })
 }
 
-export const useActivateFaq = () => {
-  return useMutation({
-    mutationFn: (id: string) => faqService.activate(id),
-    onSuccess: (_, id) => {
-      queryClient.invalidateQueries({ queryKey: ['faqs'] })
-      queryClient.invalidateQueries({ queryKey: ['faq', id] })
-    },
-  })
-}
+// export const useActivateFaq = () => {
+//   return useMutation({
+//     mutationFn: (id: string) => faqService.activate(id),
+//     onSuccess: (_, id) => {
+//       queryClient.invalidateQueries({ queryKey: ['faqs'] })
+//       queryClient.invalidateQueries({ queryKey: ['faq', id] })
+//     },
+//   })
+// }
 
-export const useSuspendFaq = () => {
-  return useMutation({
-    mutationFn: (id: string) => faqService.suspend(id),
-    onSuccess: (_, id) => {
-      queryClient.invalidateQueries({ queryKey: ['faqs'] })
-      queryClient.invalidateQueries({ queryKey: ['faq', id] })
-    },
-  })
-}
+// export const useSuspendFaq = () => {
+//   return useMutation({
+//     mutationFn: (id: string) => faqService.suspend(id),
+//     onSuccess: (_, id) => {
+//       queryClient.invalidateQueries({ queryKey: ['faqs'] })
+//       queryClient.invalidateQueries({ queryKey: ['faq', id] })
+//     },
+//   })
+// }
 

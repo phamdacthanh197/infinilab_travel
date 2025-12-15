@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo } from 'react'
 
+import { useParams } from 'next/navigation'
+
 import { Box, Button, Grid, MenuItem, Paper, Typography } from '@mui/material'
 
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -9,7 +11,6 @@ import { Controller, useForm } from 'react-hook-form'
 import * as z from 'zod'
 
 import { useTranslations } from 'next-intl'
-import { useParams } from 'next/navigation'
 
 import CustomTextField from '@core/components/mui/TextField'
 import ImageUploadField from '@/components/share/ImageUploadField'
@@ -59,12 +60,16 @@ export default function Page() {
         const uniqueProvinces = Array.from(
             new Set(initialAccommodationMockData.map(item => item.province).filter(Boolean))
         )
-        return uniqueProvinces.map(prov => ({ value: prov, label: prov }))
+
+        
+return uniqueProvinces.map(prov => ({ value: prov, label: prov }))
     }, [])
 
     const wardOptions = useMemo(() => {
         const uniqueWards = Array.from(new Set(initialAccommodationMockData.map(item => item.ward).filter(Boolean)))
-        return uniqueWards.map(ward => ({ value: ward, label: ward }))
+
+        
+return uniqueWards.map(ward => ({ value: ward, label: ward }))
     }, [])
 
     const {
@@ -93,6 +98,7 @@ export default function Page() {
 
     useEffect(() => {
         const detail = accommodationRes?.data
+
         if (detail) {
             reset({
                 topic: 'nghi-duong',
@@ -296,7 +302,8 @@ export default function Page() {
                                                         type: 'validate',
                                                         message: 'Định dạng ảnh không hợp lệ. Chỉ hỗ trợ jpg, png, webp',
                                                     })
-                                                    return
+                                                    
+return
                                                 }
 
                                                 clearErrors('image')

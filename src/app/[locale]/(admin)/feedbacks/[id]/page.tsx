@@ -2,6 +2,8 @@
 
 import { useEffect, useMemo } from 'react'
 
+import { useParams } from 'next/navigation'
+
 import { Box, Button, Grid, MenuItem, Paper, Typography } from '@mui/material'
 
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -9,7 +11,6 @@ import { Controller, useForm } from 'react-hook-form'
 import * as z from 'zod'
 
 import { useTranslations } from 'next-intl'
-import { useParams } from 'next/navigation'
 
 import CustomTextField from '@core/components/mui/TextField'
 import Editor from '@/components/share/TextEditor/RichTextEditor'
@@ -85,6 +86,7 @@ export default function Page() {
 
     useEffect(() => {
         const detail = feedbackRes?.data
+
         if (detail) {
             reset({
                 fullName: detail.fullName ?? '',
@@ -236,7 +238,8 @@ export default function Page() {
                                                     type: 'validate',
                                                     message: 'Định dạng ảnh không hợp lệ. Chỉ hỗ trợ jpg, png, webp',
                                                 })
-                                                return
+                                                
+return
                                             }
 
                                             clearErrors('coverImage')

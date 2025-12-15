@@ -28,8 +28,7 @@ import CustomIconButton from '@/@core/components/mui/IconButton'
 import { StatsSummary } from '@/components/share/StatsSummary'
 import { usePagination } from '@/hooks/common/pagination'
 import { useFaqs } from '@/hooks/faq/faq'
-import type { FaqDto } from '@/lib/api/services/faq/faq.service'
-import type { FaqListQueryParams } from '@/lib/api/services/faq/faq.service'
+import type { FaqDto , FaqListQueryParams } from '@/lib/api/services/faq/faq.service'
 import { Link as NextLink } from '@/i18n/navigation'
 
 type Row = FaqDto
@@ -59,12 +58,14 @@ export default function Page() {
 
         try {
             const stored = sessionStorage.getItem('faqs')
+
             if (!stored) {
                 return { total: 0, totalNew: 0 }
             }
 
             const allData: FaqDto[] = JSON.parse(stored)
             const thirtyDaysAgo = new Date()
+
             thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30)
 
             return {
@@ -78,6 +79,7 @@ export default function Page() {
 
     const handleDeleteItem = async (data: Row) => {
         const success = await handleDelete(data.id)
+
         if (success) {
             refetch()
         }

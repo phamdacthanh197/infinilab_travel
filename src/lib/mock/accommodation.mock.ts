@@ -120,6 +120,7 @@ const getStorageData = (): AccommodationDto[] => {
 
   try {
     const stored = sessionStorage.getItem(STORAGE_KEY)
+
     if (stored) {
       return JSON.parse(stored)
     }
@@ -128,7 +129,8 @@ const getStorageData = (): AccommodationDto[] => {
   }
 
   setStorageData(initialAccommodationMockData)
-  return initialAccommodationMockData
+  
+return initialAccommodationMockData
 }
 
 const setStorageData = (data: AccommodationDto[]): void => {
@@ -151,6 +153,7 @@ export const accommodationMockService = {
 
     if (params?.search) {
       const searchLower = params.search.toLowerCase()
+
       data = data.filter(item => {
         return (
           item.name.toLowerCase().includes(searchLower) ||
@@ -172,7 +175,8 @@ export const accommodationMockService = {
 
         if (aValue < bValue) return params.orderDirection === 'asc' ? -1 : 1
         if (aValue > bValue) return params.orderDirection === 'asc' ? 1 : -1
-        return 0
+        
+return 0
       })
     }
 
@@ -224,6 +228,7 @@ export const accommodationMockService = {
 
     const storageData = getStorageData()
     const newId = String(Date.now())
+
     const newItem: AccommodationDto = {
       id: newId,
       name: data.name,
