@@ -7,7 +7,7 @@ export const ROUTES = {
       ACCOMMODATION: {
         LIST: '/category/accommodation',                 
         CREATE: '/category/accommodation/create',        
-        UPDATE: (id) => `/category/accommodation/update/${id}`, 
+        UPDATE: (id) => `/category/accommodation/${id}/edit`, 
       },
       RESTAURANT: '/category/restaurant',    
       OCOP: '/category/ocop',               

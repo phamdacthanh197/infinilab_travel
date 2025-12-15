@@ -183,7 +183,7 @@ export default function Page() {
                             />
                         </Tooltip>
                         <Tooltip placement="top" title={t('sua')}>
-                            <IconButton component={NextLink} href={`/category/accommodation/${row.id}/updated`}>
+                            <IconButton component={NextLink} href={`/category/accommodation/${row.id}/edit`}>
                                 <i className="tabler-edit" />
                             </IconButton>
                         </Tooltip>

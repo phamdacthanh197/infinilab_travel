@@ -32,7 +32,7 @@ import ChipStatus from '@/components/share/ChipStatus';
 import { StatsSummary } from '@/components/share/StatsSummary';
 import { usePagination } from '@/hooks/common/pagination';
 import { useTouristDestinations } from '@/hooks/category/tourism/tourist-destination';
-import type { TouristDestinationDto , TouristDestinationListQueryParams } from '@/lib/api/services/category/tourism/tourist-destination.service';
+import type { TouristDestinationDto, TouristDestinationListQueryParams } from '@/lib/api/services/category/tourism/tourist-destination.service';
 import DateTime from '@/utils/date-time';
 import { Link as NextLink } from '@/i18n/navigation';
 
@@ -183,7 +183,7 @@ export default function Page() {
               />
             </Tooltip>
             <Tooltip placement="top" title={t('sua')}>
-              <IconButton component={NextLink} href={`/category/tourism/update/${row.id}`}>
+              <IconButton component={NextLink} href={`/category/tourism/${row.id}/edit`}>
                 <i className="tabler-edit" />
               </IconButton>
             </Tooltip>
