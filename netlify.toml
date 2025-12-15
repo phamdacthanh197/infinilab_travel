@@ -1,7 +1,6 @@
-# netlify.toml
 [build]
   command = "yarn run build"
-  publish = ".netlify"   # plugin will handle outputs
+  publish = ".next"
 
-# [[plugins]]
-#   package = "@netlify/plugin-nextjs"
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

@@ -5,11 +5,6 @@ const withNextIntl = createNextIntlPlugin();
 
 const nextConfig: NextConfig = {
   basePath: process.env.BASEPATH,
-  // output: 'export',
-  // trailingSlash: true,
-  // images: {
-  //   unoptimized: true
-  // },
   redirects: async () => {
     return [
       {
