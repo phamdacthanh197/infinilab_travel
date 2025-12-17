@@ -1,5 +1,5 @@
 import { BaseApiService } from '../base.service'
-import type { PaginationRequest, RequestConfig, ResponseDto, ResponsePagingDto } from '../../types/common'
+import type { PaginationRequest, ResponseDto, ResponsePagingDto } from '../../types/common'
 import { faqMockService } from '@/lib/mock/faq.mock'
 
 export interface FaqDto {
@@ -30,37 +30,60 @@ export interface FaqListQueryParams extends PaginationRequest {
 }
 
 export class FaqService extends BaseApiService {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  suspend(_id: string): Promise<unknown> {
+    throw new Error('Method not implemented.')
+  }
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  activate(_id: string): Promise<unknown> {
+    throw new Error('Method not implemented.')
+  }
   constructor() {
     super('/faq')
   }
 
   list = async (
-    params?: FaqListQueryParams,
-    config?: RequestConfig
+    params?: FaqListQueryParams
+
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
   ): Promise<ResponsePagingDto<FaqDto>> => {
     return faqMockService.list(params)
   }
 
-  getById = async (id: string, config?: RequestConfig): Promise<ResponseDto<FaqDto>> => {
+  getById = async (
+    id: string
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
+  ): Promise<ResponseDto<FaqDto>> => {
     return faqMockService.getById(id)
   }
 
-  create = async (data: FaqCreateRequestDto, config?: RequestConfig): Promise<ResponseDto<{ id: string }>> => {
+  create = async (
+    data: FaqCreateRequestDto
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
+  ): Promise<ResponseDto<{ id: string }>> => {
     return faqMockService.create(data)
   }
 
   update = async (
     id: string,
-    data: FaqUpdateRequestDto,
-    config?: RequestConfig
+    data: FaqUpdateRequestDto
+
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
   ): Promise<ResponseDto<{ id: string }>> => {
     return faqMockService.update(id, data)
   }
 
-  deleteById = async (id: string, config?: RequestConfig): Promise<ResponseDto<{ id: string }>> => {
+  deleteById = async (
+    id: string
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
+  ): Promise<ResponseDto<{ id: string }>> => {
     return faqMockService.deleteById(id)
   }
 }
 
 export const faqService = new FaqService()
-

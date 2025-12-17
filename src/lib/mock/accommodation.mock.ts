@@ -129,8 +129,8 @@ const getStorageData = (): AccommodationDto[] => {
   }
 
   setStorageData(initialAccommodationMockData)
-  
-return initialAccommodationMockData
+
+  return initialAccommodationMockData
 }
 
 const setStorageData = (data: AccommodationDto[]): void => {
@@ -175,8 +175,8 @@ export const accommodationMockService = {
 
         if (aValue < bValue) return params.orderDirection === 'asc' ? -1 : 1
         if (aValue > bValue) return params.orderDirection === 'asc' ? 1 : -1
-        
-return 0
+
+        return 0
       })
     }
 
@@ -228,7 +228,6 @@ return 0
 
     const storageData = getStorageData()
     const newId = String(Date.now())
-
     const newItem: AccommodationDto = {
       id: newId,
       name: data.name,

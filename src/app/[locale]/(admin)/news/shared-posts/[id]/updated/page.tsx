@@ -184,8 +184,8 @@ export default function Page() {
                                                         type: 'validate',
                                                         message: 'Định dạng ảnh không hợp lệ. Chỉ hỗ trợ jpg, png, webp',
                                                     })
-                                                    
-return
+
+                                                    return
                                                 }
 
                                                 clearErrors('coverImage')

@@ -55,15 +55,13 @@ export default function Page() {
       new Set(initialAccommodationMockData.map(item => item.province).filter(Boolean))
     )
 
-    
-return uniqueProvinces.map(prov => ({ value: prov, label: prov }))
+    return uniqueProvinces.map(prov => ({ value: prov, label: prov }))
   }, [])
 
   const wardOptions = useMemo(() => {
     const uniqueWards = Array.from(new Set(initialAccommodationMockData.map(item => item.ward).filter(Boolean)))
 
-    
-return uniqueWards.map(ward => ({ value: ward, label: ward }))
+    return uniqueWards.map(ward => ({ value: ward, label: ward }))
   }, [])
 
   const {
@@ -289,8 +287,8 @@ return uniqueWards.map(ward => ({ value: ward, label: ward }))
                             type: 'validate',
                             message: 'Định dạng ảnh không hợp lệ. Chỉ hỗ trợ jpg, png, webp',
                           })
-                          
-return
+
+                          return
                         }
 
                         clearErrors('image')

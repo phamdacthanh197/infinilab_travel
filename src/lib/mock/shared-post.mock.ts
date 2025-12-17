@@ -105,8 +105,8 @@ const getStorageData = (): SharedPostDto[] => {
   }
 
   setStorageData(initialSharedPostMockData)
-  
-return initialSharedPostMockData
+
+  return initialSharedPostMockData
 }
 
 const setStorageData = (data: SharedPostDto[]): void => {
@@ -154,8 +154,8 @@ export const sharedPostMockService = {
 
         if (aValue < bValue) return params.orderDirection === 'asc' ? -1 : 1
         if (aValue > bValue) return params.orderDirection === 'asc' ? 1 : -1
-        
-return 0
+
+        return 0
       })
     }
 

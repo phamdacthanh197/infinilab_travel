@@ -4,7 +4,6 @@ import { useMemo, useState } from 'react'
 
 import {
   Box,
-  Button,
   IconButton,
   InputAdornment,
   MenuItem,
@@ -25,12 +24,11 @@ import ContentTable from '@/components/share/ContentTable'
 import CustomTextField from '@core/components/mui/TextField'
 import { useActions } from './action'
 
-import CustomIconButton from '@/@core/components/mui/IconButton'
 import ChipStatus from '@/components/share/ChipStatus'
 import { StatsSummary } from '@/components/share/StatsSummary'
 import { usePagination } from '@/hooks/common/pagination'
 import { useFeedbacks } from '@/hooks/feedback/feedback'
-import type { FeedbackDto , FeedbackListQueryParams } from '@/lib/api/services/feedback/feedback.service'
+import type { FeedbackDto, FeedbackListQueryParams } from '@/lib/api/services/feedback/feedback.service'
 import DateTime from '@/utils/date-time'
 import { Link as NextLink } from '@/i18n/navigation'
 
@@ -45,13 +43,6 @@ const feedbackTypeOptions = [
   { value: 'khac', label: 'Khác' },
 ]
 
-const locationTypeOptions = [
-  { value: 'diem-du-lich', label: 'Điểm du lịch' },
-  { value: 'luu-tru', label: 'Lưu trú' },
-  { value: 'nha-hang', label: 'Nhà hàng' },
-  { value: 'ocop', label: 'Sản phẩm OCOP' },
-  { value: 'khac', label: 'Khác' },
-]
 
 export default function Page() {
   const { handleDelete, handleSuspend, handleActivate, loading: actionLoading } = useActions()
@@ -61,7 +52,6 @@ export default function Page() {
 
   const [statusFilter, setStatusFilter] = useState<'active' | 'inactive' | 'pending' | 'all'>('all')
   const [typeFilter, setTypeFilter] = useState<string>('all')
-  const [locationTypeFilter, setLocationTypeFilter] = useState<string>('all')
 
   const params: FeedbackListQueryParams = {
     page: page + 1,
@@ -103,6 +93,7 @@ export default function Page() {
     } catch (error) {
       return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 }
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data])
 
   const handleDeleteItem = async (data: Row) => {
@@ -169,9 +160,6 @@ export default function Page() {
     { width: 60, align: 'center', label: t('stt') },
     { width: 200, label: t('ho_ten') },
     { width: 150, label: t('loai_phan_anh') },
-
-    // { width: 150, label: t('loai_dia_diem') },
-    // { width: 200, label: t('ten_dia_diem') },
     { width: 220, label: 'Email' },
     { width: 140, label: t('so_dien_thoai') },
     { width: 140, align: 'center', label: t('ngay_gui') },
@@ -184,7 +172,6 @@ export default function Page() {
     const globalIndex = (responsePage - 1) * rowsPerPage + idx + 1
 
     const typeLabel = feedbackTypeOptions.find(opt => opt.value === row.type)?.label || row.type
-    const locationTypeLabel = locationTypeOptions.find(opt => opt.value === row.locationType)?.label || row.locationType
 
     return (
       <TableRow key={row.id} hover sx={{ height: 50 }}>
@@ -203,18 +190,6 @@ export default function Page() {
             {typeLabel}
           </Typography>
         </TableCell>
-        {/* <TableCell padding="none">
-          <Typography className="w-[140px] truncate" variant="body2" color="text.secondary">
-            {locationTypeLabel}
-          </Typography>
-        </TableCell>
-        <TableCell padding="none">
-          <Tooltip placement="top" title={row.locationName}>
-            <Typography className="w-[180px] truncate" variant="body2" color="text.secondary">
-              {row.locationName || '-'}
-            </Typography>
-          </Tooltip>
-        </TableCell> */}
         <TableCell padding="none">
           <Typography className="w-[200px] truncate" variant="body2" color="text.secondary">
             {row.email || '-'}
@@ -271,10 +246,6 @@ export default function Page() {
     setPage(0)
   }
 
-  const handleLocationTypeFilterChange = (value: string) => {
-    setLocationTypeFilter(value)
-    setPage(0)
-  }
 
   const headerLeft = (
     <Box display="flex" gap={2}>

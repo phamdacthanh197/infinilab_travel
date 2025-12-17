@@ -1,5 +1,5 @@
 import { BaseApiService } from '../../base.service'
-import type { PaginationRequest, RequestConfig, ResponseDto, ResponsePagingDto } from '../../../types/common'
+import type { PaginationRequest, ResponseDto, ResponsePagingDto } from '../../../types/common'
 import { accommodationMockService } from '@/lib/mock/accommodation.mock'
 
 export interface AccommodationDto {
@@ -48,44 +48,67 @@ export class AccommodationService extends BaseApiService {
   }
 
   list = async (
-    params?: AccommodationListQueryParams,
-    config?: RequestConfig
+    params?: AccommodationListQueryParams
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
   ): Promise<ResponsePagingDto<AccommodationDto>> => {
     return accommodationMockService.list(params)
   }
 
-  getById = async (id: string, config?: RequestConfig): Promise<ResponseDto<AccommodationDto>> => {
+  getById = async (
+    id: string
+    // eslint-disable-next-line lines-around-comment
+
+    // config?: RequestConfig
+  ): Promise<ResponseDto<AccommodationDto>> => {
     return accommodationMockService.getById(id)
   }
 
   create = async (
-    data: AccommodationCreateRequestDto,
-    config?: RequestConfig
+    data: AccommodationCreateRequestDto
+    // eslint-disable-next-line lines-around-comment
+
+    // config?: RequestConfig
   ): Promise<ResponseDto<{ id: string }>> => {
     return accommodationMockService.create(data)
   }
 
   update = async (
     id: string,
-    data: AccommodationUpdateRequestDto,
-    config?: RequestConfig
+    data: AccommodationUpdateRequestDto
+    // eslint-disable-next-line lines-around-comment
+
+    // config?: RequestConfig
   ): Promise<ResponseDto<{ id: string }>> => {
     return accommodationMockService.update(id, data)
   }
 
-  deleteById = async (id: string, config?: RequestConfig): Promise<ResponseDto<{ id: string }>> => {
+  deleteById = async (
+    id: string
+    // eslint-disable-next-line lines-around-comment
+
+    // config?: RequestConfig
+  ): Promise<ResponseDto<{ id: string }>> => {
     return accommodationMockService.deleteById(id)
   }
 
-  activate = async (id: string, config?: RequestConfig): Promise<ResponseDto<{ id: string }>> => {
+  activate = async (
+    id: string
+    // eslint-disable-next-line lines-around-comment
+
+    // config?: RequestConfig
+  ): Promise<ResponseDto<{ id: string }>> => {
     return accommodationMockService.activate(id)
   }
 
-  suspend = async (id: string, config?: RequestConfig): Promise<ResponseDto<{ id: string }>> => {
+  suspend = async (
+    id: string
+    // eslint-disable-next-line lines-around-comment
+
+    // config?: RequestConfig
+  ): Promise<ResponseDto<{ id: string }>> => {
     return accommodationMockService.suspend(id)
   }
 }
 
 export const accommodationService = new AccommodationService()
-
-
