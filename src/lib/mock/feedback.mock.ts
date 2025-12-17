@@ -95,8 +95,8 @@ const getStorageData = (): FeedbackDto[] => {
   }
 
   setStorageData(initialFeedbackMockData)
-  
-return initialFeedbackMockData
+
+  return initialFeedbackMockData
 }
 
 const setStorageData = (data: FeedbackDto[]): void => {
@@ -182,6 +182,7 @@ export const feedbackMockService = {
 
     const storageData = getStorageData()
     const newId = String(Date.now())
+
 
     const newItem: FeedbackDto = {
       id: newId,

@@ -160,7 +160,7 @@ export default function Page() {
                             message: 'Định dạng ảnh không hợp lệ. Chỉ hỗ trợ jpg, png, webp',
                           })
                           
-return
+                          return
                         }
 
                         clearErrors('coverImage')

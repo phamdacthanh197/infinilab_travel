@@ -121,30 +121,6 @@ export default function Page() {
               />
             </Grid>
 
-            <Grid size={{ xs: 12, md: 4 }}>
-              <Controller
-                name="order"
-                control={control}
-                render={({ field }) => (
-                  <CustomTextField
-                    {...field}
-                    fullWidth
-                    type="number"
-                    label={t('thu_tu')}
-                    error={!!errors.order}
-                    helperText={errors.order?.message}
-                    placeholder={t('thu_tu')}
-                    value={field.value || ''}
-                    onChange={e => {
-                      const value = e.target.value
-
-                      field.onChange(value === '' ? undefined : parseInt(value, 10))
-                    }}
-                  />
-                )}
-              />
-            </Grid>
-
             <Grid size={{ xs: 12 }}>
               <Box display="flex" gap={2}>
                 <Button type="submit" variant="contained" loading={isSubmitting} disabled={isSubmitting}>

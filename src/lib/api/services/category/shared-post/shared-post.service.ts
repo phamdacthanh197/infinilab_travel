@@ -1,5 +1,5 @@
 import { BaseApiService } from '../../base.service'
-import type { PaginationRequest, RequestConfig, ResponseDto, ResponsePagingDto } from '../../../types/common'
+import type { PaginationRequest,  ResponseDto, ResponsePagingDto } from '../../../types/common'
 import { sharedPostMockService } from '@/lib/mock/shared-post.mock'
 
 export interface SharedPostDto {
@@ -40,43 +40,64 @@ export class SharedPostService extends BaseApiService {
   }
 
   list = async (
-    params?: SharedPostListQueryParams,
-    config?: RequestConfig
+    params?: SharedPostListQueryParams
+
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
   ): Promise<ResponsePagingDto<SharedPostDto>> => {
     return sharedPostMockService.list(params)
   }
 
-  getById = async (id: string, config?: RequestConfig): Promise<ResponseDto<SharedPostDto>> => {
+  getById = async (
+    id: string
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
+  ): Promise<ResponseDto<SharedPostDto>> => {
     return sharedPostMockService.getById(id)
   }
 
   create = async (
-    data: SharedPostCreateRequestDto,
-    config?: RequestConfig
+    data: SharedPostCreateRequestDto
+
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
   ): Promise<ResponseDto<{ id: string }>> => {
     return sharedPostMockService.create(data)
   }
 
   update = async (
     id: string,
-    data: SharedPostUpdateRequestDto,
-    config?: RequestConfig
+    data: SharedPostUpdateRequestDto
+
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
   ): Promise<ResponseDto<{ id: string }>> => {
     return sharedPostMockService.update(id, data)
   }
 
-  deleteById = async (id: string, config?: RequestConfig): Promise<ResponseDto<{ id: string }>> => {
+  deleteById = async (
+    id: string
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
+  ): Promise<ResponseDto<{ id: string }>> => {
     return sharedPostMockService.deleteById(id)
   }
 
-  activate = async (id: string, config?: RequestConfig): Promise<ResponseDto<{ id: string }>> => {
+  activate = async (
+    id: string
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
+  ): Promise<ResponseDto<{ id: string }>> => {
     return sharedPostMockService.activate(id)
   }
 
-  suspend = async (id: string, config?: RequestConfig): Promise<ResponseDto<{ id: string }>> => {
+  suspend = async (
+    id: string
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
+  ): Promise<ResponseDto<{ id: string }>> => {
     return sharedPostMockService.suspend(id)
   }
 }
 
 export const sharedPostService = new SharedPostService()
-

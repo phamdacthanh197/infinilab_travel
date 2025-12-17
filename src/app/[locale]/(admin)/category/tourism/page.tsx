@@ -89,7 +89,8 @@ export default function Page() {
     } catch (error) {
       return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 };
     }
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [data]);
 
   const handleDeleteItem = async (data: Row) => {
     await handleDelete(data.id);
@@ -149,10 +150,11 @@ export default function Page() {
 
   const columns: Column[] = [
     { width: 60, align: 'center', label: t('stt') },
-    { width: 220, label: t('dia_diem') },
-    { label: t('ngay_dang') },
-    { label: t('trang_thai') },
-    { width: 140, label: '' },
+    { width: 250, label: t('dia_diem') },
+    { width: 200, label: t('dia_chi') },
+    { width: 200, align: 'center', label: t('ngay_dang') },
+    { width: 150, align: 'center', label: t('trang_thai') },
+    { width: 120, align: 'right', label: '' },
   ];
 
   const renderRow = (row: Row, idx: number) => {
@@ -161,19 +163,26 @@ export default function Page() {
 
     return (
       <TableRow key={row.id} hover sx={{ height: 50 }}>
-        <TableCell align="center">{globalIndex}</TableCell>
-        <TableCell>
+        <TableCell align="center" padding="none">{globalIndex}</TableCell>
+        <TableCell padding="none">
           <Tooltip placement="top" title={row.name}>
-            <Typography className="w-[220px] truncate" color="text.primary" variant="body1">
+            <Typography className="w-[250px] truncate" color="text.primary" variant="body1">
               {row.name}
             </Typography>
           </Tooltip>
         </TableCell>
-        <TableCell>{DateTime.format(row.createdAt)}</TableCell>
-        <TableCell>
+        <TableCell padding="none">
+          <Tooltip placement="top" title={row.address}>
+            <Typography className="w-[200px] truncate" variant="body2" color="text.secondary">
+              {row.address || '-'}
+            </Typography>
+          </Tooltip>
+        </TableCell>
+        <TableCell align="center" padding="none">{DateTime.format(row.createdAt)}</TableCell>
+        <TableCell align="center" padding="none">
           <ChipStatus status={row.status} />
         </TableCell>
-        <TableCell align="right">
+        <TableCell align="right" padding="none">
           <Box display="flex" gap={1} justifyContent="flex-end">
             <Tooltip placement="top" title={isActive ? t('khoa') : t('mo_khoa')}>
               <Switch

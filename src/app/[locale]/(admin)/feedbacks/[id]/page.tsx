@@ -1,3 +1,4 @@
+/* eslint-disable newline-before-return */
 'use client'
 
 import { useEffect, useMemo } from 'react'
@@ -19,7 +20,7 @@ import ImageUploadField from '@/components/share/ImageUploadField'
 
 import { useDisplayApiError } from '@/hooks/common/error'
 import { useFeedback } from '@/hooks/feedback/feedback'
-import { Link as NextLink, useRouter } from '@/i18n/navigation'
+import { Link as NextLink } from '@/i18n/navigation'
 
 const createFormSchema = (t: any) =>
     z.object({
@@ -54,7 +55,6 @@ const locationTypeOptions = [
 
 export default function Page() {
     const t = useTranslations('feedbacks')
-    const router = useRouter()
     const params = useParams()
     const id = params?.id as string
 
@@ -238,7 +238,7 @@ export default function Page() {
                                                     type: 'validate',
                                                     message: 'Định dạng ảnh không hợp lệ. Chỉ hỗ trợ jpg, png, webp',
                                                 })
-                                                
+
 return
                                             }
 

@@ -92,6 +92,7 @@ export default function Page() {
         } catch (error) {
             return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 }
         }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [data])
 
     const handleDeleteItem = async (data: Row) => {
