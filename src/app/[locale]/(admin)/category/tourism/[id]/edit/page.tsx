@@ -24,15 +24,16 @@ import {
 import { useUpload } from '@/hooks/upload'
 import { useRouter } from '@/i18n/navigation'
 import { useAppActions } from '@/utils/use-app-actions'
-import { initialMockData } from '@/lib/mock/tourist-destination.mock' 
+import { ROUTES } from '@/constants/routes'
+import { initialMockData } from '@/lib/mock/tourist-destination.mock'
 
 const createFormSchema = (t: any) =>
   z.object({
     topic: z.string().min(1, { message: t('vui_long_nhap_day_du_thong_tin') }),
     name: z.string().min(1, { message: t('vui_long_nhap_ten_dia_diem') }),
     address: z.string().optional(),
-    province: z.string().optional(), 
-    ward: z.string().optional(),     
+    province: z.string().optional(),
+    ward: z.string().optional(),
     image: z.union([z.instanceof(File), z.string()]).optional(),
     description: z.string().optional(),
     fairyTale: z.string().optional(),
@@ -62,15 +63,15 @@ export default function Page() {
   const provinceOptions = useMemo(() => {
     const uniqueProvinces = Array.from(new Set(initialMockData.map(item => item.province).filter(Boolean)))
 
-    
-return uniqueProvinces.map(prov => ({ value: prov, label: prov }))
+
+    return uniqueProvinces.map(prov => ({ value: prov, label: prov }))
   }, [])
 
   const wardOptions = useMemo(() => {
     const uniqueWards = Array.from(new Set(initialMockData.map(item => item.ward).filter(Boolean)))
 
-    
-return uniqueWards.map(ward => ({ value: ward, label: ward }))
+
+    return uniqueWards.map(ward => ({ value: ward, label: ward }))
   }, [])
 
   const {
@@ -104,8 +105,8 @@ return uniqueWards.map(ward => ({ value: ward, label: ward }))
         topic: 'nghi-duong',
         name: detail.name ?? '',
         address: detail.address ?? '',
-        province: detail.province ?? '', 
-        ward: detail.ward ?? '',         
+        province: detail.province ?? '',
+        ward: detail.ward ?? '',
         description: detail.description ?? '',
         fairyTale: detail.fairyTale ?? '',
         image: detail.images?.[0] ?? '',
@@ -143,7 +144,7 @@ return uniqueWards.map(ward => ({ value: ward, label: ward }))
         message: t('cap_nhat_thanh_cong'),
       })
 
-      router.push('/category/tourism')
+      router.push(ROUTES.CATEGORY.TOURISM.LIST)
     } catch (error) {
       displayError(error)
     }
@@ -233,8 +234,8 @@ return uniqueWards.map(ward => ({ value: ward, label: ward }))
                     placeholder="Chọn Xã/Phường"
                     disabled={isFetching}
                   >
-                     {/* Render Mock Data */}
-                     {wardOptions.map(option => (
+                    {/* Render Mock Data */}
+                    {wardOptions.map(option => (
                       <MenuItem key={option.value} value={option.value}>
                         {option.label}
                       </MenuItem>
@@ -244,7 +245,7 @@ return uniqueWards.map(ward => ({ value: ward, label: ward }))
               />
             </Grid>
 
-             <Grid size={{ xs: 12, md: 4 }}>
+            <Grid size={{ xs: 12, md: 4 }}>
               <Controller
                 name="province"
                 control={control}
@@ -270,7 +271,7 @@ return uniqueWards.map(ward => ({ value: ward, label: ward }))
               />
             </Grid>
 
-           
+
 
             <Grid size={{ xs: 12 }}>
               <Controller
@@ -289,8 +290,8 @@ return uniqueWards.map(ward => ({ value: ward, label: ward }))
                             type: 'validate',
                             message: 'Định dạng ảnh không hợp lệ. Chỉ hỗ trợ jpg, png, webp',
                           })
-                          
-return
+
+                          return
                         }
 
                         clearErrors('image')

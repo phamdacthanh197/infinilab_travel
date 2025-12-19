@@ -18,6 +18,8 @@ import Editor from '@/components/share/TextEditor/RichTextEditor'
 import ImageUploadField from '@/components/share/ImageUploadField'
 
 
+
+import { ROUTES } from '@/constants/routes'
 import { useDisplayApiError } from '@/hooks/common/error'
 import { useFeedback } from '@/hooks/feedback/feedback'
 import { Link as NextLink } from '@/i18n/navigation'
@@ -239,7 +241,7 @@ export default function Page() {
                                                     message: 'Định dạng ảnh không hợp lệ. Chỉ hỗ trợ jpg, png, webp',
                                                 })
 
-return
+                                                return
                                             }
 
                                             clearErrors('coverImage')
@@ -281,7 +283,7 @@ return
 
                     <Grid size={{ xs: 12 }}>
                         <Box display="flex" gap={2} justifyContent="flex-start">
-                            <Button component={NextLink} href="/feedbacks" variant="tonal">
+                            <Button component={NextLink} href={ROUTES.FEEDBACKS} variant="tonal">
                                 {t('tro_lai')}
                             </Button>
                         </Box>

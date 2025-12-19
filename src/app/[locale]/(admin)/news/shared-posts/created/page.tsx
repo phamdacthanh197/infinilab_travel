@@ -15,6 +15,7 @@ import ImageUploadField from '@/components/share/ImageUploadField'
 import Editor from '@/components/share/TextEditor/RichTextEditor'
 
 import { useDisplayApiError } from '@/hooks/common/error'
+import { ROUTES } from '@/constants/routes'
 import { useCreateSharedPost } from '@/hooks/news/shared-post'
 import { useRouter } from '@/i18n/navigation'
 import { useUpload } from '@/hooks/upload'
@@ -86,7 +87,7 @@ export default function Page() {
         message: t('tao_moi_thanh_cong'),
       })
 
-      router.push('/news/shared-posts')
+      router.push(ROUTES.NEWS.SHARED.LIST)
     } catch (error) {
       displayError(error)
     }
@@ -159,7 +160,7 @@ export default function Page() {
                             type: 'validate',
                             message: 'Định dạng ảnh không hợp lệ. Chỉ hỗ trợ jpg, png, webp',
                           })
-                          
+
                           return
                         }
 

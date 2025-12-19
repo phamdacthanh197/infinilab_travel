@@ -21,6 +21,7 @@ import { useDisplayApiError } from '@/hooks/common/error'
 import { useCreateOcop, useOcop, useUpdateOcop } from '@/hooks/ocop/ocop'
 import { Link as NextLink } from '@/i18n/navigation'
 import { useAppActions } from '@/utils/use-app-actions'
+import { ROUTES } from '@/constants/routes'
 
 const createFormSchema = (t: any) =>
   z.object({
@@ -122,7 +123,7 @@ export default function Page() {
         showNotification({ message: t('cap_nhat_thanh_cong') })
       }
 
-      router.push('/ocop')
+      router.push(ROUTES.CATEGORY.OCOP.LIST)
     } catch (error: any) {
       displayError(error)
     }
@@ -272,7 +273,7 @@ export default function Page() {
                 >
                   {t('luu')}
                 </Button>
-                <Button component={NextLink} href="/ocop" variant="tonal">
+                <Button component={NextLink} href={ROUTES.CATEGORY.OCOP.LIST} variant="tonal">
                   {t('tro_lai')}
                 </Button>
               </Box>

@@ -17,6 +17,7 @@ import ImageUploadField from '@/components/share/ImageUploadField'
 import Editor from '@/components/share/TextEditor/RichTextEditor'
 
 import { useDisplayApiError } from '@/hooks/common/error'
+import { ROUTES } from '@/constants/routes'
 import { useSharedPost, useUpdateSharedPost } from '@/hooks/news/shared-post'
 import { useUpload } from '@/hooks/upload'
 import { useRouter } from '@/i18n/navigation'
@@ -109,7 +110,7 @@ export default function Page() {
                 message: t('cap_nhat_thanh_cong'),
             })
 
-            router.push('/news/shared-posts')
+            router.push(ROUTES.NEWS.SHARED.LIST)
         } catch (error) {
             displayError(error)
         }

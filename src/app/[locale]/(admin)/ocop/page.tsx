@@ -32,6 +32,7 @@ import { useOcops } from '@/hooks/ocop/ocop'
 import type { OcopDto, OcopListQueryParams } from '@/lib/api/services/ocop/ocop.service'
 import DateTime from '@/utils/date-time'
 import { Link as NextLink } from '@/i18n/navigation'
+import { ROUTES } from '@/constants/routes'
 
 type Row = OcopDto
 
@@ -205,7 +206,7 @@ export default function Page() {
               />
             </Tooltip>
             <Tooltip placement="top" title={t('xem_chi_tiet')}>
-              <IconButton component={NextLink} href={`/ocop/${row.id}`}>
+              <IconButton component={NextLink} href={ROUTES.CATEGORY.OCOP.DETAIL(row.id)}>
                 <i className="tabler-eye" />
               </IconButton>
             </Tooltip>
@@ -265,7 +266,7 @@ export default function Page() {
     <Button
       variant="contained"
       component={NextLink}
-      href="/ocop/create"
+      href={ROUTES.CATEGORY.OCOP.CREATE}
       startIcon={<i className="tabler-plus" />}
       sx={{ width: 140 }}
     >

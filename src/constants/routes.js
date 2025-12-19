@@ -2,26 +2,51 @@ export const ROUTES = {
   DASHBOARD: '/dashboard',
 
   CATEGORY: {
-    TOURISM: '/category/tourism',
+    TOURISM: {
+      LIST: '/category/tourism',
+      CREATE: '/category/tourism/created',
+      EDIT: id => `/category/tourism/${id}/edit`
+    },
     ACCOMMODATION: {
       LIST: '/category/accommodation',
       CREATE: '/category/accommodation/create',
-      UPDATE: id => `/category/accommodation/${id}/edit`
+      EDIT: id => `/category/accommodation/${id}/edit`
     },
     RESTAURANT: '/category/restaurant',
-    OCOP: '/ocop'
+    OCOP: {
+      LIST: '/ocop',
+      CREATE: '/ocop/create',
+      DETAIL: id => `/ocop/${id}`
+    }
   },
 
   NEWS: {
-    SHARED: '/news/shared-posts',
+    SHARED: {
+      LIST: '/news/shared-posts',
+      CREATE: '/news/shared-posts/created',
+      EDIT: id => `/news/shared-posts/${id}/updated`
+    },
     EVENTS: '/news/events',
     GENERAL: '/news/general'
   },
 
-  USER_MANAGEMENT: '/users',
-  ADMIN_ACCOUNTS: '/admin-accounts',
+  USER_MANAGEMENT: {
+    LIST: '/users',
+    CREATE: '/users/create',
+    DETAIL: id => `/users/${id}`
+  },
+  ADMIN_ACCOUNTS: {
+    LIST: '/admin-account',
+    CREATE: '/admin-account/created',
+    EDIT: id => `/admin-account/${id}/edit`
+  },
   FEEDBACKS: '/feedbacks',
-  FAQ: '/faq',
+  FAQ: {
+    LIST: '/faq',
+    CREATE: '/faq/created',
+    DETAIL: id => `/faq/${id}`,
+    EDIT: id => `/faq/${id}`
+  },
   REPORTS: '/reports',
   SETTINGS: '/settings',
   LOGIN: '/login',
