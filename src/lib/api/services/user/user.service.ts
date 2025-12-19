@@ -1,0 +1,81 @@
+import { BaseApiService } from '../base.service'
+import type { PaginationRequest, ResponseDto, ResponsePagingDto } from '../../types/common'
+import { userMockService } from '@/lib/mock/user.mock'
+
+export interface UserDto {
+  id: string
+  fullName: string
+  email: string
+  phoneNumber: string
+  status: 'active' | 'inactive'
+  createdAt: string
+  updatedAt: string
+}
+
+export interface UserCreateRequestDto {
+  fullName: string
+  email: string
+  phoneNumber: string
+  password?: string
+}
+
+export interface UserListQueryParams extends PaginationRequest {
+  status?: 'active' | 'inactive'
+  search?: string
+}
+
+export class UserService extends BaseApiService {
+  constructor() {
+    super('/users')
+  }
+
+  list = async (
+    params?: UserListQueryParams
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
+  ): Promise<ResponsePagingDto<UserDto>> => {
+    return userMockService.list(params)
+  }
+
+  getById = async (
+    id: string
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
+  ): Promise<ResponseDto<UserDto>> => {
+    return userMockService.getById(id)
+  }
+
+  deleteById = async (
+    id: string
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
+  ): Promise<ResponseDto<{ id: string }>> => {
+    return userMockService.deleteById(id)
+  }
+
+  create = async (
+    data: UserCreateRequestDto
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
+  ): Promise<ResponseDto<{ id: string }>> => {
+    return userMockService.create(data)
+  }
+
+  activate = async (
+    id: string
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
+  ): Promise<ResponseDto<{ id: string }>> => {
+    return userMockService.activate(id)
+  }
+
+  suspend = async (
+    id: string
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
+  ): Promise<ResponseDto<{ id: string }>> => {
+    return userMockService.suspend(id)
+  }
+}
+
+export const userService = new UserService()

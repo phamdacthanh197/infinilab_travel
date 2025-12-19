@@ -11,6 +11,7 @@ import { useTranslations } from 'next-intl'
 import CustomTextField from '@core/components/mui/TextField'
 import Editor from '@/components/share/TextEditor/RichTextEditor'
 
+import { ROUTES } from '@/constants/routes'
 import { useFaq } from '@/hooks/faq/faq'
 import { Link as NextLink } from '@/i18n/navigation'
 
@@ -66,7 +67,7 @@ export default function Page() {
 
           <Grid size={{ xs: 12 }}>
             <Box display="flex" gap={2} justifyContent="flex-start">
-              <Button component={NextLink} href="/faq" variant="tonal">
+              <Button component={NextLink} href={ROUTES.FAQ.LIST} variant="tonal">
                 {t('tro_lai')}
               </Button>
             </Box>

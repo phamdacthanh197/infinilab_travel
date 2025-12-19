@@ -43,7 +43,7 @@ const verticalMenuData = (t: ReturnType<typeof useTranslations>): VerticalMenuDa
       children: [
         {
           label: translations.dia_diem_du_lich,
-          href: ROUTES.CATEGORY.TOURISM
+          href: ROUTES.CATEGORY.TOURISM.LIST
         },
         {
           label: translations.dia_diem_luu_tru,
@@ -55,7 +55,7 @@ const verticalMenuData = (t: ReturnType<typeof useTranslations>): VerticalMenuDa
         },
         {
           label: translations.san_pham_ocop,
-          href: ROUTES.CATEGORY.OCOP
+          href: ROUTES.CATEGORY.OCOP.LIST
         }
       ]
     },
@@ -66,7 +66,7 @@ const verticalMenuData = (t: ReturnType<typeof useTranslations>): VerticalMenuDa
       children: [
         {
           label: translations.bai_viet_chia_se,
-          href: ROUTES.NEWS.SHARED
+          href: ROUTES.NEWS.SHARED.LIST
         },
         {
           label: translations.le_hoi_su_kien,
@@ -81,13 +81,13 @@ const verticalMenuData = (t: ReturnType<typeof useTranslations>): VerticalMenuDa
 
     {
       label: translations.quan_ly_nguoi_dung,
-      href: ROUTES.USER_MANAGEMENT,
+      href: ROUTES.USER_MANAGEMENT.LIST,
       icon: 'tabler-users'
     },
 
     {
       label: translations.quan_ly_tai_khoan_quan_tri,
-      href: ROUTES.ADMIN_ACCOUNTS,
+      href: ROUTES.ADMIN_ACCOUNTS.LIST,
       icon: 'tabler-user-shield'
     },
 
@@ -101,7 +101,7 @@ const verticalMenuData = (t: ReturnType<typeof useTranslations>): VerticalMenuDa
         },
         {
           label: translations.faq,
-          href: ROUTES.FAQ,
+          href: ROUTES.FAQ.LIST,
         },
       ],
     },

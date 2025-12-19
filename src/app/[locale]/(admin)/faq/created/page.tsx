@@ -13,6 +13,7 @@ import { useTranslations } from 'next-intl'
 import CustomTextField from '@core/components/mui/TextField'
 import Editor from '@/components/share/TextEditor/RichTextEditor'
 
+import { ROUTES } from '@/constants/routes'
 import { useDisplayApiError } from '@/hooks/common/error'
 import { useCreateFaq } from '@/hooks/faq/faq'
 import { useRouter } from '@/i18n/navigation'
@@ -67,7 +68,7 @@ export default function Page() {
         message: t('tao_moi_thanh_cong'),
       })
 
-      router.push('/faq')
+      router.push(ROUTES.FAQ.LIST)
     } catch (error) {
       displayError(error)
     }

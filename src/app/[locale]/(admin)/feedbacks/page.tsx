@@ -30,6 +30,7 @@ import { usePagination } from '@/hooks/common/pagination'
 import { useFeedbacks } from '@/hooks/feedback/feedback'
 import type { FeedbackDto, FeedbackListQueryParams } from '@/lib/api/services/feedback/feedback.service'
 import DateTime from '@/utils/date-time'
+import { ROUTES } from '@/constants/routes'
 import { Link as NextLink } from '@/i18n/navigation'
 
 type Row = FeedbackDto
@@ -216,7 +217,7 @@ export default function Page() {
               />
             </Tooltip>
             <Tooltip placement="top" title={t('xem_chi_tiet')}>
-              <IconButton component={NextLink} href={`/feedbacks/${row.id}`}>
+              <IconButton component={NextLink} href={`${ROUTES.FEEDBACKS}/${row.id}`}>
                 <i className="tabler-eye" />
               </IconButton>
             </Tooltip>

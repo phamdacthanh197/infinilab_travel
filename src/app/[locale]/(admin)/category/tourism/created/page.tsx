@@ -1,199 +1,200 @@
-  'use client'
+'use client'
 
-  import { useMemo } from 'react'
+import { useMemo } from 'react'
 
-  import {
-    Box,
-    Button,
-    Grid,
-    MenuItem,
-    Paper,
-    Typography,
-  } from '@mui/material'
+import {
+  Box,
+  Button,
+  Grid,
+  MenuItem,
+  Paper,
+  Typography,
+} from '@mui/material'
 
-  import { zodResolver } from '@hookform/resolvers/zod'
-  import { Controller, useForm } from 'react-hook-form'
-  import * as z from 'zod'
+import { zodResolver } from '@hookform/resolvers/zod'
+import { Controller, useForm } from 'react-hook-form'
+import * as z from 'zod'
 
-  import { useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 
-  import CustomTextField from '@core/components/mui/TextField'
-  import ImageUploadField from '@/components/share/ImageUploadField'
-  import Editor from '@/components/share/TextEditor/RichTextEditor'
+import CustomTextField from '@core/components/mui/TextField'
+import ImageUploadField from '@/components/share/ImageUploadField'
+import Editor from '@/components/share/TextEditor/RichTextEditor'
 
-  import { useDisplayApiError } from '@/hooks/common/error'
-  import { useCreateTouristDestination } from '@/hooks/category/tourism/tourist-destination'
-  import { useRouter } from '@/i18n/navigation'
-  import { useUpload } from '@/hooks/upload'
-  import { useAppActions } from '@/utils/use-app-actions'
-import { initialMockData } from '@/lib/mock/tourist-destination.mock' 
+import { useDisplayApiError } from '@/hooks/common/error'
+import { useCreateTouristDestination } from '@/hooks/category/tourism/tourist-destination'
+import { useRouter } from '@/i18n/navigation'
+import { ROUTES } from '@/constants/routes'
+import { useUpload } from '@/hooks/upload'
+import { useAppActions } from '@/utils/use-app-actions'
+import { initialMockData } from '@/lib/mock/tourist-destination.mock'
 
 
-  const createFormSchema = (t: any) =>
-    z.object({
-      topic: z.string().min(1, { message: t('vui_long_nhap_day_du_thong_tin') }),
-      name: z.string().min(1, { message: t('vui_long_nhap_ten_dia_diem') }),
-      address: z.string().optional(),
-      province: z.string().optional(), 
-      ward: z.string().optional(),     
-      description: z.string().optional(),
-      fairyTale: z.string().optional(),
-      image: z.union([z.instanceof(File), z.string()]).optional(),
-    })
+const createFormSchema = (t: any) =>
+  z.object({
+    topic: z.string().min(1, { message: t('vui_long_nhap_day_du_thong_tin') }),
+    name: z.string().min(1, { message: t('vui_long_nhap_ten_dia_diem') }),
+    address: z.string().optional(),
+    province: z.string().optional(),
+    ward: z.string().optional(),
+    description: z.string().optional(),
+    fairyTale: z.string().optional(),
+    image: z.union([z.instanceof(File), z.string()]).optional(),
+  })
 
-  type FormValues = z.infer<ReturnType<typeof createFormSchema>>
+type FormValues = z.infer<ReturnType<typeof createFormSchema>>
 
-  const topicOptions = [
-    { value: 'nghi-duong', label: 'Nghỉ dưỡng' },
-    { value: 'tham-quan', label: 'Tham quan' },
-    { value: 'van-hoa', label: 'Văn hóa' },
-  ]
+const topicOptions = [
+  { value: 'nghi-duong', label: 'Nghỉ dưỡng' },
+  { value: 'tham-quan', label: 'Tham quan' },
+  { value: 'van-hoa', label: 'Văn hóa' },
+]
 
-  export default function Page() {
-    const t = useTranslations('touristDestinations')
-    const router = useRouter()
-    const { showNotification } = useAppActions()
-    const { mutateAsync: createDestination } = useCreateTouristDestination()
-    const { mutateAsync: uploadImage } = useUpload()
+export default function Page() {
+  const t = useTranslations('touristDestinations')
+  const router = useRouter()
+  const { showNotification } = useAppActions()
+  const { mutateAsync: createDestination } = useCreateTouristDestination()
+  const { mutateAsync: uploadImage } = useUpload()
 
-    const formSchema = useMemo(() => createFormSchema(t), [t])
+  const formSchema = useMemo(() => createFormSchema(t), [t])
 
-    const provinceOptions = useMemo(() => {
-      const uniqueProvinces = Array.from(new Set(initialMockData.map(item => item.province).filter(Boolean)))
+  const provinceOptions = useMemo(() => {
+    const uniqueProvinces = Array.from(new Set(initialMockData.map(item => item.province).filter(Boolean)))
 
-      
-return uniqueProvinces.map(prov => ({ value: prov, label: prov }))
-    }, [])
- 
-    const wardOptions = useMemo(() => {
-      const uniqueWards = Array.from(new Set(initialMockData.map(item => item.ward).filter(Boolean)))
 
-      
-return uniqueWards.map(ward => ({ value: ward, label: ward }))
-    }, [])
+    return uniqueProvinces.map(prov => ({ value: prov, label: prov }))
+  }, [])
 
-    const {
-      control,
-      handleSubmit,
-      formState: { errors, isSubmitting },
-      setError,
-      clearErrors,
-    } = useForm<FormValues>({
-      resolver: zodResolver(formSchema),
-      defaultValues: {
-        topic: 'nghi-duong',
-        name: '',
-        address: '',
-        province: '',
-        ward: '',
-        description: '',
-        fairyTale: '',
-        image: '',
-      },
-      mode: 'onBlur',
-    })
+  const wardOptions = useMemo(() => {
+    const uniqueWards = Array.from(new Set(initialMockData.map(item => item.ward).filter(Boolean)))
 
-    const { displayError } = useDisplayApiError(setError)
 
-    const onSubmit = async (values: FormValues) => {
-      try {
-        const submitData: any = {
-          name: values.name,
-          address: values.address,
-          description: values.description,
-          fairyTale: values.fairyTale,
-        }
+    return uniqueWards.map(ward => ({ value: ward, label: ward }))
+  }, [])
 
-        // Upload image nếu là File
-        if (values.image instanceof File) {
-          submitData.images = [await uploadImage(values.image)]
-        } else if (typeof values.image === 'string' && values.image) {
-          submitData.images = [values.image]
-        } else {
-          submitData.images = []
-        }
+  const {
+    control,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+    setError,
+    clearErrors,
+  } = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      topic: 'nghi-duong',
+      name: '',
+      address: '',
+      province: '',
+      ward: '',
+      description: '',
+      fairyTale: '',
+      image: '',
+    },
+    mode: 'onBlur',
+  })
 
-        await createDestination(submitData)
+  const { displayError } = useDisplayApiError(setError)
 
-        showNotification({
-          title: t('thanh_cong'),
-          message: t('tao_moi_thanh_cong'),
-        })
-
-        router.push('/category/tourism')
-      } catch (error) {
-        displayError(error)
+  const onSubmit = async (values: FormValues) => {
+    try {
+      const submitData: any = {
+        name: values.name,
+        address: values.address,
+        description: values.description,
+        fairyTale: values.fairyTale,
       }
+
+      // Upload image nếu là File
+      if (values.image instanceof File) {
+        submitData.images = [await uploadImage(values.image)]
+      } else if (typeof values.image === 'string' && values.image) {
+        submitData.images = [values.image]
+      } else {
+        submitData.images = []
+      }
+
+      await createDestination(submitData)
+
+      showNotification({
+        title: t('thanh_cong'),
+        message: t('tao_moi_thanh_cong'),
+      })
+
+      router.push(ROUTES.CATEGORY.TOURISM.LIST)
+    } catch (error) {
+      displayError(error)
     }
+  }
 
-    return (
-      <Box display="flex" flexDirection="column" gap={4} flex={1}>
-        <Typography variant="h5" fontWeight={700}>
-          {t('them_dia_diem')}
-        </Typography>
+  return (
+    <Box display="flex" flexDirection="column" gap={4} flex={1}>
+      <Typography variant="h5" fontWeight={700}>
+        {t('them_dia_diem')}
+      </Typography>
 
-        <Paper className="p-6 common-paper" elevation={0}>
-          <form onSubmit={handleSubmit(onSubmit)} noValidate>
-            <Grid container spacing={4}>
-              <Grid size={{ xs:12 ,md:4}}>
-                <Controller
-                  name="topic"
-                  control={control}
-                  render={({ field }) => (
-                    <CustomTextField
-                      {...field}
-                      fullWidth
-                      select
-                      label="Chủ đề"
-                      error={!!errors.topic}
-                      helperText={errors.topic?.message}
-                    >
-                      {topicOptions.map(option => (
-                        <MenuItem key={option.value} value={option.value}>
-                          {option.label}
-                        </MenuItem>
-                      ))}
-                    </CustomTextField>
-                  )}
-                />
-              </Grid>
+      <Paper className="p-6 common-paper" elevation={0}>
+        <form onSubmit={handleSubmit(onSubmit)} noValidate>
+          <Grid container spacing={4}>
+            <Grid size={{ xs: 12, md: 4 }}>
+              <Controller
+                name="topic"
+                control={control}
+                render={({ field }) => (
+                  <CustomTextField
+                    {...field}
+                    fullWidth
+                    select
+                    label="Chủ đề"
+                    error={!!errors.topic}
+                    helperText={errors.topic?.message}
+                  >
+                    {topicOptions.map(option => (
+                      <MenuItem key={option.value} value={option.value}>
+                        {option.label}
+                      </MenuItem>
+                    ))}
+                  </CustomTextField>
+                )}
+              />
+            </Grid>
 
-              <Grid size={{ xs:12 ,md:8}}>
-                <Controller
-                  name="name"
-                  control={control}
-                  render={({ field }) => (
-                    <CustomTextField
-                      {...field}
-                      fullWidth
-                      label={t('ten_dia_diem')}
-                      required
-                      error={!!errors.name}
-                      helperText={errors.name?.message}
-                      placeholder={t('ten_dia_diem')}
-                    />
-                  )}
-                />
-              </Grid>
+            <Grid size={{ xs: 12, md: 8 }}>
+              <Controller
+                name="name"
+                control={control}
+                render={({ field }) => (
+                  <CustomTextField
+                    {...field}
+                    fullWidth
+                    label={t('ten_dia_diem')}
+                    required
+                    error={!!errors.name}
+                    helperText={errors.name?.message}
+                    placeholder={t('ten_dia_diem')}
+                  />
+                )}
+              />
+            </Grid>
 
-              <Grid size={{ xs:12, md:4}}>
-                <Controller
-                  name="address"
-                  control={control}
-                  render={({ field }) => (
-                    <CustomTextField
-                      {...field}
-                      fullWidth
-                      label={t('dia_chi')}
-                      error={!!errors.address}
-                      helperText={errors.address?.message}
-                      placeholder={t('dia_chi')}
-                    />
-                  )}
-                />
-              </Grid>
+            <Grid size={{ xs: 12, md: 4 }}>
+              <Controller
+                name="address"
+                control={control}
+                render={({ field }) => (
+                  <CustomTextField
+                    {...field}
+                    fullWidth
+                    label={t('dia_chi')}
+                    error={!!errors.address}
+                    helperText={errors.address?.message}
+                    placeholder={t('dia_chi')}
+                  />
+                )}
+              />
+            </Grid>
 
-              <Grid size={{ xs: 12, md: 4 }}>
+            <Grid size={{ xs: 12, md: 4 }}>
               <Controller
                 name="province"
                 control={control}
@@ -216,8 +217,8 @@ return uniqueWards.map(ward => ({ value: ward, label: ward }))
                 )}
               />
             </Grid>
-            
-              <Grid size={{ xs: 12, md: 4 }}>
+
+            <Grid size={{ xs: 12, md: 4 }}>
               <Controller
                 name="ward"
                 control={control}
@@ -241,105 +242,105 @@ return uniqueWards.map(ward => ({ value: ward, label: ward }))
               />
             </Grid>
 
-              <Grid size={{ xs:12}}>
-                <Controller
-                  name="description"
-                  control={control}
-                  render={({ field }) => (
-                    <Editor
-                      value={field.value || ''}
-                      onChange={field.onChange}
-                      label={t('mo_ta')}
-                      error={!!errors.description}
-                      helperText={errors.description?.message}
-                      placeholder={t('mo_ta')}
-                      minHeight={200}
-                      variant="outlined"
-                    />
-                  )}
-                />
-              </Grid>
+            <Grid size={{ xs: 12 }}>
+              <Controller
+                name="description"
+                control={control}
+                render={({ field }) => (
+                  <Editor
+                    value={field.value || ''}
+                    onChange={field.onChange}
+                    label={t('mo_ta')}
+                    error={!!errors.description}
+                    helperText={errors.description?.message}
+                    placeholder={t('mo_ta')}
+                    minHeight={200}
+                    variant="outlined"
+                  />
+                )}
+              />
+            </Grid>
 
-              <Grid size={{ xs:12}}>
-                <Controller
-                  name="fairyTale"
-                  control={control}
-                  render={({ field }) => (
-                    <Editor
-                      value={field.value || ''}
-                      onChange={field.onChange}
-                      label={t('cau_chuyen_co_tich')}
-                      error={!!errors.fairyTale}
-                      helperText={errors.fairyTale?.message}
-                      placeholder={t('cau_chuyen_co_tich')}
-                      minHeight={200}
-                      variant="outlined"
-                    />
-                  )}
-                />
-              </Grid>
+            <Grid size={{ xs: 12 }}>
+              <Controller
+                name="fairyTale"
+                control={control}
+                render={({ field }) => (
+                  <Editor
+                    value={field.value || ''}
+                    onChange={field.onChange}
+                    label={t('cau_chuyen_co_tich')}
+                    error={!!errors.fairyTale}
+                    helperText={errors.fairyTale?.message}
+                    placeholder={t('cau_chuyen_co_tich')}
+                    minHeight={200}
+                    variant="outlined"
+                  />
+                )}
+              />
+            </Grid>
 
-              <Grid size={{ xs:12}}>
-                <Controller
-                  name="image"
-                  control={control}
-                  render={({ field }) => (
-                    <ImageUploadField
-                      label="Hình ảnh"
-                      value={field.value}
-                      onChange={(file: File | string | null) => {
-                        if (file instanceof File) {
-                          const validTypes = ['image/jpeg', 'image/png', 'image/webp']
+            <Grid size={{ xs: 12 }}>
+              <Controller
+                name="image"
+                control={control}
+                render={({ field }) => (
+                  <ImageUploadField
+                    label="Hình ảnh"
+                    value={field.value}
+                    onChange={(file: File | string | null) => {
+                      if (file instanceof File) {
+                        const validTypes = ['image/jpeg', 'image/png', 'image/webp']
 
-                          if (!validTypes.includes(file.type)) {
-                            setError('image', {
-                              type: 'validate',
-                              message: 'Định dạng ảnh không hợp lệ. Chỉ hỗ trợ jpg, png, webp',
-                            })
-                            
-return
-                          }
+                        if (!validTypes.includes(file.type)) {
+                          setError('image', {
+                            type: 'validate',
+                            message: 'Định dạng ảnh không hợp lệ. Chỉ hỗ trợ jpg, png, webp',
+                          })
 
-                          clearErrors('image')
+                          return
                         }
 
-                        field.onChange(file ?? '')
-                      }}
-                      onError={errorMessage => setError('image', { type: 'validate', message: errorMessage })}
-                      error={errors.image?.message?.toString()}
-                      required={false}
-                      imageType="thumbnail"
-                      maxSizeMB={5}
-                      accept="image/jpeg,image/png,image/webp"
-                      id="tourist-image-upload"
-                    />
-                  )}
-                />
-              </Grid>
+                        clearErrors('image')
+                      }
 
-              <Grid size={{ xs:12}}>
-                <Box display="flex" gap={2}>
-                  <Button
-                    type="submit"
-                    variant="contained"
-                    loading={isSubmitting}
-                    disabled={isSubmitting}
-                  >
-                    {t('tao_moi')}
-                  </Button>
-                  <Button
-                    variant="tonal"
-                    color="secondary"
-                    onClick={() => router.back()}
-                    disabled={isSubmitting}
-                  >
-                    {t('huy_bo')}
-                  </Button>
-                </Box>
-              </Grid>
+                      field.onChange(file ?? '')
+                    }}
+                    onError={errorMessage => setError('image', { type: 'validate', message: errorMessage })}
+                    error={errors.image?.message?.toString()}
+                    required={false}
+                    imageType="thumbnail"
+                    maxSizeMB={5}
+                    accept="image/jpeg,image/png,image/webp"
+                    id="tourist-image-upload"
+                  />
+                )}
+              />
             </Grid>
-          </form>
-        </Paper>
-      </Box>
-    )
-  }
+
+            <Grid size={{ xs: 12 }}>
+              <Box display="flex" gap={2}>
+                <Button
+                  type="submit"
+                  variant="contained"
+                  loading={isSubmitting}
+                  disabled={isSubmitting}
+                >
+                  {t('tao_moi')}
+                </Button>
+                <Button
+                  variant="tonal"
+                  color="secondary"
+                  onClick={() => router.back()}
+                  disabled={isSubmitting}
+                >
+                  {t('huy_bo')}
+                </Button>
+              </Box>
+            </Grid>
+          </Grid>
+        </form>
+      </Paper>
+    </Box>
+  )
+}

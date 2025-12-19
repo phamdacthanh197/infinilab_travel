@@ -20,6 +20,7 @@ import { useDisplayApiError } from '@/hooks/common/error'
 import { useAccommodation, useUpdateAccommodation } from '@/hooks/category/accommodation/accommodation'
 import { useUpload } from '@/hooks/upload'
 import { useRouter } from '@/i18n/navigation'
+import { ROUTES } from '@/constants/routes'
 import { useAppActions } from '@/utils/use-app-actions'
 import { initialAccommodationMockData } from '@/lib/mock/accommodation.mock'
 
@@ -140,7 +141,7 @@ export default function Page() {
         message: t('cap_nhat_thanh_cong'),
       })
 
-      router.push('/category/accommodation')
+      router.push(ROUTES.CATEGORY.ACCOMMODATION.LIST)
     } catch (error) {
       displayError(error)
     }

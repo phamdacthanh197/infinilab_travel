@@ -34,6 +34,7 @@ import { usePagination } from '@/hooks/common/pagination';
 import { useTouristDestinations } from '@/hooks/category/tourism/tourist-destination';
 import type { TouristDestinationDto, TouristDestinationListQueryParams } from '@/lib/api/services/category/tourism/tourist-destination.service';
 import DateTime from '@/utils/date-time';
+import { ROUTES } from '@/constants/routes';
 import { Link as NextLink } from '@/i18n/navigation';
 
 type Row = TouristDestinationDto;
@@ -192,7 +193,7 @@ export default function Page() {
               />
             </Tooltip>
             <Tooltip placement="top" title={t('sua')}>
-              <IconButton component={NextLink} href={`/category/tourism/${row.id}/edit`}>
+              <IconButton component={NextLink} href={ROUTES.CATEGORY.TOURISM.EDIT(row.id)}>
                 <i className="tabler-edit" />
               </IconButton>
             </Tooltip>
@@ -253,7 +254,7 @@ export default function Page() {
       <Tooltip placement="top" title={t('them')}>
         <CustomIconButton
           component={NextLink}
-          href="/category/tourism/created"
+          href={ROUTES.CATEGORY.TOURISM.CREATE}
           variant="contained"
           className="flex md:hidden"
           color="primary"
@@ -263,7 +264,7 @@ export default function Page() {
       </Tooltip>
       <Button
         component={NextLink}
-        href="/category/tourism/created"
+        href={ROUTES.CATEGORY.TOURISM.CREATE}
         variant="contained"
         startIcon={<i className="tabler-plus" />}
         color="primary"

@@ -28,6 +28,7 @@ import { StatsSummary } from '@/components/share/StatsSummary'
 import { usePagination } from '@/hooks/common/pagination'
 import { useFaqs } from '@/hooks/faq/faq'
 import type { FaqDto, FaqListQueryParams } from '@/lib/api/services/faq/faq.service'
+import { ROUTES } from '@/constants/routes'
 import { Link as NextLink } from '@/i18n/navigation'
 
 type Row = FaqDto
@@ -141,7 +142,7 @@ export default function Page() {
         <TableCell align="right" padding="none">
           <Box display="flex" gap={1} justifyContent="flex-end">
             <Tooltip placement="top" title={t('xem')}>
-              <IconButton component={NextLink} href={`/faq/${row.id}`}>
+              <IconButton component={NextLink} href={ROUTES.FAQ.DETAIL(row.id)}>
                 <i className="tabler-eye" />
               </IconButton>
             </Tooltip>
@@ -187,7 +188,7 @@ export default function Page() {
       <Tooltip placement="top" title={t('them')}>
         <CustomIconButton
           component={NextLink}
-          href="/faq/created"
+          href={ROUTES.FAQ.CREATE}
           variant="contained"
           className="flex md:hidden"
           color="primary"
@@ -197,7 +198,7 @@ export default function Page() {
       </Tooltip>
       <Button
         component={NextLink}
-        href="/faq/created"
+        href={ROUTES.FAQ.CREATE}
         variant="contained"
         startIcon={<i className="tabler-plus" />}
         color="primary"

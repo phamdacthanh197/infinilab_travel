@@ -1,0 +1,243 @@
+import type {
+  AdminAccountDto,
+  AdminAccountListQueryParams,
+  AdminAccountCreateRequestDto
+} from '../api/services/admin-account/admin-account.service'
+import type { ResponseDto, ResponsePagingDto } from '../api/types/common'
+
+const STORAGE_KEY = 'admin_accounts_v1'
+
+export const initialAdminAccountMockData: AdminAccountDto[] = [
+  {
+    id: '1',
+    fullName: 'Nguyễn Văn A',
+    email: 'admin1@gmail.com',
+    phoneNumber: '0901234567',
+    status: 'active',
+    role: 'admin',
+    password: 'password123',
+    createdAt: '2023-11-01T00:00:00Z',
+    updatedAt: '2023-11-01T00:00:00Z'
+  },
+  {
+    id: '2',
+    fullName: 'Phạm Thị B',
+    email: 'user1@gmail.com',
+    phoneNumber: '0901234568',
+    status: 'active',
+    role: 'user',
+    password: 'password123',
+    createdAt: '2023-11-02T00:00:00Z',
+    updatedAt: '2023-11-02T00:00:00Z'
+  },
+  {
+    id: '3',
+    fullName: 'Trần Thị C',
+    email: 'admin2@gmail.com',
+    phoneNumber: '0901234569',
+    status: 'active',
+    role: 'admin',
+    password: 'password123',
+    createdAt: '2023-11-03T00:00:00Z',
+    updatedAt: '2023-11-03T00:00:00Z'
+  }
+]
+
+const getStorageData = (): AdminAccountDto[] => {
+  if (typeof window === 'undefined') return initialAdminAccountMockData
+
+  try {
+    const stored = sessionStorage.getItem(STORAGE_KEY)
+
+    if (stored) {
+      return JSON.parse(stored)
+    }
+  } catch (error) {
+    console.error('Error reading from sessionStorage:', error)
+  }
+
+  setStorageData(initialAdminAccountMockData)
+
+  return initialAdminAccountMockData
+}
+
+const setStorageData = (data: AdminAccountDto[]): void => {
+  if (typeof window === 'undefined') return
+
+  try {
+    sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+  } catch (error) {
+    console.error('Error writing to sessionStorage:', error)
+  }
+}
+
+export const adminAccountMockService = {
+  list: async (params?: AdminAccountListQueryParams): Promise<ResponsePagingDto<AdminAccountDto>> => {
+    await new Promise(resolve => setTimeout(resolve, 300))
+
+    let data = getStorageData()
+
+    if (params?.search) {
+      const searchLower = params.search.toLowerCase()
+
+      data = data.filter(item => {
+        return (
+          item.fullName.toLowerCase().includes(searchLower) ||
+          item.email.toLowerCase().includes(searchLower) ||
+          item.phoneNumber.toLowerCase().includes(searchLower)
+        )
+      })
+    }
+
+    if (params?.status && params.status !== ('all' as 'active' | 'inactive')) {
+      data = data.filter(item => item.status === params.status)
+    }
+
+    const page = params?.page || 1
+    const perPage = params?.perPage || 10
+    const startIndex = (page - 1) * perPage
+    const endIndex = startIndex + perPage
+    const paginatedData = data.slice(startIndex, endIndex)
+
+    return {
+      statusCode: 200,
+      message: 'Success',
+      data: paginatedData,
+      _metadata: {
+        pagination: {
+          page,
+          perPage,
+          total: data.length,
+          totalPage: Math.ceil(data.length / perPage),
+          search: params?.search,
+          orderBy: params?.orderBy,
+          orderDirection: params?.orderDirection
+        }
+      }
+    }
+  },
+
+  getById: async (id: string): Promise<ResponseDto<AdminAccountDto>> => {
+    await new Promise(resolve => setTimeout(resolve, 200))
+
+    const data = getStorageData()
+    const item = data.find(d => d.id === id)
+
+    if (!item) {
+      throw new Error('Admin account not found')
+    }
+
+    return {
+      statusCode: 200,
+      message: 'Success',
+      data: item
+    }
+  },
+
+  deleteById: async (id: string): Promise<ResponseDto<{ id: string }>> => {
+    await new Promise(resolve => setTimeout(resolve, 300))
+
+    const storageData = getStorageData()
+    const filteredData = storageData.filter(item => item.id !== id)
+
+    if (filteredData.length === storageData.length) {
+      throw new Error('Admin account not found')
+    }
+
+    setStorageData(filteredData)
+
+    return {
+      statusCode: 200,
+      message: 'Deleted successfully',
+      data: { id }
+    }
+  },
+
+  create: async (data: AdminAccountCreateRequestDto): Promise<ResponseDto<{ id: string }>> => {
+    await new Promise(resolve => setTimeout(resolve, 300))
+
+    const storageData = getStorageData()
+
+    const newItem: AdminAccountDto = {
+      id: Math.random().toString(36).substr(2, 9),
+      ...data,
+      status: 'active',
+      role: data.role || 'user',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    }
+
+    setStorageData([newItem, ...storageData])
+
+    return {
+      statusCode: 201,
+      message: 'Created successfully',
+      data: { id: newItem.id }
+    }
+  },
+
+  update: async (id: string, data: AdminAccountCreateRequestDto): Promise<ResponseDto<{ id: string }>> => {
+    await new Promise(resolve => setTimeout(resolve, 300))
+    const storageData = getStorageData()
+    const index = storageData.findIndex(item => item.id === id)
+
+    if (index === -1) {
+      throw new Error('Admin account not found')
+    }
+
+    storageData[index] = {
+      ...storageData[index],
+      ...data,
+      updatedAt: new Date().toISOString()
+    }
+    setStorageData(storageData)
+
+    return {
+      statusCode: 200,
+      message: 'Updated successfully',
+      data: { id }
+    }
+  },
+
+  activate: async (id: string): Promise<ResponseDto<{ id: string }>> => {
+    await new Promise(resolve => setTimeout(resolve, 200))
+
+    const storageData = getStorageData()
+    const index = storageData.findIndex(item => item.id === id)
+
+    if (index === -1) {
+      throw new Error('Admin account not found')
+    }
+
+    storageData[index].status = 'active'
+    storageData[index].updatedAt = new Date().toISOString()
+    setStorageData(storageData)
+
+    return {
+      statusCode: 200,
+      message: 'Activated successfully',
+      data: { id }
+    }
+  },
+
+  suspend: async (id: string): Promise<ResponseDto<{ id: string }>> => {
+    await new Promise(resolve => setTimeout(resolve, 200))
+
+    const storageData = getStorageData()
+    const index = storageData.findIndex(item => item.id === id)
+
+    if (index === -1) {
+      throw new Error('Admin account not found')
+    }
+
+    storageData[index].status = 'inactive'
+    storageData[index].updatedAt = new Date().toISOString()
+    setStorageData(storageData)
+
+    return {
+      statusCode: 200,
+      message: 'Suspended successfully',
+      data: { id }
+    }
+  }
+}

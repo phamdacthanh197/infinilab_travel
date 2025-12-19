@@ -33,6 +33,7 @@ import { useAccommodations } from '@/hooks/category/accommodation/accommodation'
 import type { AccommodationDto, AccommodationListQueryParams } from '@/lib/api/services/category/accommodation/accommodation.service'
 import DateTime from '@/utils/date-time'
 import { Link as NextLink } from '@/i18n/navigation'
+import { ROUTES } from '@/constants/routes'
 
 type Row = AccommodationDto
 
@@ -195,7 +196,7 @@ export default function Page() {
               />
             </Tooltip>
             <Tooltip placement="top" title={t('sua')}>
-              <IconButton component={NextLink} href={`/category/accommodation/${row.id}/edit`}>
+              <IconButton component={NextLink} href={ROUTES.CATEGORY.ACCOMMODATION.EDIT(row.id)}>
                 <i className="tabler-edit" />
               </IconButton>
             </Tooltip>
@@ -256,7 +257,7 @@ export default function Page() {
       <Tooltip placement="top" title={t('them')}>
         <CustomIconButton
           component={NextLink}
-          href="/category/accommodation/created"
+          href={ROUTES.CATEGORY.ACCOMMODATION.CREATE}
           variant="contained"
           className="flex md:hidden"
           color="primary"
@@ -266,7 +267,7 @@ export default function Page() {
       </Tooltip>
       <Button
         component={NextLink}
-        href="/category/accommodation/created"
+        href={ROUTES.CATEGORY.ACCOMMODATION.CREATE}
         variant="contained"
         startIcon={<i className="tabler-plus" />}
         color="primary"

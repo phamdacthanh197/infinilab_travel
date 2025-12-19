@@ -17,6 +17,7 @@ import Editor from '@/components/share/TextEditor/RichTextEditor'
 import { useDisplayApiError } from '@/hooks/common/error'
 import { useCreateAccommodation } from '@/hooks/category/accommodation/accommodation'
 import { useRouter } from '@/i18n/navigation'
+import { ROUTES } from '@/constants/routes'
 import { useUpload } from '@/hooks/upload'
 import { useAppActions } from '@/utils/use-app-actions'
 import { initialAccommodationMockData } from '@/lib/mock/accommodation.mock'
@@ -113,7 +114,7 @@ export default function Page() {
         message: t('tao_moi_thanh_cong'),
       })
 
-      router.push('/category/accommodation')
+      router.push(ROUTES.CATEGORY.ACCOMMODATION.LIST)
     } catch (error) {
       displayError(error)
     }

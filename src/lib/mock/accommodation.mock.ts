@@ -2,7 +2,7 @@ import type {
   AccommodationCreateRequestDto,
   AccommodationDto,
   AccommodationListQueryParams,
-  AccommodationUpdateRequestDto,
+  AccommodationUpdateRequestDto
 } from '../api/services/category/accommodation/accommodation.service'
 import type { ResponseDto, ResponsePagingDto } from '../api/types/common'
 
@@ -20,7 +20,7 @@ export const initialAccommodationMockData: AccommodationDto[] = [
     images: [],
     status: 'active',
     createdAt: '2025-10-20T00:00:00Z',
-    updatedAt: '2025-10-20T00:00:00Z',
+    updatedAt: '2025-10-20T00:00:00Z'
   },
   {
     id: 'a2',
@@ -33,7 +33,7 @@ export const initialAccommodationMockData: AccommodationDto[] = [
     images: [],
     status: 'pending',
     createdAt: '2025-10-22T00:00:00Z',
-    updatedAt: '2025-10-22T00:00:00Z',
+    updatedAt: '2025-10-22T00:00:00Z'
   },
   {
     id: 'a3',
@@ -46,7 +46,7 @@ export const initialAccommodationMockData: AccommodationDto[] = [
     images: [],
     status: 'active',
     createdAt: '2025-10-23T00:00:00Z',
-    updatedAt: '2025-10-23T00:00:00Z',
+    updatedAt: '2025-10-23T00:00:00Z'
   },
   {
     id: 'a4',
@@ -59,7 +59,7 @@ export const initialAccommodationMockData: AccommodationDto[] = [
     images: [],
     status: 'active',
     createdAt: '2025-10-24T00:00:00Z',
-    updatedAt: '2025-10-24T00:00:00Z',
+    updatedAt: '2025-10-24T00:00:00Z'
   },
   {
     id: 'a5',
@@ -72,7 +72,7 @@ export const initialAccommodationMockData: AccommodationDto[] = [
     images: [],
     status: 'inactive',
     createdAt: '2025-10-18T00:00:00Z',
-    updatedAt: '2025-10-18T00:00:00Z',
+    updatedAt: '2025-10-18T00:00:00Z'
   },
   {
     id: 'a6',
@@ -85,7 +85,7 @@ export const initialAccommodationMockData: AccommodationDto[] = [
     images: [],
     status: 'active',
     createdAt: '2025-10-19T00:00:00Z',
-    updatedAt: '2025-10-19T00:00:00Z',
+    updatedAt: '2025-10-19T00:00:00Z'
   },
   {
     id: 'a7',
@@ -98,7 +98,7 @@ export const initialAccommodationMockData: AccommodationDto[] = [
     images: [],
     status: 'pending',
     createdAt: '2025-10-21T00:00:00Z',
-    updatedAt: '2025-10-21T00:00:00Z',
+    updatedAt: '2025-10-21T00:00:00Z'
   },
   {
     id: 'a8',
@@ -111,8 +111,8 @@ export const initialAccommodationMockData: AccommodationDto[] = [
     images: [],
     status: 'active',
     createdAt: '2025-10-17T00:00:00Z',
-    updatedAt: '2025-10-17T00:00:00Z',
-  },
+    updatedAt: '2025-10-17T00:00:00Z'
+  }
 ]
 
 const getStorageData = (): AccommodationDto[] => {
@@ -144,9 +144,7 @@ const setStorageData = (data: AccommodationDto[]): void => {
 }
 
 export const accommodationMockService = {
-  list: async (
-    params?: AccommodationListQueryParams
-  ): Promise<ResponsePagingDto<AccommodationDto>> => {
+  list: async (params?: AccommodationListQueryParams): Promise<ResponsePagingDto<AccommodationDto>> => {
     await new Promise(resolve => setTimeout(resolve, 300))
 
     let data = getStorageData()
@@ -164,7 +162,7 @@ export const accommodationMockService = {
       })
     }
 
-    if (params?.status && params.status !== 'all' as 'active' | 'inactive' | 'pending') {
+    if (params?.status && params.status !== ('all' as 'active' | 'inactive' | 'pending')) {
       data = data.filter(item => item.status === params.status)
     }
 
@@ -198,9 +196,9 @@ export const accommodationMockService = {
           totalPage: Math.ceil(data.length / perPage),
           search: params?.search,
           orderBy: params?.orderBy,
-          orderDirection: params?.orderDirection,
-        },
-      },
+          orderDirection: params?.orderDirection
+        }
+      }
     }
   },
 
@@ -217,17 +215,16 @@ export const accommodationMockService = {
     return {
       statusCode: 200,
       message: 'Success',
-      data: item,
+      data: item
     }
   },
 
-  create: async (
-    data: AccommodationCreateRequestDto
-  ): Promise<ResponseDto<{ id: string }>> => {
+  create: async (data: AccommodationCreateRequestDto): Promise<ResponseDto<{ id: string }>> => {
     await new Promise(resolve => setTimeout(resolve, 300))
 
     const storageData = getStorageData()
     const newId = String(Date.now())
+
     const newItem: AccommodationDto = {
       id: newId,
       name: data.name,
@@ -239,7 +236,7 @@ export const accommodationMockService = {
       images: data.images ?? [],
       status: 'pending',
       createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
     }
 
     storageData.push(newItem)
@@ -248,14 +245,11 @@ export const accommodationMockService = {
     return {
       statusCode: 201,
       message: 'Created successfully',
-      data: { id: newId },
+      data: { id: newId }
     }
   },
 
-  update: async (
-    id: string,
-    data: AccommodationUpdateRequestDto
-  ): Promise<ResponseDto<{ id: string }>> => {
+  update: async (id: string, data: AccommodationUpdateRequestDto): Promise<ResponseDto<{ id: string }>> => {
     await new Promise(resolve => setTimeout(resolve, 300))
 
     const storageData = getStorageData()
@@ -272,7 +266,7 @@ export const accommodationMockService = {
       ward: data.ward ?? storageData[index].ward ?? '',
       phoneNumber: data.phoneNumber ?? storageData[index].phoneNumber ?? '',
       images: data.images ?? storageData[index].images ?? [],
-      updatedAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
     }
 
     setStorageData(storageData)
@@ -280,7 +274,7 @@ export const accommodationMockService = {
     return {
       statusCode: 200,
       message: 'Updated successfully',
-      data: { id },
+      data: { id }
     }
   },
 
@@ -299,7 +293,7 @@ export const accommodationMockService = {
     return {
       statusCode: 200,
       message: 'Deleted successfully',
-      data: { id },
+      data: { id }
     }
   },
 
@@ -320,7 +314,7 @@ export const accommodationMockService = {
     return {
       statusCode: 200,
       message: 'Activated successfully',
-      data: { id },
+      data: { id }
     }
   },
 
@@ -341,9 +335,7 @@ export const accommodationMockService = {
     return {
       statusCode: 200,
       message: 'Suspended successfully',
-      data: { id },
+      data: { id }
     }
-  },
+  }
 }
-
-

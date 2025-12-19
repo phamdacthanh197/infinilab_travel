@@ -30,7 +30,9 @@ import ChipStatus from '@/components/share/ChipStatus'
 import { StatsSummary } from '@/components/share/StatsSummary'
 import { usePagination } from '@/hooks/common/pagination'
 import { useSharedPosts } from '@/hooks/news/shared-post'
-import type { SharedPostDto , SharedPostListQueryParams } from '@/lib/api/services/category/shared-post/shared-post.service'
+import type { SharedPostDto, SharedPostListQueryParams } from '@/lib/api/services/category/shared-post/shared-post.service'
+
+import { ROUTES } from '@/constants/routes'
 import DateTime from '@/utils/date-time'
 import { Link as NextLink } from '@/i18n/navigation'
 
@@ -92,7 +94,7 @@ export default function Page() {
         } catch (error) {
             return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 }
         }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [data])
 
     const handleDeleteItem = async (data: Row) => {
@@ -201,7 +203,7 @@ export default function Page() {
                             />
                         </Tooltip>
                         <Tooltip placement="top" title={t('sua')}>
-                            <IconButton component={NextLink} href={`/news/shared-posts/${row.id}/updated`}>
+                            <IconButton component={NextLink} href={ROUTES.NEWS.SHARED.EDIT(row.id)}>
                                 <i className="tabler-edit" />
                             </IconButton>
                         </Tooltip>
@@ -280,7 +282,7 @@ export default function Page() {
             <Tooltip placement="top" title={t('them')}>
                 <CustomIconButton
                     component={NextLink}
-                    href="/news/shared-posts/created"
+                    href={ROUTES.NEWS.SHARED.CREATE}
                     variant="contained"
                     className="flex md:hidden"
                     color="primary"
@@ -290,7 +292,7 @@ export default function Page() {
             </Tooltip>
             <Button
                 component={NextLink}
-                href="/news/shared-posts/created"
+                href={ROUTES.NEWS.SHARED.CREATE}
                 variant="contained"
                 startIcon={<i className="tabler-plus" />}
                 color="primary"
