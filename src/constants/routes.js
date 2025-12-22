@@ -47,7 +47,13 @@ export const ROUTES = {
     DETAIL: id => `/faq/${id}`,
     EDIT: id => `/faq/${id}`
   },
-  REPORTS: '/reports',
+  REPORTS: {
+    DESTINATION: {
+      LIST: '/reports/destinations',
+      CREATE: '/reports/destinations/created',
+      EDIT: id => `/reports/destinations/${id}/edit`
+    }
+  },
   SETTINGS: '/settings',
   LOGIN: '/login',
   REGISTER: '/register',
