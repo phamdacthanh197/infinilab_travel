@@ -108,8 +108,13 @@ const verticalMenuData = (t: ReturnType<typeof useTranslations>): VerticalMenuDa
 
     {
       label: translations.bao_cao,
-      href: ROUTES.REPORTS,
-      icon: 'tabler-chart-pie'
+      icon: 'tabler-chart-pie',
+      children: [
+        {
+          label: translations.dia_diem_du_lich,
+          href: ROUTES.REPORTS.DESTINATION.LIST
+        }
+      ]
     },
 
     {
