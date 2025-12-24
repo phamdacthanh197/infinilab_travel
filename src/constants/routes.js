@@ -9,13 +9,18 @@ export const ROUTES = {
     },
     ACCOMMODATION: {
       LIST: '/category/accommodation',
-      CREATE: '/category/accommodation/create',
+      CREATE: '/category/accommodation/created',
       EDIT: id => `/category/accommodation/${id}/edit`
     },
-    RESTAURANT: '/category/restaurant',
+    RESTAURANT: {
+      LIST: '/category/restaurant',
+      CREATE: '/category/restaurant/created',
+      EDIT: id => `/category/restaurant/${id}/edit`,
+      DETAIL: id => `/category/restaurant/${id}`
+    },
     OCOP: {
       LIST: '/ocop',
-      CREATE: '/ocop/create',
+      CREATE: '/ocop/created',
       DETAIL: id => `/ocop/${id}`
     }
   },

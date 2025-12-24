@@ -51,7 +51,7 @@ const verticalMenuData = (t: ReturnType<typeof useTranslations>): VerticalMenuDa
         },
         {
           label: translations.nha_hang_quan_an,
-          href: ROUTES.CATEGORY.RESTAURANT
+          href: ROUTES.CATEGORY.RESTAURANT.LIST
         },
         {
           label: translations.san_pham_ocop,
