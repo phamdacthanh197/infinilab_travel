@@ -222,7 +222,11 @@ export default function Page() {
   }
 
   const headerLeft = (
-    <Box display="flex" gap={2}>
+    <Box display="flex" gap={2}
+      sx={{
+        flexDirection: { xs: 'column', md: 'row' },
+        width: { xs: '100%', md: 'auto' }
+      }}>
       <CustomTextField
         slotProps={{
           input: {
@@ -254,17 +258,16 @@ export default function Page() {
 
   const headerRight = (
     <>
-      <Tooltip placement="top" title={t('them')}>
-        <CustomIconButton
-          component={NextLink}
-          href={ROUTES.CATEGORY.ACCOMMODATION.CREATE}
-          variant="contained"
-          className="flex md:hidden"
-          color="primary"
-        >
-          <i className="tabler-plus" />
-        </CustomIconButton>
-      </Tooltip>
+      <CustomIconButton
+        component={NextLink}
+        href={ROUTES.CATEGORY.ACCOMMODATION.CREATE}
+        variant="contained"
+        className="flex md:hidden"
+        color="primary"
+        sx={{ width: { xs: '100%', md: 'auto' } }}
+      >
+        <i className="tabler-plus" />
+      </CustomIconButton>
       <Button
         component={NextLink}
         href={ROUTES.CATEGORY.ACCOMMODATION.CREATE}
@@ -272,7 +275,7 @@ export default function Page() {
         startIcon={<i className="tabler-plus" />}
         color="primary"
         className="hidden md:flex"
-        sx={{ width: 175, height: 40 }}
+        sx={{ width: { xs: '100%', md: 175 }, height: 40 }}
       >
         {t('them')}
       </Button>
@@ -281,7 +284,16 @@ export default function Page() {
 
   return (
     <Box display="flex" flexDirection="column" gap={6} flex={1}>
-      <StatsSummary stats={stats} />
+      <Box>
+        <Box className="hidden xl:block">
+          <StatsSummary stats={stats} />
+        </Box>
+        <Box className="grid grid-cols-1 md:grid-cols-2 gap-4 xl:hidden">
+          {stats.map((stat, index) => (
+            <StatsSummary key={index} stats={[{ ...stat, showDivider: false }]} />
+          ))}
+        </Box>
+      </Box>
 
       <Paper className="flex flex-col flex-1 p-0 common-paper" elevation={0}>
         <Box p={6} pb={0}>

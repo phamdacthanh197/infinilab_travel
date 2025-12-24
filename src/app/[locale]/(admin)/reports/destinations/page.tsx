@@ -234,7 +234,11 @@ export default function Page() {
   }
 
   const headerLeft = (
-    <Box display="flex" gap={2} flexWrap="wrap">
+    <Box display="flex" gap={2} flexWrap="wrap"
+      sx={{
+        flexDirection: { xs: 'column', md: 'row' },
+        width: { xs: '100%', md: 'auto' }
+      }}>
       <CustomTextField
         slotProps={{
           input: {
@@ -246,7 +250,13 @@ export default function Page() {
           },
         }}
         placeholder={t('tim_kiem') || 'Tìm kiếm'}
-        sx={{ minWidth: 300 }}
+        sx={{
+          width: {
+            xs: '100%',
+            md: 'calc(50% - 8px)',
+            lg: 240
+          }
+        }}
         value={searchTerm}
         onChange={e => handleSearch(e.target.value)}
       />
@@ -254,7 +264,13 @@ export default function Page() {
         select
         value={statusFilter}
         onChange={e => handleStatusFilterChange(e.target.value as 'active' | 'inactive' | 'pending' | 'all')}
-        sx={{ minWidth: 160 }}
+        sx={{
+          width: {
+            xs: '100%',
+            md: 'calc(50% - 8px)',
+            lg: 160
+          }
+        }}
       >
         <MenuItem value="all">{t('tat_ca_trang_thai') || 'Tất cả trạng thái'}</MenuItem>
         <MenuItem value="active">{t('hoat_dong') || 'Hoạt động'}</MenuItem>
@@ -271,7 +287,7 @@ export default function Page() {
         dateFormat="dd/MM/yyyy"
         customInput={
           <CustomTextField
-            sx={{ minWidth: 150 }}
+            sx={{ width: { xs: '100%', md: 'calc(100% - 8px)', lg: 140 } }}
             slotProps={{
               input: {
                 startAdornment: (
@@ -295,7 +311,7 @@ export default function Page() {
         minDate={fromDate ?? undefined}
         customInput={
           <CustomTextField
-            sx={{ minWidth: 150 }}
+            sx={{ width: { xs: '100%', md: 'calc(0% - 8px)', lg: 140 } }}
             slotProps={{
               input: {
                 startAdornment: (
@@ -312,7 +328,11 @@ export default function Page() {
   )
 
   const headerRight = (
-    <Box display="flex" gap={2}>
+    <Box display="flex" gap={2}
+      sx={{
+        flexDirection: { xs: 'column', md: 'row' },
+        width: { xs: '100%', md: 'auto' }
+      }}>
       <Button
         variant="contained"
         color="primary"
@@ -338,7 +358,7 @@ export default function Page() {
         variant="contained"
         startIcon={<i className="tabler-plus" />}
         color="primary"
-        sx={{ width: 175, height: 40 }}
+        sx={{ width: { xs: '100%', md: 175 }, height: 40 }}
       >
         {t('them')}
       </Button>
@@ -347,7 +367,16 @@ export default function Page() {
 
   return (
     <Box display="flex" flexDirection="column" gap={6} flex={1}>
-      <StatsSummary stats={stats} />
+      <Box>
+        <Box className="hidden xl:block">
+          <StatsSummary stats={stats} />
+        </Box>
+        <Box className="grid grid-cols-1 md:grid-cols-2 gap-4 xl:hidden">
+          {stats.map((stat, index) => (
+            <StatsSummary key={index} stats={[{ ...stat, showDivider: false }]} />
+          ))}
+        </Box>
+      </Box>
 
       <Paper className="flex flex-col flex-1 p-0 common-paper" elevation={0}>
         <Box p={6} pb={0}>
