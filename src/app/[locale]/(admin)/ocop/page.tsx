@@ -33,6 +33,7 @@ import type { OcopDto, OcopListQueryParams } from '@/lib/api/services/ocop/ocop.
 import DateTime from '@/utils/date-time'
 import { Link as NextLink } from '@/i18n/navigation'
 import { ROUTES } from '@/constants/routes'
+import CustomIconButton from '@/@core/components/mui/IconButton'
 
 type Row = OcopDto
 
@@ -232,7 +233,11 @@ export default function Page() {
   }
 
   const headerLeft = (
-    <Box display="flex" gap={2}>
+    <Box display="flex" gap={2}
+      sx={{
+        flexDirection: { xs: 'column', md: 'row' },
+        width: { xs: '100%', md: 'auto' }
+      }}>
       <CustomTextField
         slotProps={{
           input: {
@@ -263,20 +268,43 @@ export default function Page() {
   )
 
   const headerRight = (
-    <Button
-      variant="contained"
-      component={NextLink}
-      href={ROUTES.CATEGORY.OCOP.CREATE}
-      startIcon={<i className="tabler-plus" />}
-      sx={{ width: 140 }}
-    >
-      {t('them_moi')}
-    </Button>
+    <>
+      <CustomIconButton
+        component={NextLink}
+        href={ROUTES.CATEGORY.OCOP.CREATE}
+        variant="contained"
+        className="flex md:hidden"
+        color="primary"
+        sx={{ width: { xs: '100%', md: 'auto' } }}
+      >
+        <i className="tabler-plus" />
+      </CustomIconButton>
+      <Button
+        component={NextLink}
+        href={ROUTES.CATEGORY.OCOP.CREATE}
+        variant="contained"
+        startIcon={<i className="tabler-plus" />}
+        color="primary"
+        className="hidden md:flex"
+        sx={{ width: { xs: '100%', md: 175 }, height: 40 }}
+      >
+        {t('them_moi')}
+      </Button>
+    </>
   )
 
   return (
     <Box display="flex" flexDirection="column" gap={6} flex={1}>
-      <StatsSummary stats={stats} />
+      <Box>
+        <Box className="hidden xl:block">
+          <StatsSummary stats={stats} />
+        </Box>
+        <Box className="grid grid-cols-1 md:grid-cols-2 gap-4 xl:hidden">
+          {stats.map((stat, index) => (
+            <StatsSummary key={index} stats={[{ ...stat, showDivider: false }]} />
+          ))}
+        </Box>
+      </Box>
 
       <Paper className="flex flex-col flex-1 p-0 common-paper" elevation={0}>
         <Box p={6} pb={0}>
