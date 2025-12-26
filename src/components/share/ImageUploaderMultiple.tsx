@@ -29,12 +29,12 @@ interface ImageFile {
   size: number;
   uploading?: boolean;
   error?: string;
-  isExisting?: boolean; // Để phân biệt ảnh cũ vs ảnh mới
+  isExisting?: boolean;
 }
 
 interface MultiImageUploaderProps {
   label: string | React.ReactNode;
-  value?: (File | string)[]; // File objects or image URLs
+  value?: (File | string)[];
   onChange?: (files: (File | string)[]) => void;
   onError?: (error: string) => void;
   error?: string;
@@ -71,15 +71,12 @@ function MultiImageUploader({
   const t = useTranslations('common');
   const [images, setImages] = useState<ImageFile[]>([]);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  
-  // Ref để track blob URLs cho cleanup
+
   const blobUrlsRef = useRef<Set<string>>(new Set());
 
-  // Hàm helper: Tạo ImageFile từ File object
   const createImageFileFromFile = (file: File, isExisting = false): ImageFile => {
     const preview = URL.createObjectURL(file);
-    
-    // Track blob URL để cleanup sau
+
     blobUrlsRef.current.add(preview);
 
     return {
@@ -91,25 +88,21 @@ function MultiImageUploader({
     };
   };
 
-  // Hàm helper: Tạo ImageFile từ URL string
   const createImageFileFromUrl = (url: string): ImageFile => {
-    // Tạo File giả với tên từ URL
     const filename = url.split('/').pop() || 'image.jpg';
-    
+
     return {
       id: `url-${url}-${Date.now()}`,
-      file: new File([], filename, { type: 'image/jpeg' }), // Placeholder
+      file: new File([], filename, { type: 'image/jpeg' }),
       preview: url,
       size: 0,
       isExisting: true,
     };
   };
 
-  // Initialize images từ prop value (chạy mỗi khi value thay đổi)
   useEffect(() => {
     console.log('Value changed, reinitializing images:', value);
 
-    // Cleanup old blob URLs trước khi tạo mới
     blobUrlsRef.current.forEach(url => {
       if (url.startsWith('blob:')) {
         URL.revokeObjectURL(url);
@@ -130,9 +123,8 @@ function MultiImageUploader({
     });
 
     setImages(initImages);
-  }, [value]); 
+  }, [value]);
 
-  // Cleanup blob URLs khi component unmount
   useEffect(() => {
     return () => {
       console.log('Cleaning up blob URLs on unmount');
@@ -198,17 +190,17 @@ function MultiImageUploader({
           return;
         }
 
-       // helper function, đảm bảo file có tên
+        // helper function, đảm bảo file có tên
         newImages.push(createImageFileFromFile(file, false));
       });
 
       const updatedImages = [...images, ...newImages];
 
       setImages(updatedImages);
-      
+
       // Gửi về cả File và URL string (giữ nguyên format)
       onChange?.(
-        updatedImages.map(img => 
+        updatedImages.map(img =>
           img.isExisting ? img.preview : img.file
         )
       );
@@ -226,7 +218,6 @@ function MultiImageUploader({
   const handleRemoveImage = (imageId: string) => {
     const removedImage = images.find(img => img.id === imageId);
 
-    // Cleanup blob URL trước khi xóa
     if (removedImage && removedImage.preview.startsWith('blob:')) {
       URL.revokeObjectURL(removedImage.preview);
       blobUrlsRef.current.delete(removedImage.preview);
@@ -235,17 +226,16 @@ function MultiImageUploader({
     const updatedImages = images.filter(img => img.id !== imageId);
 
     setImages(updatedImages);
-    
-    // Gửi về format đúng (File hoặc string URL)
+
     onChange?.(
-      updatedImages.map(img => 
+      updatedImages.map(img =>
         img.isExisting ? img.preview : img.file
       )
     );
   };
 
   const handleClearAll = () => {
-    // Cleanup tất cả blob URLs
+
     images.forEach(img => {
       if (img.preview.startsWith('blob:')) {
         URL.revokeObjectURL(img.preview);

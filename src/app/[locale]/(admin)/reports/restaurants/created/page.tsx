@@ -21,167 +21,168 @@ import { useAppActions } from '@/utils/use-app-actions'
 import { ROUTES } from '@/constants/routes'
 
 const createFormSchema = (t: any) =>
-    z.object({
-        name: z.string().min(1, { message: t('vui_long_nhap_ten_nha_hang') || 'Vui lòng nhập tên nhà hàng' }),
-        address: z.string().optional(),
-        propagandaPosts: z.number().min(0),
-        interests: z.number().min(0),
-        feedbacks: z.number().min(0),
-    })
+  z.object({
+    name: z.string().min(1, { message: t('vui_long_nhap_ten_nha_hang') }),
+    address: z.string().min(1, { message: t('vui_long_nhap_dia_chi') }),
+    propagandaPosts: z.number().min(0),
+    interests: z.number().min(0),
+    feedbacks: z.number().min(0),
+  })
 
 
 type FormValues = z.infer<ReturnType<typeof createFormSchema>>
 
 export default function Page() {
-    const t = useTranslations('reports')
-    const { showNotification } = useAppActions()
-    const { mutateAsync: create, isPending } = useCreateRestaurantReport()
-    const router = useRouter()
+  const t = useTranslations('reports')
+  const { showNotification } = useAppActions()
+  const { mutateAsync: create, isPending } = useCreateRestaurantReport()
+  const router = useRouter()
 
-    const formSchema = useMemo(() => createFormSchema(t), [t])
+  const formSchema = useMemo(() => createFormSchema(t), [t])
 
-    const {
-        control,
-        handleSubmit,
-        setError,
-        formState: { errors }
-    } = useForm<FormValues>({
-        resolver: zodResolver(formSchema),
-        defaultValues: {
-            name: '',
-            address: '',
-            propagandaPosts: 0,
-            interests: 0,
-            feedbacks: 0,
-        }
-    })
+  const {
+    control,
+    handleSubmit,
+    setError,
+    formState: { errors }
+  } = useForm<FormValues>({
+    resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: '',
+      address: '',
+      propagandaPosts: 0,
+      interests: 0,
+      feedbacks: 0,
+    },
+    mode: 'onBlur',
+  })
 
-    const { displayError } = useDisplayApiError(setError)
+  const { displayError } = useDisplayApiError(setError)
 
-    const onSubmit: SubmitHandler<FormValues> = async (data) => {
-        try {
-            await create(data)
-            showNotification({
-                title: t('thanh_cong'),
-                message: t('tao_moi_thanh_cong'),
-            })
-            router.push(ROUTES.REPORTS.RESTAURANT.LIST)
-        } catch (error) {
-            displayError(error)
-        }
+  const onSubmit: SubmitHandler<FormValues> = async (data) => {
+    try {
+      await create(data)
+      showNotification({
+        title: t('thanh_cong'),
+        message: t('tao_moi_thanh_cong'),
+      })
+      router.push(ROUTES.REPORTS.RESTAURANT.LIST)
+    } catch (error) {
+      displayError(error)
     }
+  }
 
-    return (
-        <Box display="flex" flexDirection="column" gap={4} flex={1}>
-            <Typography variant="h5" fontWeight={700}>
-                {t('them_moi')}
-            </Typography>
+  return (
+    <Box display="flex" flexDirection="column" gap={4} flex={1}>
+      <Typography variant="h5" fontWeight={700}>
+        {t('them_moi')}
+      </Typography>
 
-            <Paper className="p-6 common-paper" elevation={0}>
-                <form onSubmit={handleSubmit(onSubmit)}>
-                    <Grid container spacing={4}>
-                        <Grid size={{ xs: 12 }}>
-                            <Controller
-                                name="name"
-                                control={control}
-                                render={({ field }) => (
-                                    <CustomTextField
-                                        {...field}
-                                        fullWidth
-                                        label={t('ten_nha_hang') || 'Tên nhà hàng'}
-                                        required
-                                        error={!!errors.name}
-                                        helperText={errors.name?.message}
-                                        disabled={isPending}
-                                    />
-                                )}
-                            />
-                        </Grid>
+      <Paper className="p-6 common-paper" elevation={0}>
+        <form onSubmit={handleSubmit(onSubmit)}>
+          <Grid container spacing={4}>
+            <Grid size={{ xs: 12 }}>
+              <Controller
+                name="name"
+                control={control}
+                render={({ field }) => (
+                  <CustomTextField
+                    {...field}
+                    fullWidth
+                    label={t('ten_nha_hang') || 'Tên nhà hàng'}
+                    required
+                    error={!!errors.name}
+                    helperText={errors.name?.message}
+                    disabled={isPending}
+                  />
+                )}
+              />
+            </Grid>
 
-                        <Grid size={{ xs: 12 }}>
-                            <Controller
-                                name="address"
-                                control={control}
-                                render={({ field }) => (
-                                    <CustomTextField
-                                        {...field}
-                                        fullWidth
-                                        label={t('dia_chi')}
-                                        error={!!errors.address}
-                                        helperText={errors.address?.message}
-                                        disabled={isPending}
-                                    />
-                                )}
-                            />
-                        </Grid>
+            <Grid size={{ xs: 12 }}>
+              <Controller
+                name="address"
+                control={control}
+                render={({ field }) => (
+                  <CustomTextField
+                    {...field}
+                    fullWidth
+                    label={t('dia_chi')}
+                    error={!!errors.address}
+                    helperText={errors.address?.message}
+                    disabled={isPending}
+                  />
+                )}
+              />
+            </Grid>
 
-                        <Grid size={{ xs: 12, md: 4 }}>
-                            <Controller
-                                name="propagandaPosts"
-                                control={control}
-                                render={({ field }) => (
-                                    <CustomTextField
-                                        {...field}
-                                        fullWidth
-                                        type="number"
-                                        label={t('bai_tuyen_truyen')}
-                                        error={!!errors.propagandaPosts}
-                                        helperText={errors.propagandaPosts?.message}
-                                        disabled={isPending}
-                                    />
-                                )}
-                            />
-                        </Grid>
+            <Grid size={{ xs: 12, md: 4 }}>
+              <Controller
+                name="propagandaPosts"
+                control={control}
+                render={({ field }) => (
+                  <CustomTextField
+                    {...field}
+                    fullWidth
+                    type="number"
+                    label={t('bai_tuyen_truyen')}
+                    error={!!errors.propagandaPosts}
+                    helperText={errors.propagandaPosts?.message}
+                    disabled={isPending}
+                  />
+                )}
+              />
+            </Grid>
 
-                        <Grid size={{ xs: 12, md: 4 }}>
-                            <Controller
-                                name="interests"
-                                control={control}
-                                render={({ field }) => (
-                                    <CustomTextField
-                                        {...field}
-                                        fullWidth
-                                        type="number"
-                                        label={t('luot_quan_tam')}
-                                        error={!!errors.interests}
-                                        helperText={errors.interests?.message}
-                                        disabled={isPending}
-                                    />
-                                )}
-                            />
-                        </Grid>
+            <Grid size={{ xs: 12, md: 4 }}>
+              <Controller
+                name="interests"
+                control={control}
+                render={({ field }) => (
+                  <CustomTextField
+                    {...field}
+                    fullWidth
+                    type="number"
+                    label={t('luot_quan_tam')}
+                    error={!!errors.interests}
+                    helperText={errors.interests?.message}
+                    disabled={isPending}
+                  />
+                )}
+              />
+            </Grid>
 
-                        <Grid size={{ xs: 12, md: 4 }}>
-                            <Controller
-                                name="feedbacks"
-                                control={control}
-                                render={({ field }) => (
-                                    <CustomTextField
-                                        {...field}
-                                        fullWidth
-                                        type="number"
-                                        label={t('phan_anh')}
-                                        error={!!errors.feedbacks}
-                                        helperText={errors.feedbacks?.message}
-                                        disabled={isPending}
-                                    />
-                                )}
-                            />
-                        </Grid>
+            <Grid size={{ xs: 12, md: 4 }}>
+              <Controller
+                name="feedbacks"
+                control={control}
+                render={({ field }) => (
+                  <CustomTextField
+                    {...field}
+                    fullWidth
+                    type="number"
+                    label={t('phan_anh')}
+                    error={!!errors.feedbacks}
+                    helperText={errors.feedbacks?.message}
+                    disabled={isPending}
+                  />
+                )}
+              />
+            </Grid>
 
-                        <Grid size={{ xs: 12 }}>
-                            <Box display="flex" gap={2} justifyContent="flex-start">
-                                <Button variant="contained" type="submit" loading={isPending} disabled={isPending}>
-                                    {t('luu')}
-                                </Button>
-                                <Button variant="tonal" color="secondary" onClick={() => router.back()} disabled={isPending}>
-                                    {t('tro_lai')}
-                                </Button>
-                            </Box>
-                        </Grid>
-                    </Grid>
-                </form>
-            </Paper>
-        </Box>
-    )
+            <Grid size={{ xs: 12 }}>
+              <Box display="flex" gap={2} justifyContent="flex-start">
+                <Button variant="contained" type="submit" loading={isPending} disabled={isPending}>
+                  {t('luu')}
+                </Button>
+                <Button variant="tonal" color="secondary" onClick={() => router.back()} disabled={isPending}>
+                  {t('tro_lai')}
+                </Button>
+              </Box>
+            </Grid>
+          </Grid>
+        </form>
+      </Paper>
+    </Box>
+  )
 }

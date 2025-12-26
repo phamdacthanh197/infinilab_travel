@@ -5,18 +5,15 @@ const TourismThumbnailPlaceHolder = ({ minHeight = 200 }: { minHeight?: number }
 
   return (
     <div
-      className="flex flex-col items-center justify-center"
+      className="flex flex-col items-center justify-center bg-primaryLight"
       style={{
         height: '100%',
         width: '100%',
         minHeight,
-        backgroundColor: '#EEEDF0',
-        border: '2px dashed #9C9CA6',
-        borderRadius: '4px',
       }}
     >
-      <i className="tabler-plus text-4xl text-gray-400" style={{ marginBottom: '8px' }} />
-      <span className="text-gray-400 text-sm">{t('tai_anh')}</span>
+      <i className="tabler-plus text-6xl text-primary" style={{ marginBottom: '8px' }} />
+      <span className="text-primary text-sm">{t('tai_anh')}</span>
     </div>
   );
 };

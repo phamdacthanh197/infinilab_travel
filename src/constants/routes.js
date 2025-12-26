@@ -29,7 +29,7 @@ export const ROUTES = {
     SHARED: {
       LIST: '/news/shared-posts',
       CREATE: '/news/shared-posts/created',
-      EDIT: id => `/news/shared-posts/${id}/updated`
+      EDIT: id => `/news/shared-posts/${id}/edit`
     },
     EVENTS: '/news/events',
     GENERAL: '/news/general'

@@ -29,6 +29,7 @@
     "locale": "{locale, select, vi {🇻🇳 Tiếng Việt} en {🇺🇸 English} other {Không xác định}}"
   },
   "navigation": {
+    "thong_ke": "Thống kê",
     "quan_ly_danh_muc": "Quản lý danh mục",
     "dia_diem_du_lich": "Địa điểm du lịch",
     "dia_diem_luu_tru": "Địa điểm lưu trú",

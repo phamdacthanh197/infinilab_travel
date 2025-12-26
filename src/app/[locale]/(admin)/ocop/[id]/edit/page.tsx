@@ -66,7 +66,7 @@ export default function Page() {
       address: '',
       description: '',
     },
-    mode: 'onBlur',
+    mode: 'onChange',
   })
 
   const { displayError } = useDisplayApiError(setError)
