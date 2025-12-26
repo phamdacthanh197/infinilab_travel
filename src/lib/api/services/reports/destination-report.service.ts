@@ -1,4 +1,4 @@
-import type { ResponsePagingDto } from '@/lib/api/types/common'
+import type { ResponsePagingDto , ResponseDto } from '@/lib/api/types/common'
 
 // --- DTOs ---
 
@@ -33,7 +33,6 @@ export interface DestinationReportListQueryParams {
 
 // --- Service ---
 
-import type { ResponseDto } from '@/lib/api/types/common'
 
 export const DestinationReportService = {
   getStats: async (params: DestinationReportListQueryParams): Promise<ResponsePagingDto<DestinationReportDto>> => {
