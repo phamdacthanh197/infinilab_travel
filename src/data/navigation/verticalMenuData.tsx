@@ -113,6 +113,18 @@ const verticalMenuData = (t: ReturnType<typeof useTranslations>): VerticalMenuDa
         {
           label: translations.dia_diem_du_lich,
           href: ROUTES.REPORTS.DESTINATION.LIST
+        },
+        {
+          label: translations.nha_hang_quan_an,
+          href: ROUTES.REPORTS.RESTAURANT.LIST
+        },
+        {
+          label: translations.dia_diem_luu_tru,
+          href: ROUTES.REPORTS.ACCOMMODATION.LIST
+        },
+        {
+          label: translations.san_pham_ocop,
+          href: ROUTES.REPORTS.OCOP.LIST
         }
       ]
     },

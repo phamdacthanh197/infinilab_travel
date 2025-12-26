@@ -57,6 +57,21 @@ export const ROUTES = {
       LIST: '/reports/destinations',
       CREATE: '/reports/destinations/created',
       EDIT: id => `/reports/destinations/${id}/edit`
+    },
+    RESTAURANT: {
+      LIST: '/reports/restaurants',
+      CREATE: '/reports/restaurants/created',
+      EDIT: id => `/reports/restaurants/${id}/edit`
+    },
+    ACCOMMODATION: {
+      LIST: '/reports/accommodations',
+      CREATE: '/reports/accommodations/created',
+      EDIT: id => `/reports/accommodations/${id}/edit`
+    },
+    OCOP: {
+      LIST: '/reports/ocop',
+      CREATE: '/reports/ocop/created',
+      EDIT: id => `/reports/ocop/${id}/edit`
     }
   },
   SETTINGS: '/settings',
