@@ -71,6 +71,7 @@ const VerticalMenu = ({ scrollMenu }: Props) => {
         renderExpandIcon={({ open }) => <RenderExpandIcon open={open} transitionDuration={transitionDuration} />}
         renderExpandedMenuItemIcon={{ icon: <i className='tabler-circle text-xs' /> }}
         menuSectionStyles={menuSectionStyles(verticalNavOptions, theme)}
+        subMenuOpenBehavior='collapse'
       >
         <GenerateVerticalMenu menuData={verticalMenuData(tNavigation)} />
       </Menu>
