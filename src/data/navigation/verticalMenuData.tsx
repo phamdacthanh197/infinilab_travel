@@ -34,7 +34,7 @@ const verticalMenuData = (t: ReturnType<typeof useTranslations>): VerticalMenuDa
   return [
     {
       label: translations.thong_ke,
-      href: '/dashboard',
+      href: ROUTES.DASHBOARD,
       icon: 'tabler-layout-grid'
     },
 
