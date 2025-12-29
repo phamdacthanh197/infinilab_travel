@@ -29,7 +29,7 @@
     "locale": "{locale, select, vi {🇻🇳 Tiếng Việt} en {🇺🇸 English} other {Unknown}}"
   },
   "navigation": {
-    "thong_ke": "Statistics",
+    "thong_ke": "Dashboard",
     "quan_ly_danh_muc": "Category Management",
     "dia_diem_du_lich": "Tourist Locations",
     "dia_diem_luu_tru": "Accommodations",
@@ -479,5 +479,27 @@
     "xem_chi_tiet": "View Details",
     "email": "Email",
     "chi_tiet_nha_hang": "Restaurant Details"
+  },
+  "dashboard": {
+    "luot_truy_cap": "Total Visits",
+    "lich_trinh_khoi_tao": "Itineraries Created",
+    "nguoi_dung_moi": "New Users",
+    "nguoi_dung_hoat_dong": "Active Users",
+    "tong_nguoi_dung": "Total Users",
+    "tong_du_an": "Total Projects",
+    "trang_thai_hoat_dong": "Operating Status",
+    "hoat_dong_du_khach": "Tourist Activities",
+    "loai_hinh_du_lich": "Selected Tourism Types",
+    "nam_nay": "This year",
+    "nam_ngoai": "Last year",
+    "hoat_dong": "Activities",
+    "lua_chon": "Selection",
+    "thang_1": "Jan",
+    "thang_2": "Feb",
+    "thang_3": "Mar",
+    "thang_4": "Apr",
+    "thang_5": "May",
+    "thang_6": "Jun",
+    "thang_7": "Jul"
   }
 }

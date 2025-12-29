@@ -479,5 +479,27 @@
     "xem_chi_tiet": "Xem chi tiết",
     "email": "Email",
     "chi_tiet_nha_hang": "Chi tiết nhà hàng"
+  },
+  "dashboard": {
+    "luot_truy_cap": "Lượt Truy cập",
+    "lich_trinh_khoi_tao": "Lịch trình được khởi tạo",
+    "nguoi_dung_moi": "Người dùng mới",
+    "nguoi_dung_hoat_dong": "Người dùng hoạt động",
+    "tong_nguoi_dung": "Tổng người dùng",
+    "tong_du_an": "Tổng dự án",
+    "trang_thai_hoat_dong": "Trạng thái hoạt động",
+    "hoat_dong_du_khach": "Hoạt động của du khách",
+    "loai_hinh_du_lich": "Loại hình du lịch được lựa chọn",
+    "nam_nay": "Năm nay",
+    "nam_ngoai": "Năm ngoái",
+    "hoat_dong": "Hoạt động",
+    "lua_chon": "Lựa chọn",
+    "thang_1": "Tháng 1",
+    "thang_2": "Tháng 2",
+    "thang_3": "Tháng 3",
+    "thang_4": "Tháng 4",
+    "thang_5": "Tháng 5",
+    "thang_6": "Tháng 6",
+    "thang_7": "Tháng 7"
   }
 }
