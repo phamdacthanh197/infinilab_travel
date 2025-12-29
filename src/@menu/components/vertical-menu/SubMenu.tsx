@@ -11,9 +11,6 @@ import type {
   ReactNode
 } from 'react'
 
-// Next Imports
-import { usePathname } from 'next/navigation'
-
 // Third-party Imports
 import classnames from 'classnames'
 import styled from '@emotion/styled'
@@ -34,6 +31,8 @@ import {
   FloatingPortal
 } from '@floating-ui/react'
 import type { CSSObject } from '@emotion/styled'
+
+import { usePathname } from '@/i18n/navigation'
 
 // Type Imports
 import type { OpenSubmenu } from './Menu'
@@ -105,14 +104,14 @@ const StyledSubMenu = styled.li<StyledSubMenuProps>`
 
   > .${menuClasses.button} {
     ${({ level, disabled, active, children, isCollapsed, isPopoutWhenCollapsed }) =>
-      menuButtonStyles({
-        level,
-        active,
-        disabled,
-        children,
-        isCollapsed,
-        isPopoutWhenCollapsed
-      })};
+    menuButtonStyles({
+      level,
+      active,
+      disabled,
+      children,
+      isCollapsed,
+      isPopoutWhenCollapsed
+    })};
     ${({ buttonStyles }) => buttonStyles};
   }
 `

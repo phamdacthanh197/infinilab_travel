@@ -5,7 +5,7 @@ import { useMemo } from 'react'
 import { useTranslations } from 'next-intl'
 
 
-import { Box, Typography, Grid, CircularProgress, Card } from '@mui/material'
+import { Box, Typography, Grid, CircularProgress } from '@mui/material'
 import type { ApexOptions } from 'apexcharts'
 
 // Component Imports
@@ -18,7 +18,6 @@ export default function DashboardPage() {
   const { data: response, isLoading } = useDashboardStats()
   const statsData = response?.data
 
-  // Statistics Cards Data
   const stats = useMemo(() => {
     if (!statsData) return []
 
