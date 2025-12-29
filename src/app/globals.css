@@ -138,6 +138,24 @@ code {
   padding: 0;
 }
 
-.notistack-SnackbarContainer .notistack-MuiContent > div {
-  width: 100%;
+.custom-toolbar {
+  padding: 0 !important;
+  background-color: #2f3349 !important;
+  border: 1px solid #444968 !important;
+  border-radius: 8px 8px 0 0;
+  box-shadow: none !important;
+}
+
+.custom-input-content {
+  border: 1px solid #444968 !important;
+  border-top: none !important;
+  border-radius: 0 0 8px 8px;
+  box-shadow: none !important;
+  padding: 10px !important;
+  background-color: #2f3349 !important;
+  color: #d0d4f1 !important;
+}
+
+.custom-input-content .ProseMirror {
+  color: inherit !important;
 }

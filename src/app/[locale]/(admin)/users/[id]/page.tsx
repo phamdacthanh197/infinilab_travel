@@ -21,7 +21,6 @@ import { Link as NextLink } from '@/i18n/navigation'
 import { ROUTES } from '@/constants/routes'
 
 
-// Schema is minimal as it's read-only, but good for type inference
 const createFormSchema = (t: any) =>
   z.object({
     fullName: z.string().min(1, { message: t('vui_long_nhap_ho_ten') }),
@@ -52,7 +51,8 @@ export default function Page() {
       email: '',
       phoneNumber: '',
       status: ''
-    }
+    },
+    mode: 'onBlur'
   })
 
   const { displayError } = useDisplayApiError(setError)

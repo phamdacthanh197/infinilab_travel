@@ -24,6 +24,7 @@ const getNavigationTranslations = (t: ReturnType<typeof useTranslations>) => {
     faq: t('faq'),
     bao_cao: t('bao_cao'),
     cai_dat: t('cai_dat'),
+    thong_ke: t('thong_ke'),
   };
 };
 
@@ -32,7 +33,7 @@ const verticalMenuData = (t: ReturnType<typeof useTranslations>): VerticalMenuDa
 
   return [
     {
-      label: 'Thống kê',
+      label: translations.thong_ke,
       href: '/dashboard',
       icon: 'tabler-layout-grid'
     },

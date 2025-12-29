@@ -54,7 +54,7 @@ export default function Page() {
       answer: '',
       order: undefined,
     },
-    mode: 'onBlur',
+    mode: 'onChange',
   })
 
   const { displayError } = useDisplayApiError(setError)

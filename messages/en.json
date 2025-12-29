@@ -29,6 +29,7 @@
     "locale": "{locale, select, vi {🇻🇳 Tiếng Việt} en {🇺🇸 English} other {Unknown}}"
   },
   "navigation": {
+    "thong_ke": "Statistics",
     "quan_ly_danh_muc": "Category Management",
     "dia_diem_du_lich": "Tourist Locations",
     "dia_diem_luu_tru": "Accommodations",

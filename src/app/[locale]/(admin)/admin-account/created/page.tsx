@@ -50,7 +50,8 @@ export default function Page() {
       phoneNumber: '',
       password: '',
       role: 'user'
-    }
+    },
+    mode: 'onBlur',
   })
 
   const { displayError } = useDisplayApiError(setError)

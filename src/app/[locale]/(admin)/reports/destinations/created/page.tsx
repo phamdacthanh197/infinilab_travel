@@ -23,10 +23,10 @@ import { ROUTES } from '@/constants/routes'
 const createFormSchema = (t: any) =>
   z.object({
     name: z.string().min(1, { message: t('vui_long_nhap_ten_dia_diem') }),
-    address: z.string().optional(),
-    propagandaPosts: z.number().min(0),
-    interests: z.number().min(0),
-    feedbacks: z.number().min(0),
+    address: z.string().min(1, { message: t('vui_long_nhap_dia_chi') }),
+    propagandaPosts: z.number().min(0, { message: t('vui_long_nhap_bai_tuyen_truyen') }),
+    interests: z.number().min(0, { message: t('vui_long_nhap_luot_quan_tam') }),
+    feedbacks: z.number().min(0, { message: t('vui_long_nhap_phan_anh') }),
   })
 
 
@@ -53,7 +53,8 @@ export default function Page() {
       propagandaPosts: 0,
       interests: 0,
       feedbacks: 0,
-    }
+    },
+    mode: 'onBlur',
   })
 
   const { displayError } = useDisplayApiError(setError)
