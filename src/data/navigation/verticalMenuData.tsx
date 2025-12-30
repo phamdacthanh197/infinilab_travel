@@ -71,7 +71,7 @@ const verticalMenuData = (t: ReturnType<typeof useTranslations>): VerticalMenuDa
         },
         {
           label: translations.le_hoi_su_kien,
-          href: ROUTES.NEWS.EVENTS
+          href: ROUTES.CATEGORY.EVENTS.LIST
         },
         {
           label: translations.tin_tuc,

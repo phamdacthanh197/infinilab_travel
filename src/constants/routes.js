@@ -22,6 +22,11 @@ export const ROUTES = {
       LIST: '/ocop',
       CREATE: '/ocop/created',
       DETAIL: id => `/ocop/${id}`
+    },
+    EVENTS: {
+      LIST: '/category/events',
+      CREATE: '/category/events/created',
+      EDIT: id => `/category/events/${id}/edit`
     }
   },
 
