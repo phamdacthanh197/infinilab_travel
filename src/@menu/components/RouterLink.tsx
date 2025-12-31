@@ -4,7 +4,7 @@
 import { forwardRef } from 'react'
 
 // Next Imports
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import type { LinkProps } from 'next/link'
 
 // Type Imports
@@ -20,7 +20,7 @@ export const RouterLink = forwardRef((props: RouterLinkProps, ref: any) => {
   const { href, className, ...other } = props
 
   return (
-    <Link ref={ref} href={href} className={className} {...other}>
+    <Link ref={ref} href={href} className={className} {...(other as any)}>
       {props.children}
     </Link>
   )
