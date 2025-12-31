@@ -152,6 +152,24 @@ export default function Page() {
 
   return (
     <Box display="flex" flexDirection="column" gap={4} flex={1}>
+
+      <Box display="flex" alignItems="center" gap={1}>
+        <Typography variant="body2" color="text.secondary">
+          {t('quan_ly_dia_diem_du_lich')}
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          /
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          {t('dia_diem_du_lich')}
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          /
+        </Typography>
+        <Typography variant="body2" fontWeight={700} color="text.primary">
+          {t('chinh_sua_dia_diem')}
+        </Typography>
+      </Box>
       <Typography variant="h5" fontWeight={700}>
         {t('chinh_sua_dia_diem')}
       </Typography>

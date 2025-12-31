@@ -79,6 +79,10 @@ export const ROUTES = {
       EDIT: id => `/reports/ocop/${id}/edit`
     }
   },
+  ORGANIZATION: {
+    LIST: '/organization',
+    DETAIL: id => `/organization/${id}`
+  },
   SETTINGS: '/settings',
   LOGIN: '/login',
   REGISTER: '/register',

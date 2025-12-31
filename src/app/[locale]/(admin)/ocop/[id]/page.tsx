@@ -131,6 +131,25 @@ export default function Page() {
 
   return (
     <Box display="flex" flexDirection="column" gap={4} flex={1}>
+
+      <Box display="flex" alignItems="center" gap={1}>
+        <Typography variant="body2" color="text.secondary">
+          {t('quan_ly_danh_muc')}
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          /
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          {t('san_pham_ocop')}
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          /
+        </Typography>
+        <Typography variant="body2" fontWeight={700} color="text.primary">
+          {isCreate ? t('them_moi_san_pham') : t('chi_tiet_san_pham')}
+        </Typography>
+      </Box>
+
       <Typography variant="h5" fontWeight={700}>
         {isCreate ? t('them_moi_san_pham') : t('chi_tiet_san_pham')}
       </Typography>

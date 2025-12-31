@@ -122,6 +122,25 @@ export default function Page() {
 
   return (
     <Box display="flex" flexDirection="column" gap={4} flex={1}>
+
+      <Box display="flex" alignItems="center" gap={1}>
+        <Typography variant="body2" color="text.secondary">
+          {t('quan_ly_danh_muc')}
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          /
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          {t('danh_sach_dia_diem_luu_tru')}
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          /
+        </Typography>
+        <Typography variant="body2" fontWeight={700} color="text.primary">
+          {t('them_dia_diem_luu_tru')}
+        </Typography>
+      </Box>
+
       <Typography variant="h5" fontWeight={700}>
         {t('them_dia_diem_luu_tru')}
       </Typography>

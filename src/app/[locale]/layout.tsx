@@ -21,9 +21,10 @@ import '@/app/globals.css'
 // Generated Icon CSS Imports
 import '@assets/iconify-icons/generated-icons.css'
 
+
 export const metadata = {
-    title: 'Genietech',
-    description: 'Genietech'
+    title: 'Infinilab Asia',
+    description: 'Infinilab Asia'
 }
 
 export function generateStaticParams() {

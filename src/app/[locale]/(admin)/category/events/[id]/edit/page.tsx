@@ -162,27 +162,26 @@ export default function Page() {
 
     return (
         <Box display="flex" flexDirection="column" gap={4} flex={1}>
-            {/* Breadcrumbs */}
             <Box display="flex" alignItems="center" gap={1}>
                 <Typography variant="body2" color="text.secondary">
-                    {t('quan_ly_tin_tuc')}
+                    {t('quan_ly_danh_muc')}
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
-                    <i className="tabler-chevron-right text-xl" />
+                    /
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
                     {t('le_hoi_va_su_kien')}
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
-                    <i className="tabler-chevron-right text-xl" />
+                    /
                 </Typography>
                 <Typography variant="body2" fontWeight={700} color="text.primary">
-                    Chi tiết
+                    {t('sua')}
                 </Typography>
             </Box>
 
             <Typography variant="h5" fontWeight={700}>
-                Chi tiết
+                {t('sua')}
             </Typography>
 
             <Paper className="p-0 common-paper" elevation={0}>

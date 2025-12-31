@@ -95,6 +95,24 @@ export default function Page() {
 
   return (
     <Box display="flex" flexDirection="column" gap={4} flex={1}>
+      <Box display="flex" alignItems="center" gap={1}>
+        <Typography variant="body2" color="text.secondary">
+          {t('quan_ly_danh_muc')}
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          /
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          {t('bai_viet_chia_se')}
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          /
+        </Typography>
+        <Typography variant="body2" fontWeight={700} color="text.primary">
+          {t('them_moi')}
+        </Typography>
+      </Box>
+
       <Typography variant="h5" fontWeight={700}>
         {t('them_moi')}
       </Typography>
@@ -158,7 +176,7 @@ export default function Page() {
                         if (!validTypes.includes(file.type)) {
                           setError('coverImage', {
                             type: 'validate',
-                            message: 'Định dạng ảnh không hợp lệ. Chỉ hỗ trợ jpg, png, webp',
+                            message: t('hinh_anh_khong_hop_le'),
                           })
 
                           return

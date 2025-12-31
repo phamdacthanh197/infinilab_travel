@@ -366,43 +366,58 @@ export default function Page() {
     )
 
     return (
-        <Box display="flex" flexDirection="column" gap={6} flex={1}>
-            <Box>
-                <Box className="hidden xl:block">
-                    <StatsSummary stats={stats} />
-                </Box>
-                <Box className="grid grid-cols-1 md:grid-cols-2 gap-4 xl:hidden">
-                    {stats.map((stat, index) => (
-                        <StatsSummary key={index} stats={[{ ...stat, showDivider: false }]} />
-                    ))}
-                </Box>
+        <Box display="flex" flexDirection="column" gap={4} flex={1}>
+
+            <Box display="flex" alignItems="center" gap={1}>
+                <Typography variant="body2" color="text.secondary">
+                    {t('bao_cao')}
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                    /
+                </Typography>
+                <Typography variant="body2" fontWeight={700} color="text.primary">
+                    {t('bao_cao_theo_san_pham_ocop')}
+                </Typography>
             </Box>
 
-            <Paper className="flex flex-col flex-1 p-0 common-paper" elevation={0}>
-                <Box p={6} pb={0}>
-                    <ContentHeader title={t('bao_cao_theo_san_pham_ocop') || 'Báo cáo theo sản phẩm OCOP'} left={headerLeft} right={headerRight} />
+            <Box display="flex" flexDirection="column" gap={6} flex={1}>
+                <Box>
+                    <Box className="hidden xl:block">
+                        <StatsSummary stats={stats} />
+                    </Box>
+                    <Box className="grid grid-cols-1 md:grid-cols-2 gap-4 xl:hidden">
+                        {stats.map((stat, index) => (
+                            <StatsSummary key={index} stats={[{ ...stat, showDivider: false }]} />
+                        ))}
+                    </Box>
                 </Box>
-                <Box flex={1} display="flex" flexDirection="column">
-                    <ContentTable
-                        columns={columns}
-                        rows={tableData ?? []}
-                        loading={loadingTable}
-                        renderRow={renderRow}
-                        emptyText={t('chua_co_du_lieu') || 'Chưa có dữ liệu'}
-                        calcheight={400}
-                    />
-                    <ContentPagination
-                        page={page}
-                        rowsPerPage={rowsPerPage}
-                        count={totalEntries}
-                        onPageChange={newPage => setPage(newPage)}
-                        onRowsPerPageChange={e => {
-                            setRowsPerPage(parseInt(e.target.value, 10))
-                            setPage(0)
-                        }}
-                    />
-                </Box>
-            </Paper>
+
+                <Paper className="flex flex-col flex-1 p-0 common-paper" elevation={0}>
+                    <Box p={6} pb={0}>
+                        <ContentHeader title={t('bao_cao_theo_san_pham_ocop') || 'Báo cáo theo sản phẩm OCOP'} left={headerLeft} right={headerRight} />
+                    </Box>
+                    <Box flex={1} display="flex" flexDirection="column">
+                        <ContentTable
+                            columns={columns}
+                            rows={tableData ?? []}
+                            loading={loadingTable}
+                            renderRow={renderRow}
+                            emptyText={t('chua_co_du_lieu') || 'Chưa có dữ liệu'}
+                            calcheight={400}
+                        />
+                        <ContentPagination
+                            page={page}
+                            rowsPerPage={rowsPerPage}
+                            count={totalEntries}
+                            onPageChange={newPage => setPage(newPage)}
+                            onRowsPerPageChange={e => {
+                                setRowsPerPage(parseInt(e.target.value, 10))
+                                setPage(0)
+                            }}
+                        />
+                    </Box>
+                </Paper>
+            </Box>
         </Box>
     )
 }
