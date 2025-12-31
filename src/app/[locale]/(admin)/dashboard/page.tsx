@@ -89,11 +89,14 @@ export default function DashboardPage() {
       show: true,
       position: 'top',
       horizontalAlign: 'left',
+      labels: {
+        colors: 'var(--mui-palette-text-secondary)'
+      },
       markers: {
       }
     },
     grid: {
-      borderColor: '#f1f1f1',
+      borderColor: 'var(--mui-palette-divider)',
       strokeDashArray: 4,
       xaxis: {
         lines: {
@@ -190,14 +193,15 @@ export default function DashboardPage() {
       }
     },
     grid: {
-      borderColor: '#f1f1f1',
+      borderColor: 'var(--mui-palette-divider)',
       strokeDashArray: 4
     },
     xaxis: {
       categories: statsData?.touristActivities.categories || [],
       labels: {
         style: {
-          fontSize: '12px'
+          fontSize: '12px',
+          colors: 'var(--mui-palette-text-secondary)'
         }
       },
       axisBorder: {
@@ -211,6 +215,9 @@ export default function DashboardPage() {
       labels: {
         formatter: (value) => {
           return value >= 1000 ? `${(value / 1000).toFixed(0)}K` : value.toString()
+        },
+        style: {
+          colors: 'var(--mui-palette-text-secondary)'
         }
       }
     },
@@ -271,14 +278,15 @@ export default function DashboardPage() {
       }
     },
     grid: {
-      borderColor: '#f1f1f1',
+      borderColor: 'var(--mui-palette-divider)',
       strokeDashArray: 4
     },
     xaxis: {
       categories: statsData?.tourismTypes.categories || [],
       labels: {
         style: {
-          fontSize: '14px'
+          fontSize: '14px',
+          colors: 'var(--mui-palette-text-secondary)'
         }
       },
       axisBorder: {
@@ -292,6 +300,9 @@ export default function DashboardPage() {
       labels: {
         formatter: (value) => {
           return value >= 1000 ? `${(value / 1000).toFixed(0)}K` : value.toString()
+        },
+        style: {
+          colors: 'var(--mui-palette-text-secondary)'
         }
       }
     },

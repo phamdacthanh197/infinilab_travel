@@ -4,7 +4,7 @@
 import classnames from 'classnames'
 
 // Component Imports
-import { InputAdornment } from '@mui/material'
+// import { InputAdornment } from '@mui/material'
 
 import NavToggle from './NavToggle'
 import ModeDropdown from '@components/layout/shared/ModeDropdown'
@@ -14,7 +14,8 @@ import UserDropdown from '@components/layout/shared/UserDropdown'
 import { verticalLayoutClasses } from '@layouts/utils/layoutClasses'
 import { NavCollapseIcons } from '@/@menu/vertical-menu'
 import useVerticalNav from '@/@menu/hooks/useVerticalNav'
-import CustomTextField from '@/@core/components/mui/TextField'
+
+// import CustomTextField from '@/@core/components/mui/TextField'
 import LanguageDropdown from '@/components/share/LanguageDropdown'
 
 const NavbarContent = () => {
@@ -32,7 +33,7 @@ const NavbarContent = () => {
           />
         )}
         <div className="h-6 w-px bg-divider"></div>
-        <CustomTextField
+        {/* <CustomTextField
           slotProps={{
             input: {
               startAdornment: (
@@ -50,7 +51,7 @@ const NavbarContent = () => {
               boxShadow: 'none',
             }
           }}
-        />
+        /> */}
       </div>
       <div className='flex items-center gap-4'>
         <LanguageDropdown />

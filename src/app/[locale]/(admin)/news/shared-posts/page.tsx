@@ -260,7 +260,7 @@ export default function Page() {
                 onChange={e => handleTopicFilterChange(e.target.value)}
                 sx={{ minWidth: 160 }}
             >
-                <MenuItem value="all">Tất cả chủ đề</MenuItem>
+                <MenuItem value="all">{t('tat_ca_chu_de')}</MenuItem>
                 {topicOptions.map(option => (
                     <MenuItem key={option.value} value={option.value}>
                         {option.label}
@@ -276,7 +276,7 @@ export default function Page() {
                 <MenuItem value="all">{t('tat_ca_trang_thai')}</MenuItem>
                 <MenuItem value="active">{t('hoat_dong')}</MenuItem>
                 <MenuItem value="pending">{t('chua_duyet')}</MenuItem>
-                <MenuItem value="inactive">Tạm dừng</MenuItem>
+                <MenuItem value="inactive">{t('tam_dung')}</MenuItem>
             </CustomTextField>
         </Box>
     )
@@ -310,6 +310,17 @@ export default function Page() {
     return (
         <Box display="flex" flexDirection="column" gap={6} flex={1}>
             <Box>
+                <Box display="flex" alignItems="center" gap={1} mb={3}>
+                    <Typography variant="body2" color="text.secondary">
+                        {t('quan_ly_danh_muc')}
+                    </Typography>
+                    <Typography variant="body2" color="text.secondary">
+                        /
+                    </Typography>
+                    <Typography variant="body2" fontWeight={700} color="text.primary">
+                        {t('bai_viet_chia_se')}
+                    </Typography>
+                </Box>
                 <Box className="hidden xl:block">
                     <StatsSummary stats={stats} />
                 </Box>
@@ -318,7 +329,7 @@ export default function Page() {
                         <StatsSummary key={index} stats={[{ ...stat, showDivider: false }]} />
                     ))}
                 </Box>
-            </Box>
+            </Box >
 
             <Paper className="flex flex-col flex-1 p-0 common-paper" elevation={0}>
                 <Box p={6} pb={0}>
@@ -345,7 +356,7 @@ export default function Page() {
                     />
                 </Box>
             </Paper>
-        </Box>
+        </Box >
     )
 }
 

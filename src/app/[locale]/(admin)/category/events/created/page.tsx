@@ -10,8 +10,6 @@ import {
     Paper,
     Typography,
     InputAdornment,
-    Checkbox,
-    FormControlLabel,
 } from '@mui/material'
 
 import { zodResolver } from '@hookform/resolvers/zod'
@@ -130,10 +128,9 @@ export default function Page() {
 
     return (
         <Box display="flex" flexDirection="column" gap={4} flex={1}>
-            {/* Breadcrumbs */}
             <Box display="flex" alignItems="center" gap={1}>
                 <Typography variant="body2" color="text.secondary">
-                    {t('quan_ly_tin_tuc')}
+                    {t('quan_ly_danh_muc')}
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
                     /
@@ -162,22 +159,6 @@ export default function Page() {
                         gap: 6,
                     }}
                 >
-                    <Box display="flex" justifyContent="space-between" alignItems="center">
-                        <Typography variant="h5" fontWeight={600}>
-                            {t('them_moi')}
-                        </Typography>
-                        <Button
-                            variant="outlined"
-                            color="secondary"
-                            startIcon={<i className="tabler-arrow-left" />}
-                            onClick={() => router.back()}
-                            sx={{
-                                height: 40,
-                            }}
-                        >
-                            {t('tro_lai')}
-                        </Button>
-                    </Box>
 
                     <Box component="form" onSubmit={handleSubmit(onSubmit)}>
                         <Grid container spacing={{ xs: 3, md: 6 }}>
@@ -252,7 +233,7 @@ export default function Page() {
                             </Grid>
 
                             {/* Date and Time Row */}
-                            <Grid size={{ xs: 12, md: 3 }}>
+                            <Grid size={{ xs: 12, md: 4 }}>
                                 <Controller
                                     name="startDate"
                                     control={control}
@@ -282,7 +263,7 @@ export default function Page() {
                                 />
                             </Grid>
 
-                            <Grid size={{ xs: 12, md: 3 }}>
+                            <Grid size={{ xs: 12, md: 4 }}>
                                 <Controller
                                     name="endDate"
                                     control={control}
@@ -312,85 +293,75 @@ export default function Page() {
                                 />
                             </Grid>
 
-                            <Grid size={{ xs: 12, md: 3 }}>
-                                <Controller
-                                    name="startTime"
-                                    control={control}
-                                    render={({ field }) => (
-                                        <AppReactDatepicker
-                                            showTimeSelect
-                                            showTimeSelectOnly
-                                            timeIntervals={15}
-                                            timeCaption="Time"
-                                            dateFormat="HH:mm"
-                                            selected={field.value}
-                                            onChange={field.onChange}
-                                            customInput={
-                                                <CustomTextField
-                                                    fullWidth
-                                                    label={t('gio_bat_dau')}
-                                                    slotProps={{
-                                                        input: {
-                                                            endAdornment: (
-                                                                <InputAdornment position="end">
-                                                                    <i className="tabler-clock text-textSecondary" />
-                                                                </InputAdornment>
-                                                            ),
-                                                        },
-                                                    }}
+                            <Grid size={{ xs: 12, md: 4 }}>
+                                <Box display="flex" gap={4}>
+                                    <Box flex={1}>
+                                        <Controller
+                                            name="startTime"
+                                            control={control}
+                                            render={({ field }) => (
+                                                <AppReactDatepicker
+                                                    showTimeSelect
+                                                    showTimeSelectOnly
+                                                    timeIntervals={15}
+                                                    timeCaption="Time"
+                                                    dateFormat="HH:mm"
+                                                    selected={field.value}
+                                                    onChange={field.onChange}
+                                                    customInput={
+                                                        <CustomTextField
+                                                            fullWidth
+                                                            label={t('gio_bat_dau')}
+                                                            slotProps={{
+                                                                input: {
+                                                                    endAdornment: (
+                                                                        <InputAdornment position="end">
+                                                                            <i className="tabler-clock text-textSecondary" />
+                                                                        </InputAdornment>
+                                                                    ),
+                                                                },
+                                                            }}
+                                                        />
+                                                    }
                                                 />
-                                            }
+                                            )}
                                         />
-                                    )}
-                                />
+                                    </Box>
+                                    <Box flex={1}>
+                                        <Controller
+                                            name="endTime"
+                                            control={control}
+                                            render={({ field }) => (
+                                                <AppReactDatepicker
+                                                    showTimeSelect
+                                                    showTimeSelectOnly
+                                                    timeIntervals={15}
+                                                    timeCaption="Time"
+                                                    dateFormat="HH:mm"
+                                                    selected={field.value}
+                                                    onChange={field.onChange}
+                                                    customInput={
+                                                        <CustomTextField
+                                                            fullWidth
+                                                            label={t('gio_ket_thuc')}
+                                                            slotProps={{
+                                                                input: {
+                                                                    endAdornment: (
+                                                                        <InputAdornment position="end">
+                                                                            <i className="tabler-clock text-textSecondary" />
+                                                                        </InputAdornment>
+                                                                    ),
+                                                                },
+                                                            }}
+                                                        />
+                                                    }
+                                                />
+                                            )}
+                                        />
+                                    </Box>
+                                </Box>
                             </Grid>
 
-                            <Grid size={{ xs: 12, md: 3 }}>
-                                <Controller
-                                    name="endTime"
-                                    control={control}
-                                    render={({ field }) => (
-                                        <AppReactDatepicker
-                                            showTimeSelect
-                                            showTimeSelectOnly
-                                            timeIntervals={15}
-                                            timeCaption="Time"
-                                            dateFormat="HH:mm"
-                                            selected={field.value}
-                                            onChange={field.onChange}
-                                            customInput={
-                                                <CustomTextField
-                                                    fullWidth
-                                                    label={t('gio_ket_thuc')}
-                                                    slotProps={{
-                                                        input: {
-                                                            endAdornment: (
-                                                                <InputAdornment position="end">
-                                                                    <i className="tabler-clock text-textSecondary" />
-                                                                </InputAdornment>
-                                                            ),
-                                                        },
-                                                    }}
-                                                />
-                                            }
-                                        />
-                                    )}
-                                />
-                            </Grid>
-
-                            {/* Checkbox */}
-                            <Grid size={{ xs: 12 }}>
-                                <Controller
-                                    name="sendNotification"
-                                    control={control}
-                                    render={({ field }) => (
-                                        <FormControlLabel
-                                            control={<Checkbox {...field} checked={field.value} />}
-                                            label={t('gui_thong_bao')}
-                                        />
-                                    )}
-                                />
-                            </Grid>
 
                             {/* Image Upload */}
                             <Grid size={{ xs: 12 }}>

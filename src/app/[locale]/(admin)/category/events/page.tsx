@@ -141,26 +141,26 @@ export default function Page() {
 
         return (
             <TableRow key={row.id} hover sx={{ height: 50 }}>
-                <TableCell align="center">{globalIndex}</TableCell>
-                <TableCell>
+                <TableCell align="center" padding="none">{globalIndex}</TableCell>
+                <TableCell padding="none">
                     <Tooltip placement="top" title={row.name}>
                         <Typography className="w-[250px] truncate" color="text.primary" variant="body1">
                             {row.name}
                         </Typography>
                     </Tooltip>
                 </TableCell>
-                <TableCell>
+                <TableCell padding="none">
                     <Tooltip placement="top" title={row.address}>
                         <Typography className="w-[200px] truncate" variant="body2" color="text.secondary">
                             {row.address || '-'}
                         </Typography>
                     </Tooltip>
                 </TableCell>
-                <TableCell align="center">{DateTime.format(row.startDate)}</TableCell>
-                <TableCell align="center">
+                <TableCell align="center" padding="none">{DateTime.format(row.startDate)}</TableCell>
+                <TableCell align="center" padding="none">
                     <ChipStatus status={row.status} />
                 </TableCell>
-                <TableCell align="right">
+                <TableCell align="right" padding="none">
                     <Box display="flex" gap={1} justifyContent="flex-end">
                         <Tooltip placement="top" title={isActive ? t('tam_dung') : t('hoat_dong')}>
                             <Switch
@@ -259,43 +259,57 @@ export default function Page() {
     );
 
     return (
-        <Box display="flex" flexDirection="column" gap={6} flex={1}>
-            <Box>
-                <Box className="hidden xl:block">
-                    <StatsSummary stats={stats} />
-                </Box>
-                <Box className="grid grid-cols-1 md:grid-cols-2 gap-4 xl:hidden">
-                    {stats.map((stat, index) => (
-                        <StatsSummary key={index} stats={[{ ...stat, showDivider: false }]} />
-                    ))}
-                </Box>
+        <Box display="flex" flexDirection="column" gap={4} flex={1}>
+            <Box display="flex" alignItems="center" gap={1}>
+                <Typography variant="body2" color="text.secondary">
+                    {t('quan_ly_danh_muc')}
+                </Typography>
+                <Typography variant="body2" color="text.secondary">
+                    /
+                </Typography>
+                <Typography variant="body2" fontWeight={700} color="text.primary">
+                    {t('le_hoi_va_su_kien')}
+                </Typography>
             </Box>
 
-            <Paper className="flex flex-col flex-1 p-0 common-paper" elevation={0}>
-                <Box p={6} pb={0}>
-                    <ContentHeader title={t('danh_sach_le_hoi_su_kien')} left={headerLeft} right={headerRight} />
+            <Box display="flex" flexDirection="column" gap={6} flex={1}>
+                <Box>
+                    <Box className="hidden xl:block">
+                        <StatsSummary stats={stats} />
+                    </Box>
+                    <Box className="grid grid-cols-1 md:grid-cols-2 gap-4 xl:hidden">
+                        {stats.map((stat, index) => (
+                            <StatsSummary key={index} stats={[{ ...stat, showDivider: false }]} />
+                        ))}
+                    </Box>
                 </Box>
-                <Box flex={1} display="flex" flexDirection="column">
-                    <ContentTable
-                        columns={columns}
-                        rows={tableData}
-                        loading={loadingTable}
-                        renderRow={renderRow}
-                        emptyText={t('chua_co_du_lieu')}
-                        calcheight={400}
-                    />
-                    <ContentPagination
-                        page={page}
-                        rowsPerPage={rowsPerPage}
-                        count={totalEntries}
-                        onPageChange={newPage => setPage(newPage)}
-                        onRowsPerPageChange={e => {
-                            setRowsPerPage(parseInt(e.target.value, 10));
-                            setPage(0);
-                        }}
-                    />
-                </Box>
-            </Paper>
+
+                <Paper className="flex flex-col flex-1 p-0 common-paper" elevation={0}>
+                    <Box p={6} pb={0}>
+                        <ContentHeader title={t('danh_sach_le_hoi_su_kien')} left={headerLeft} right={headerRight} />
+                    </Box>
+                    <Box flex={1} display="flex" flexDirection="column">
+                        <ContentTable
+                            columns={columns}
+                            rows={tableData}
+                            loading={loadingTable}
+                            renderRow={renderRow}
+                            emptyText={t('chua_co_du_lieu')}
+                            calcheight={400}
+                        />
+                        <ContentPagination
+                            page={page}
+                            rowsPerPage={rowsPerPage}
+                            count={totalEntries}
+                            onPageChange={newPage => setPage(newPage)}
+                            onRowsPerPageChange={e => {
+                                setRowsPerPage(parseInt(e.target.value, 10));
+                                setPage(0);
+                            }}
+                        />
+                    </Box>
+                </Paper>
+            </Box>
         </Box>
     );
 }

@@ -45,6 +45,7 @@
     "gop_y_va_phan_anh": "Góp ý & phản ánh",
     "faq": "FAQ",
     "bao_cao": "Báo cáo",
+    "quan_ly_to_chuc": "Quản lý tổ chức",
     "cai_dat": "Cài đặt"
   },
   "UserDropdown": {
@@ -55,14 +56,18 @@
     "logout": "Đăng xuất"
   },
   "touristDestinations": {
-    "stt": "#",
+    "stt": "STT",
+    "quan_ly_danh_muc": "Quản lý danh mục",
     "dia_diem": "Địa điểm",
+    "quan_ly_dia_diem_du_lich": "Quản lý địa điểm du lịch",
     "dia_diem_du_lich": "Địa điểm du lịch",
     "ngay_dang": "Ngày đăng",
     "trang_thai": "Trạng thái",
     "danh_sach_dia_diem_du_lich": "Danh sách địa điểm du lịch",
-    "them": "Thêm",
+    "them": "Thêm mới ",
+    "them_moi": "Thêm mới",
     "sua": "Sửa",
+    "chinh_sua": "Chỉnh sửa",
     "xoa": "Xóa",
     "tim_kiem": "Tìm kiếm",
     "tat_ca_trang_thai": "Tất cả trạng thái",
@@ -95,15 +100,20 @@
     "cau_chuyen_co_tich": "Câu chuyện cổ tích"
   },
   "accommodations": {
-    "stt": "#",
+    "stt": "STT",
+    "quan_ly_danh_muc": "Quản lý danh mục",
+    "quan_ly_luu_tru": "Quản lý lưu trú",
+    "danh_sach_luu_tru": "Danh sách lưu trú",
     "dia_diem_luu_tru": "Địa điểm lưu trú",
     "ngay_dang": "Ngày đăng",
     "vui_long_nhap_chu_de": "Vui lòng nhập chủ đề",
     "trang_thai": "Trạng thái",
     "sua": "Sửa",
+    "chinh_sua": "Chỉnh sửa",
     "xoa": "Xóa",
+    "them_moi": "Thêm mới",
     "danh_sach_dia_diem_luu_tru": "Danh sách địa điểm lưu trú",
-    "them": "Thêm",
+    "them": "Thêm mới",
     "them_dia_diem_luu_tru": "Thêm địa điểm lưu trú",
     "chinh_sua_dia_diem_luu_tru": "Chỉnh sửa địa điểm lưu trú",
     "chu_de": "Chủ đề",
@@ -142,14 +152,19 @@
     "tao_moi_thanh_cong": "Tạo mới thành công"
   },
   "sharedPosts": {
-    "stt": "#",
+    "tat_ca_chu_de": "Tất cả chủ đề",
+    "hinh_anh_khong_hop_le": "Hình ảnh không hợp lệ",
+    "stt": "STT",
+    "tam_dung": "Tạm dừng",
+    "bai_viet_chia_se": "Bài viết Chia sẻ",
+    "quan_ly_danh_muc": "Quản lý tin tức",
     "ngay_dang": "Ngày đăng",
     "vui_long_nhap_chu_de": "Vui lòng nhập chủ đề",
     "vui_long_nhap_tieu_de": "Vui lòng nhập tiêu đề",
     "trang_thai": "Trạng thái",
     "sua": "Sửa",
     "xoa": "Xóa",
-    "them": "Thêm",
+    "them": "Thêm mới",
     "them_moi": "Thêm mới",
     "chinh_sua": "Chỉnh sửa",
     "chu_de": "Chủ đề",
@@ -177,7 +192,8 @@
     "chuyen_doi_trang_thai_thanh_cong": "Chuyển đổi trạng thái thành công"
   },
   "feedbacks": {
-    "stt": "#",
+    "quan_ly_phan_hoi": "Quản lý phản hồi",
+    "stt": "STT",
     "ho_ten": "Họ tên",
     "anh_bia": "Ảnh bìa",
     "loai_phan_anh": "Loại phản ánh",
@@ -214,7 +230,9 @@
     "vui_long_nhap_ho_ten": "Vui lòng nhập họ tên"
   },
   "faq": {
-    "stt": "#",
+    "quan_ly_phan_hoi": "Quản lý phản hồi",
+    "stt": "STT",
+    "quan_ly_danh_muc": "FAQ",
     "cau_hoi": "Câu hỏi",
     "giai_dap": "Giải đáp",
     "thu_tu": "Thứ tự",
@@ -222,7 +240,7 @@
     "sua": "Sửa",
     "xoa": "Xóa",
     "xem": "Xem",
-    "them": "Thêm",
+    "them": "Thêm mới",
     "them_moi": "Thêm mới",
     "chinh_sua": "Chỉnh sửa",
     "chi_tiet_faq": "Chi tiết FAQ",
@@ -254,8 +272,11 @@
     "vui_long_nhap_giai_dap": "Vui lòng nhập giải đáp"
   },
   "ocop": {
-    "stt": "#",
+    "stt": "STT",
+    "quan_ly_danh_muc": "Quản lý danh mục",
+    "san_pham_ocop": "Sản phẩm OCOP",
     "ten_san_pham": "Tên sản phẩm OCOP",
+    "ngay_tao": "Ngày tạo",
     "chinh_sua": "Chỉnh sửa",
     "ho_ten": "Họ tên",
     "dia_chi": "Địa chỉ",
@@ -295,7 +316,8 @@
     "cap_nhat_thanh_cong": "Cập nhật thành công"
   },
   "users": {
-    "stt": "#",
+    "stt": "STT",
+    "quan_ly_danh_muc": "Quản lý người dùng",
     "ho_ten": "Họ tên",
     "email": "Email",
     "tat_ca_trang_thai": "Tất cả trạng thái",
@@ -320,7 +342,7 @@
     "ban_co_chac_chan_muon_kich_hoat": "Bạn có chắc chắn muốn kích hoạt người dùng này?",
     "ban_co_chac_chan_muon_tam_dung": "Bạn có chắc chắn muốn tạm dừng người dùng này?",
     "them_moi": "Thêm mới",
-    "them": "Thêm",
+    "them": "Thêm mới",
     "mat_khau": "Mật khẩu",
     "vui_long_nhap_day_du_thong_tin": "Vui lòng nhập đầy đủ thông tin",
     "vui_long_nhap_ho_ten": "Vui lòng nhập họ tên",
@@ -335,8 +357,10 @@
     "loi_thuc_hien": "Có lỗi xảy ra"
   },
   "admin_account": {
-    "stt": "#",
+    "stt": "STT",
+    "quan_ly_danh_muc": "Quản lý tài khoản quản trị",
     "ho_ten": "Họ và tên",
+    "quan_ly_tai_khoan": "Quản lý tài khoản",
     "vai_tro": "Vai trò",
     "email": "Email",
     "so_dien_thoai": "Số điện thoại",
@@ -348,7 +372,7 @@
     "tat_ca_trang_thai": "Tất cả trạng thái",
     "hoat_dong": "Hoạt động",
     "da_khoa": "Đã khóa",
-    "them": "Thêm",
+    "them": "Thêm mới",
     "them_moi": "Thêm mới",
     "danh_sach_tai_khoan": "Danh sách tài khoản quản trị",
     "chi_tiet_tai_khoan": "Chi tiết tài khoản",
@@ -376,6 +400,7 @@
     "khong_bat_buoc": "Không bắt buộc"
   },
   "reports": {
+    "bao_cao": "Báo cáo",
     "bao_cao_theo_dia_diem": "Báo cáo theo địa điểm",
     "bao_cao_theo_nha_hang": "Báo cáo theo nhà hàng",
     "bao_cao_theo_luu_tru": "Báo cáo theo lưu trú",
@@ -395,6 +420,7 @@
     "ten_dia_diem": "Tên địa điểm",
     "dia_chi": "Địa chỉ",
     "stt": "STT",
+    "quan_ly_danh_muc": "Thống kê",
     "tong_so": "Tổng số báo cáo",
     "moi_30_ngay_gan_nhat": "Mới (30 ngày gần nhất)",
     "dang_hoat_dong": "Đang hoạt động",
@@ -405,7 +431,7 @@
     "tam_dung": "Tạm dừng",
     "cho_duyet": "Chờ duyệt",
     "trang_thai": "Trạng thái",
-    "them": "Thêm",
+    "them": "Thêm mới",
     "them_moi": "Thêm mới",
     "sua": "Sửa",
     "xoa": "Xóa",
@@ -427,7 +453,9 @@
     "cap_nhat_thanh_cong": "Cập nhật thành công"
   },
   "restaurants": {
-    "stt": "#",
+    "stt": "STT",
+    "quan_ly_danh_muc": "Quản lý danh mục",
+    "nha_hang_quan_an": "Nhà hàng quán ăn",
     "ten_nha_hang": "Tên nhà hàng",
     "tong_so": "Tổng số nhà hàng",
     "moi_30_ngay_gan_nhat": "Mới (30 ngày gần nhất)",
@@ -503,10 +531,10 @@
     "thang_7": "Tháng 7"
   },
   "festivalsEvents": {
-    "them_moi": "Thêm mới",
-    "sua": "Sửa",
-    "xoa": "Xóa",
-    "tieu_de_le_hoi": "Tiêu đề Lễ hội/ Sự kiện",
+    "them_moi": "Thêm mới  mới",
+    "sua": "Sửa lễ hội & sự kiện",
+    "xoa": "Xóa lễ hội & sự kiện",
+    "tieu_de_le_hoi": "Tiêu đề Lễ hội & Sự kiện",
     "ngay_bat_dau": "Ngày bắt đầu",
     "ngay_ket_thuc": "Ngày kết thúc",
     "gio_bat_dau": "Giờ Bắt đầu",
@@ -538,6 +566,7 @@
     "hoat_dong": "Hoạt động",
     "tam_dung": "Tạm dừng",
     "stt": "STT",
+    "quan_ly_danh_muc": "Quản lý tin tức",
     "chua_co_du_lieu": "Chưa có dữ liệu"
   }
 }

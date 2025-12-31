@@ -55,11 +55,13 @@
     "logout": "Logout"
   },
   "touristDestinations": {
-    "stt": "#",
+    "stt": "STT",
     "dia_diem": "Location",
+    "quan_ly_danh_muc": "Category Management",
     "dia_diem_du_lich": "Tourist Destinations",
     "ngay_dang": "Post Date",
     "trang_thai": "Status",
+    "quan_ly_dia_diem_du_lich": "Tourist Destinations Management",
     "danh_sach_dia_diem_du_lich": "Tourist Destinations List",
     "them": "Add",
     "sua": "Edit",
@@ -95,7 +97,10 @@
     "cau_chuyen_co_tich": "Fairy Tale"
   },
   "accommodations": {
-    "stt": "#",
+    "stt": "STT",
+    "quan_ly_danh_muc": "Category Management",
+    "quan_ly_luu_tru": "Manage Accommodation",
+    "danh_sach_luu_tru": "Accommodation List",
     "dia_diem_luu_tru": "Accommodation",
     "vui_long_nhap_chu_de": "Please enter topic",
     "ban_co_chac_chan_muon_tam_dung": "Are you sure you want to suspend this accommodation?",
@@ -143,7 +148,12 @@
     "tao_moi_thanh_cong": "Created successfully"
   },
   "sharedPosts": {
-    "stt": "#",
+    "tat_ca_chu_de": "All Topics",
+    "hinh_anh_khong_hop_le": "Image format is not supported",
+    "tam_dung": "Suspend",
+    "stt": "STT",
+    "bai_viet_chia_se": "Shared Posts",
+    "quan_ly_danh_muc": "News Management",
     "ngay_dang": "Post Date",
     "vui_long_nhap_chu_de": "Please enter topic",
     "vui_long_nhap_tieu_de": "Please enter title",
@@ -178,7 +188,8 @@
     "chuyen_doi_trang_thai_thanh_cong": "Status changed successfully"
   },
   "feedbacks": {
-    "stt": "#",
+    "quan_ly_phan_hoi": "Feedback Management",
+    "stt": "STT",
     "ho_ten": "Full name",
     "anh_bia": "Cover Image",
     "loai_phan_anh": "Feedback type",
@@ -215,7 +226,9 @@
     "vui_long_nhap_ho_ten": "Please enter full name"
   },
   "faq": {
-    "stt": "#",
+    "quan_ly_phan_hoi": "Feedback Management",
+    "stt": "STT",
+    "quan_ly_danh_muc": "FAQ",
     "cau_hoi": "Question",
     "giai_dap": "Answer",
     "thu_tu": "Order",
@@ -255,8 +268,10 @@
     "vui_long_nhap_giai_dap": "Please enter answer"
   },
   "ocop": {
-    "stt": "#",
+    "stt": "STT",
     "ten_san_pham": "OCOP Product Name",
+    "quan_ly_danh_muc": "Manage Category",
+    "san_pham_ocop": "OCOP Products",
     "ho_ten": "Full Name",
     "so_dien_thoai": "Phone Number",
     "chinh_sua": "Edit",
@@ -295,7 +310,8 @@
     "dia_chi": "Address"
   },
   "users": {
-    "stt": "#",
+    "stt": "STT",
+    "quan_ly_danh_muc": "User Management",
     "ho_ten": "Full Name",
     "tat_ca_trang_thai": "All Status",
     "email": "Email",
@@ -335,8 +351,10 @@
     "loi_thuc_hien": "An error occurred"
   },
   "admin_account": {
-    "stt": "#",
+    "stt": "STT",
+    "quan_ly_danh_muc": "Admin Management",
     "ho_ten": "Full Name",
+    "quan_ly_tai_khoan": "List Admin Account",
     "vai_tro": "Role",
     "email": "Email",
     "so_dien_thoai": "Phone Number",
@@ -376,6 +394,7 @@
     "khong_bat_buoc": "Optional"
   },
   "reports": {
+    "bao_cao": "Reports",
     "bao_cao_theo_dia_diem": "Reports by Location",
     "bao_cao_theo_nha_hang": "Restaurant Reports",
     "bao_cao_theo_luu_tru": "Accommodation Reports",
@@ -392,7 +411,8 @@
     "phan_anh": "Feedbacks",
     "ten_dia_diem": "Location Name",
     "dia_chi": "Address",
-    "stt": "#",
+    "stt": "STT",
+    "quan_ly_danh_muc": "Dashboard",
     "tong_so": "Total reports",
     "moi_30_ngay_gan_nhat": "New (last 30 days)",
     "dang_hoat_dong": "Active",
@@ -427,8 +447,10 @@
     "xuat_pdf": "Export PDF"
   },
   "restaurants": {
-    "stt": "#",
+    "stt": "STT",
     "ten_nha_hang": "Restaurant Name",
+    "quan_ly_danh_muc": "Manage Category",
+    "nha_hang_quan_an": "Restaurants & eateries",
     "tong_so": "Total Restaurants",
     "moi_30_ngay_gan_nhat": "New (last 30 days)",
     "dang_hoat_dong": "Active",
@@ -504,9 +526,9 @@
   },
   "festivalsEvents": {
     "them_moi": "Add new",
-    "sua": "Edit",
-    "xoa": "Delete",
-    "tieu_de_le_hoi": "Festival/Event Title",
+    "sua": "Edit Festival & Event",
+    "xoa": "Delete Festival & Event",
+    "tieu_de_le_hoi": "Festival & Event Title",
     "ngay_bat_dau": "Start Date",
     "ngay_ket_thuc": "End Date",
     "gio_bat_dau": "Start Time",
@@ -537,7 +559,8 @@
     "tat_ca_trang_thai": "All states",
     "hoat_dong": "Active",
     "tam_dung": "Inactive",
-    "stt": "No.",
+    "stt": "STT",
+    "quan_ly_danh_muc": "News Management",
     "chua_co_du_lieu": "No data available"
   }
 }

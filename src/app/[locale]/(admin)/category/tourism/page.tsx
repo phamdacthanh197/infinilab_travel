@@ -281,6 +281,19 @@ export default function Page() {
 
   return (
     <Box display="flex" flexDirection="column" gap={6} flex={1}>
+
+      <Box display="flex" alignItems="center" gap={1}>
+        <Typography variant="body2" color="text.secondary">
+          {t('quan_ly_danh_muc')}
+        </Typography>
+        <Typography variant="body2" color="text.secondary">
+          /
+        </Typography>
+        <Typography variant="body2" fontWeight={700} color="text.primary">
+          {t('dia_diem_du_lich')}
+        </Typography>
+      </Box>
+
       <Box>
         <Box className="hidden xl:block">
           <StatsSummary stats={stats} />
