@@ -5,6 +5,7 @@ import { forwardRef } from 'react'
 
 // Next Imports
 import type { LinkProps } from 'next/link'
+
 import { Link } from '@/i18n/navigation'
 
 // Type Imports
