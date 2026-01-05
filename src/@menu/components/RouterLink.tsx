@@ -4,8 +4,8 @@
 import { forwardRef } from 'react'
 
 // Next Imports
-import { Link } from '@/i18n/navigation'
 import type { LinkProps } from 'next/link'
+import { Link } from '@/i18n/navigation'
 
 // Type Imports
 import type { ChildrenType } from '../types'
