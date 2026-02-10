@@ -13,10 +13,17 @@ import {
   TableCell,
   TableRow,
   Tooltip,
-  Typography
+  Typography,
+  ButtonGroup,
+  Menu
 } from '@mui/material'
 
+import { useDialogs } from '@toolpad/core/useDialogs'
+
 import { useTranslations } from 'next-intl'
+
+import UserForm from './_form'
+import ImportExcelDialog from './_import-excel'
 
 import ContentHeader from '@/components/share/ContentHeader'
 import ContentPagination from '@/components/share/ContentPagination'
@@ -38,17 +45,57 @@ type Row = UserDto
 
 export default function Page() {
   const { handleDelete, handleActivate, handleSuspend, loading: actionLoading } = useActions()
+  const dialogs = useDialogs()
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
+  const openMenu = Boolean(anchorEl)
 
-  const { page, rowsPerPage, searchTerm, debouncedSearchTerm, setPage, setRowsPerPage, setSearchTerm } =
-    usePagination()
+  const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl(event.currentTarget)
+  }
+
+  const handleMenuClose = () => {
+    setAnchorEl(null)
+  }
+
+  const handleOpenCreate = () => {
+    handleMenuClose()
+    dialogs.open(UserForm, {
+      onSubmit: success => {
+        if (success) refetch()
+      }
+    })
+  }
+
+  const handleOpenImport = () => {
+    handleMenuClose()
+    dialogs.open(ImportExcelDialog, {})
+  }
+
+  const { page, rowsPerPage, searchTerm, debouncedSearchTerm, setPage, setRowsPerPage, setSearchTerm } = usePagination()
 
   const [statusFilter, setStatusFilter] = useState<'active' | 'inactive' | 'all'>('all')
+  const [selectedMonth, setSelectedMonth] = useState<string>('all')
+
+  const [order, setOrder] = useState<{ field: string; direction: 'asc' | 'desc' }>({
+    field: 'createdAt',
+    direction: 'desc'
+  })
+
+  const handleToggleSort = (field: string) => {
+    setOrder(prev => ({
+      field,
+      direction: prev.field === field && prev.direction === 'desc' ? 'asc' : 'desc'
+    }))
+    setPage(0)
+  }
 
   const queryParams: UserListQueryParams = {
     page: page + 1,
     perPage: rowsPerPage,
     search: debouncedSearchTerm || undefined,
-    status: statusFilter === 'all' ? undefined : statusFilter
+    status: statusFilter === 'all' ? undefined : statusFilter,
+    orderBy: order.field,
+    orderDirection: order.direction
   }
 
   const { data, isFetching: loadingTable, refetch } = useUsers(queryParams)
@@ -136,6 +183,31 @@ export default function Page() {
     { width: 300, label: t('email') },
     { width: 150, label: t('so_dien_thoai') },
     { width: 140, align: 'center', label: t('trang_thai') },
+    {
+      width: 180,
+      align: 'center',
+      label: (
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 1,
+            cursor: 'pointer',
+            userSelect: 'none'
+          }}
+          onClick={() => handleToggleSort('createdAt')}
+        >
+          <Typography variant='body2' sx={{ fontWeight: 600, color: '#2F2B3DE5' }}>
+            {t('ngay_dang_ky').toUpperCase()}
+          </Typography>
+          <i
+            className='tabler-arrows-up-down'
+            style={{ fontSize: '1.1rem', color: order.field === 'createdAt' ? '#7367F0' : '#6B7280' }}
+          />
+        </Box>
+      )
+    },
     { width: 140, align: 'right', label: '' }
   ]
 
@@ -161,30 +233,35 @@ export default function Page() {
 
     return (
       <TableRow key={row.id} hover sx={{ height: 50 }}>
-        <TableCell align="center" padding="none">
+        <TableCell align='center' padding='none'>
           {globalIndex}
         </TableCell>
-        <TableCell padding="none">
-          <Typography color="text.primary" variant="body1">
+        <TableCell padding='none'>
+          <Typography color='text.primary' variant='body1'>
             {row.fullName}
           </Typography>
         </TableCell>
-        <TableCell padding="none">
-          <Typography variant="body2" color="text.secondary">
+        <TableCell padding='none'>
+          <Typography variant='body2' color='text.secondary'>
             {row.email}
           </Typography>
         </TableCell>
-        <TableCell padding="none">
-          <Typography variant="body2" color="text.secondary">
+        <TableCell padding='none'>
+          <Typography variant='body2' color='text.secondary'>
             {row.phoneNumber}
           </Typography>
         </TableCell>
-        <TableCell align="center" padding="none">
+        <TableCell align='center' padding='none'>
           <ChipStatus status={row.status} />
         </TableCell>
-        <TableCell align="right" padding="none">
-          <Box display="flex" gap={1} justifyContent="flex-end">
-            <Tooltip placement="top" title={isActive ? t('khoa') : t('mo_khoa')}>
+        <TableCell align='center' padding='none'>
+          <Typography variant='body2' color='text.secondary'>
+            {new Date(row.createdAt).toLocaleDateString('vi-VN')}
+          </Typography>
+        </TableCell>
+        <TableCell align='right' padding='none'>
+          <Box display='flex' gap={1} justifyContent='flex-end'>
+            <Tooltip placement='top' title={isActive ? t('khoa') : t('mo_khoa')}>
               <Switch
                 checked={isActive}
                 onChange={() => handleToggleItemStatus(row)}
@@ -192,14 +269,14 @@ export default function Page() {
               />
             </Tooltip>
 
-            <Tooltip placement="top" title={t('xem_chi_tiet')}>
+            <Tooltip placement='top' title={t('xem_chi_tiet')}>
               <IconButton component={NextLink} href={ROUTES.USER_MANAGEMENT.DETAIL(row.id)}>
-                <i className="tabler-eye" />
+                <i className='tabler-eye' />
               </IconButton>
             </Tooltip>
-            <Tooltip placement="top" title={t('xoa')}>
+            <Tooltip placement='top' title={t('xoa')}>
               <IconButton onClick={() => handleDeleteItem(row)} loading={actionLoading.deleting}>
-                <i className="tabler-trash" />
+                <i className='tabler-trash' />
               </IconButton>
             </Tooltip>
           </Box>
@@ -219,23 +296,26 @@ export default function Page() {
   }
 
   const headerLeft = (
-    <Box display="flex" gap={2}
+    <Box
+      display='flex'
+      gap={2}
       sx={{
         flexDirection: { xs: 'column', md: 'row' },
         width: { xs: '100%', md: 'auto' }
-      }}>
+      }}
+    >
       <CustomTextField
         slotProps={{
           input: {
             startAdornment: (
-              <InputAdornment position="start">
-                <i className="tabler-search" />
+              <InputAdornment position='start'>
+                <i className='tabler-search text-gray-400' />
               </InputAdornment>
             )
           }
         }}
         placeholder={t('tim_kiem')}
-        sx={{ minWidth: 240 }}
+        sx={{ minWidth: 240, '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
         value={searchTerm}
         onChange={e => handleSearch(e.target.value)}
       />
@@ -243,70 +323,118 @@ export default function Page() {
         select
         value={statusFilter}
         onChange={e => handleStatusFilterChange(e.target.value as 'active' | 'inactive' | 'all')}
-        sx={{ minWidth: 150 }}
+        sx={{ minWidth: 150, '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
+        slotProps={{
+          select: {
+            IconComponent: () => (
+              <i className='tabler-chevron-right mr-2' style={{ fontSize: '1.25rem', color: '#666' }} />
+            )
+          }
+        }}
       >
-        <MenuItem value="all">{t('tat_ca_trang_thai')}</MenuItem>
-        <MenuItem value="active">{t('hoat_dong')}</MenuItem>
-        <MenuItem value="inactive">{t('da_khoa')}</MenuItem>
+        <MenuItem value='all'>{t('tat_ca_trang_thai')}</MenuItem>
+        <MenuItem value='active'>{t('hoat_dong')}</MenuItem>
+        <MenuItem value='inactive'>{t('da_khoa')}</MenuItem>
+      </CustomTextField>
+      <CustomTextField
+        select
+        value={selectedMonth}
+        onChange={e => setSelectedMonth(e.target.value)}
+        sx={{ minWidth: 120, '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
+        slotProps={{
+          select: {
+            IconComponent: () => (
+              <i className='tabler-chevron-right mr-2' style={{ fontSize: '1.25rem', color: '#666' }} />
+            )
+          }
+        }}
+      >
+        <MenuItem value='all'>Cả năm</MenuItem>
+        {[...Array(12)].map((_, i) => (
+          <MenuItem key={i + 1} value={(i + 1).toString()}>
+            Tháng {i + 1}
+          </MenuItem>
+        ))}
       </CustomTextField>
     </Box>
   )
 
   const headerRight = (
-    <>
-      <CustomIconButton
-        component={NextLink}
-        href={ROUTES.USER_MANAGEMENT.CREATE}
-        variant="contained"
-        className="flex md:hidden"
-        color="primary"
-        sx={{ width: { xs: '100%', md: 'auto' } }}
+    <Box display='flex' alignItems='center'>
+      <ButtonGroup variant='contained' color='primary' sx={{ height: 40, borderRadius: 2 }}>
+        <Button
+          startIcon={<i className='tabler-plus' />}
+          sx={{ px: 4, textTransform: 'none', fontWeight: 500 }}
+          onClick={handleOpenCreate}
+        >
+          {t('tao_ho_so_moi')}
+        </Button>
+        <Button size='small' sx={{ minWidth: 40, p: 0 }} onClick={handleMenuClick}>
+          <i className='tabler-chevron-down' />
+        </Button>
+      </ButtonGroup>
+      <Menu
+        anchorEl={anchorEl}
+        open={openMenu}
+        onClose={handleMenuClose}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'right'
+        }}
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'right'
+        }}
+        sx={{
+          '& .MuiPaper-root': {
+            borderRadius: 2,
+            mt: 1,
+            minWidth: 180,
+            boxShadow: '0px 4px 18px 0px rgba(15, 20, 34, 0.1)'
+          }
+        }}
       >
-        <i className="tabler-plus" />
-      </CustomIconButton>
-      <Button
-        component={NextLink}
-        href={ROUTES.USER_MANAGEMENT.CREATE}
-        variant="contained"
-        startIcon={<i className="tabler-plus" />}
-        color="primary"
-        className="hidden md:flex"
-        sx={{ width: { xs: '100%', md: 175 }, height: 40 }}
-      >
-        {t('them')}
-      </Button>
-    </>
+        <MenuItem onClick={handleOpenImport} sx={{ gap: 2 }}>
+          <i className='tabler-file-import' style={{ fontSize: '1.25rem', color: '#7367F0' }} />
+          <Typography color='primary.main'>{t('nhap_bang_excel')}</Typography>
+        </MenuItem>
+        <MenuItem onClick={handleOpenCreate} sx={{ gap: 2 }}>
+          <i className='tabler-file-plus' style={{ fontSize: '1.25rem' }} />
+          <Typography>{t('tao_ho_so_moi')}</Typography>
+        </MenuItem>
+      </Menu>
+    </Box>
   )
 
   return (
-    <Box display="flex" flexDirection="column" gap={6} flex={1}>
-      <Box display="flex" alignItems="center" gap={1}>
-        <Typography variant="body2" color="text.secondary">
+    <Box display='flex' flexDirection='column' gap={6} flex={1}>
+      <Box display='flex' alignItems='center' gap={1}>
+        <Typography variant='body2' color='text.secondary'>
           {t('quan_ly_danh_muc')}
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant='body2' color='text.secondary'>
           /
         </Typography>
-        <Typography variant="body2" fontWeight={700} color="text.primary">
+        <Typography variant='body2' fontWeight={700} color='text.primary'>
           {t('danh_sach_nguoi_dung')}
         </Typography>
       </Box>
       <Box>
-        <Box className="hidden xl:block">
+        <Box className='hidden xl:block'>
           <StatsSummary stats={stats} />
         </Box>
-        <Box className="grid grid-cols-1 md:grid-cols-2 gap-4 xl:hidden">
+        <Box className='grid grid-cols-1 md:grid-cols-2 gap-4 xl:hidden'>
           {stats.map((stat, index) => (
             <StatsSummary key={index} stats={[{ ...stat, showDivider: false }]} />
           ))}
         </Box>
       </Box>
 
-      <Paper className="flex flex-col flex-1 p-0 common-paper" elevation={0}>
+      <Paper className='flex flex-col flex-1 p-0 common-paper' elevation={0}>
         <Box p={6} pb={0}>
           <ContentHeader title={t('danh_sach_nguoi_dung')} left={headerLeft} right={headerRight} />
         </Box>
-        <Box flex={1} display="flex" flexDirection="column">
+        <Box flex={1} display='flex' flexDirection='column'>
           <ContentTable
             columns={columns}
             rows={tableData ?? []}

@@ -6,12 +6,17 @@ const STORAGE_KEY = 'users'
 export const initialUserMockData: UserDto[] = [
   {
     id: '1',
-    fullName: 'Nguyễn Minh Anh',
-    email: 'minh.anh01@gmail.com',
-    phoneNumber: '0977 658 314',
+    fullName: 'Trần Thị Khánh Ngân',
+    email: 'nganntk@email.com',
+    phoneNumber: '0905123456',
     status: 'active',
-    createdAt: '2023-10-20T00:00:00Z',
-    updatedAt: '2023-10-20T00:00:00Z'
+    gender: 'female',
+    birthday: '01/01/1998',
+    address: 'KĐT Smart City, S203, Tây Mỗ, Nam Từ Liêm',
+    roleId: 'admin',
+    role: { id: 'admin', name: 'Admin' },
+    createdAt: '2025-01-01T00:00:00Z',
+    updatedAt: '2025-01-01T00:00:00Z'
   },
   {
     id: '2',
@@ -19,6 +24,11 @@ export const initialUserMockData: UserDto[] = [
     email: 'hoa.tran92@yahoo.com',
     phoneNumber: '0902 477 153',
     status: 'active',
+    gender: 'female',
+    birthday: '15/05/1992',
+    address: 'Hà Nội',
+    roleId: 'user',
+    role: { id: 'user', name: 'User' },
     createdAt: '2023-10-21T00:00:00Z',
     updatedAt: '2023-10-21T00:00:00Z'
   },
@@ -28,71 +38,13 @@ export const initialUserMockData: UserDto[] = [
     email: 'nam.levn@gmail.com',
     phoneNumber: '0989 264 830',
     status: 'active',
+    gender: 'male',
+    birthday: '20/12/1990',
+    address: 'Hà Nội',
+    roleId: 'user',
+    role: { id: 'user', name: 'User' },
     createdAt: '2023-10-22T00:00:00Z',
     updatedAt: '2023-10-22T00:00:00Z'
-  },
-  {
-    id: '4',
-    fullName: 'Phạm Thị Mai',
-    email: 'mai.pham89@outlook.com',
-    phoneNumber: '0936 280 517',
-    status: 'active',
-    createdAt: '2023-10-23T00:00:00Z',
-    updatedAt: '2023-10-23T00:00:00Z'
-  },
-  {
-    id: '5',
-    fullName: 'Đỗ Quốc Huy',
-    email: 'quochuy.do@gmail.com',
-    phoneNumber: '0972 481 536',
-    status: 'active',
-    createdAt: '2023-10-24T00:00:00Z',
-    updatedAt: '2023-10-24T00:00:00Z'
-  },
-  {
-    id: '6',
-    fullName: 'Nguyễn Thị Lấp Lánh Ánh Sao Mai',
-    email: 'trangthu.nguyen@gmail.com',
-    phoneNumber: '0918 735 942',
-    status: 'active',
-    createdAt: '2023-10-25T00:00:00Z',
-    updatedAt: '2023-10-25T00:00:00Z'
-  },
-  {
-    id: '7',
-    fullName: 'Bùi Văn Cường',
-    email: 'cuong.bui@gmail.com',
-    phoneNumber: '0945 226 718',
-    status: 'inactive',
-    createdAt: '2023-10-26T00:00:00Z',
-    updatedAt: '2023-10-26T00:00:00Z'
-  },
-  {
-    id: '8',
-    fullName: 'Hoàng Thị Hạnh',
-    email: 'hanh.hoang@hotmail.com',
-    phoneNumber: '0906 844 273',
-    status: 'active',
-    createdAt: '2023-10-27T00:00:00Z',
-    updatedAt: '2023-10-27T00:00:00Z'
-  },
-  {
-    id: '9',
-    fullName: 'Vũ Đức Long',
-    email: 'long.vu@gmail.com',
-    phoneNumber: '0974 512 839',
-    status: 'active',
-    createdAt: '2023-10-28T00:00:00Z',
-    updatedAt: '2023-10-28T00:00:00Z'
-  },
-  {
-    id: '10',
-    fullName: 'Phan Ngọc Linh',
-    email: 'linh.phan@gmail.com',
-    phoneNumber: '0981 235 467',
-    status: 'active',
-    createdAt: '2023-10-29T00:00:00Z',
-    updatedAt: '2023-10-29T00:00:00Z'
   }
 ]
 
@@ -144,6 +96,23 @@ export const userMockService = {
 
     if (params?.status && params.status !== ('all' as 'active' | 'inactive')) {
       data = data.filter(item => item.status === params.status)
+    }
+
+    if (params?.orderBy) {
+      const field = params.orderBy as keyof UserDto
+      const direction = params.orderDirection === 'desc' ? -1 : 1
+
+      data.sort((a, b) => {
+        const valA = a[field]
+        const valB = b[field]
+
+        if (valA === undefined || valB === undefined) return 0
+
+        if (valA < valB) return -1 * direction
+        if (valA > valB) return 1 * direction
+
+        return 0
+      })
     }
 
     const page = params?.page || 1
@@ -266,6 +235,58 @@ export const userMockService = {
     return {
       statusCode: 200,
       message: 'Suspended successfully',
+      data: { id }
+    }
+  },
+  assignRole: async (id: string, roleId: string): Promise<ResponseDto<{ id: string }>> => {
+    await new Promise(resolve => setTimeout(resolve, 300))
+
+    const storageData = getStorageData()
+    const index = storageData.findIndex(item => item.id === id)
+
+    if (index === -1) {
+      throw new Error('User not found')
+    }
+
+    const roles: Record<string, string> = {
+      user: 'User',
+      editor: 'Editor',
+      manager: 'Quản lý',
+      admin: 'Admin'
+    }
+
+    storageData[index].roleId = roleId
+    storageData[index].role = { id: roleId, name: roles[roleId] || roleId }
+    storageData[index].updatedAt = new Date().toISOString()
+    setStorageData(storageData)
+
+    return {
+      statusCode: 200,
+      message: 'Role assigned successfully',
+      data: { id }
+    }
+  },
+  resetPassword: async (id: string, data: { password?: string }): Promise<ResponseDto<{ id: string }>> => {
+    await new Promise(resolve => setTimeout(resolve, 300))
+
+    const storageData = (userMockService as any).getStorageData
+      ? (userMockService as any).getStorageData()
+      : getStorageData()
+
+    const index = storageData.findIndex((item: any) => item.id === id)
+
+    if (index === -1) {
+      throw new Error('User not found')
+    }
+
+    // In a real scenario, we would store the hashed password.
+    // For mock, we just update the updatedAt timestamp.
+    storageData[index].updatedAt = new Date().toISOString()
+    setStorageData(storageData)
+
+    return {
+      statusCode: 200,
+      message: 'Password reset successfully',
       data: { id }
     }
   }

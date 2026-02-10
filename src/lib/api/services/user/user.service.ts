@@ -8,8 +8,17 @@ export interface UserDto {
   email: string
   phoneNumber: string
   status: 'active' | 'inactive'
+  gender?: 'male' | 'female'
+  birthday?: string
+  address?: string
+  roleId?: string
+  role?: {
+    id: string
+    name: string
+  }
   createdAt: string
   updatedAt: string
+  avatar?: string
 }
 
 export interface UserCreateRequestDto {
@@ -17,6 +26,11 @@ export interface UserCreateRequestDto {
   email: string
   phoneNumber: string
   password?: string
+  gender?: 'male' | 'female'
+  birthday?: string
+  address?: string
+  username?: string
+  avatar?: string
 }
 
 export interface UserListQueryParams extends PaginationRequest {
@@ -75,6 +89,14 @@ export class UserService extends BaseApiService {
     // config?: RequestConfig
   ): Promise<ResponseDto<{ id: string }>> => {
     return userMockService.suspend(id)
+  }
+
+  assignRole = async (id: string, roleId: string): Promise<ResponseDto<{ id: string }>> => {
+    return userMockService.assignRole(id, roleId)
+  }
+
+  resetPassword = async (id: string, data: { password?: string }): Promise<ResponseDto<{ id: string }>> => {
+    return userMockService.resetPassword(id, data)
   }
 }
 

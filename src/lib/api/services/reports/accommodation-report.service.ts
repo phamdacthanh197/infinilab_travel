@@ -38,28 +38,28 @@ export interface AccommodationReportListQueryParams {
 import type { ResponseDto } from '@/lib/api/types/common'
 
 export const AccommodationReportService = {
-  getStats: async (params: AccommodationReportListQueryParams): Promise<ResponsePagingDto<AccommodationReportDto>> => {
+  getStats: async (_params: AccommodationReportListQueryParams): Promise<ResponsePagingDto<AccommodationReportDto>> => {
     throw new Error('Not implemented - mocked in hooks')
   },
-  getById: async (id: string): Promise<ResponseDto<AccommodationReportDto>> => {
+  getById: async (_id: string): Promise<ResponseDto<AccommodationReportDto>> => {
     throw new Error('Not implemented')
   },
-  create: async (data: AccommodationReportCreateRequestDto): Promise<ResponseDto<AccommodationReportDto>> => {
+  create: async (_data: AccommodationReportCreateRequestDto): Promise<ResponseDto<AccommodationReportDto>> => {
     throw new Error('Not implemented')
   },
   update: async (
-    id: string,
-    data: AccommodationReportCreateRequestDto
+    _id: string,
+    _data: AccommodationReportCreateRequestDto
   ): Promise<ResponseDto<AccommodationReportDto>> => {
     throw new Error('Not implemented')
   },
-  delete: async (id: string): Promise<ResponseDto<void>> => {
+  delete: async (_id: string): Promise<ResponseDto<void>> => {
     throw new Error('Not implemented')
   },
-  activate: async (id: string): Promise<ResponseDto<void>> => {
+  activate: async (_id: string): Promise<ResponseDto<void>> => {
     throw new Error('Not implemented')
   },
-  suspend: async (id: string): Promise<ResponseDto<void>> => {
+  suspend: async (_id: string): Promise<ResponseDto<void>> => {
     throw new Error('Not implemented')
   }
 }

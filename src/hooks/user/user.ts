@@ -61,3 +61,26 @@ export const useDeleteUser = () => {
     }
   })
 }
+
+export const useAssignRole = () => {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({ id, roleId }: { id: string; roleId: string }) => userService.assignRole(id, roleId),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ['user', id] })
+      queryClient.invalidateQueries({ queryKey: ['users'] })
+    }
+  })
+}
+
+export const useResetPassword = () => {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({ id, data }: { id: string; data: { password?: string } }) => userService.resetPassword(id, data),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ['user', id] })
+    }
+  })
+}
