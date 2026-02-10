@@ -38,6 +38,23 @@ export interface UserListQueryParams extends PaginationRequest {
   search?: string
 }
 
+export interface UserUpdateRequestDto {
+  fullName?: string
+  email?: string
+  phoneNumber?: string
+  gender?: 'male' | 'female'
+  birthday?: string
+  address?: string
+  avatar?: string
+  provinceId?: string
+  wardId?: string
+}
+
+export interface UserChangePasswordRequestDto {
+  currentPassword: string
+  newPassword: string
+}
+
 export class UserService extends BaseApiService {
   constructor() {
     super('/users')
@@ -75,6 +92,15 @@ export class UserService extends BaseApiService {
     return userMockService.create(data)
   }
 
+  update = async (
+    id: string,
+    data: UserUpdateRequestDto
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
+  ): Promise<ResponseDto<{ id: string }>> => {
+    return userMockService.update(id, data)
+  }
+
   activate = async (
     id: string
     // eslint-disable-next-line lines-around-comment
@@ -97,6 +123,14 @@ export class UserService extends BaseApiService {
 
   resetPassword = async (id: string, data: { password?: string }): Promise<ResponseDto<{ id: string }>> => {
     return userMockService.resetPassword(id, data)
+  }
+
+  changePassword = async (
+    data: UserChangePasswordRequestDto
+    // eslint-disable-next-line lines-around-comment
+    // config?: RequestConfig
+  ): Promise<ResponseDto<{ id: string }>> => {
+    return userMockService.changePassword(data)
   }
 }
 

@@ -191,9 +191,34 @@ export const userMockService = {
     setStorageData([newItem, ...storageData])
 
     return {
-      statusCode: 201,
+      statusCode: 200,
       message: 'Created successfully',
       data: { id: newItem.id }
+    }
+  },
+
+  update: async (id: string, data: any): Promise<ResponseDto<{ id: string }>> => {
+    await new Promise(resolve => setTimeout(resolve, 300))
+
+    const storageData = getStorageData()
+    const index = storageData.findIndex(item => item.id === id)
+
+    if (index === -1) {
+      throw new Error('User not found')
+    }
+
+    storageData[index] = {
+      ...storageData[index],
+      ...data,
+      updatedAt: new Date().toISOString()
+    }
+
+    setStorageData(storageData)
+
+    return {
+      statusCode: 200,
+      message: 'Updated successfully',
+      data: { id }
     }
   },
 
@@ -288,6 +313,24 @@ export const userMockService = {
       statusCode: 200,
       message: 'Password reset successfully',
       data: { id }
+    }
+  },
+
+  changePassword: async (data: {
+    currentPassword: string
+    newPassword: string
+  }): Promise<ResponseDto<{ id: string }>> => {
+    await new Promise(resolve => setTimeout(resolve, 300))
+
+    // In a real scenario, we would:
+    // 1. Verify the current password
+    // 2. Hash and store the new password
+    // For mock, we just simulate success
+
+    return {
+      statusCode: 200,
+      message: 'Password changed successfully',
+      data: { id: '1' } // Mock user ID
     }
   }
 }

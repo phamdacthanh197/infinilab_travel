@@ -1,7 +1,12 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { userService } from '@/lib/api/services/user/user.service'
-import type { UserListQueryParams, UserCreateRequestDto } from '@/lib/api/services/user/user.service'
+import type {
+  UserListQueryParams,
+  UserCreateRequestDto,
+  UserUpdateRequestDto,
+  UserChangePasswordRequestDto
+} from '@/lib/api/services/user/user.service'
 
 export const useUsers = (params?: UserListQueryParams) => {
   return useQuery({
@@ -25,6 +30,29 @@ export const useCreateUser = () => {
     mutationFn: (data: UserCreateRequestDto) => userService.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['users'] })
+    }
+  })
+}
+
+export const useUpdateUser = () => {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({ id, data }: { id: string; data: UserUpdateRequestDto }) => userService.update(id, data),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: ['user', id] })
+      queryClient.invalidateQueries({ queryKey: ['users'] })
+    }
+  })
+}
+
+export const useChangePassword = () => {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (data: UserChangePasswordRequestDto) => userService.changePassword(data),
+    onSuccess: () => {
+      // Password changed successfully
     }
   })
 }

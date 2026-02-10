@@ -24,6 +24,8 @@ import Divider from '@mui/material/Divider'
 import MenuItem from '@mui/material/MenuItem'
 import Button from '@mui/material/Button'
 
+import { ROUTES } from '@/constants/routes'
+
 // Hook Imports
 import { useSettings } from '@core/hooks/useSettings'
 
@@ -101,7 +103,7 @@ const UserDropdown = () => {
         disablePortal
         placement='bottom-end'
         anchorEl={anchorRef.current}
-        className='min-is-[240px] !mbs-3 z-[1]'
+        className='min-is-[240px] !mbs-3 z-[1edit]'
       >
         {({ TransitionProps, placement }) => (
           <Fade
@@ -114,10 +116,7 @@ const UserDropdown = () => {
               <ClickAwayListener onClickAway={e => handleDropdownClose(e as MouseEvent | TouchEvent)}>
                 <MenuList>
                   <div className='flex items-center plb-2 pli-6 gap-2' tabIndex={-1}>
-                    <Avatar
-                      alt={session?.user?.name || 'User'}
-                      src={session?.user?.image || '/images/avatars/1.png'}
-                    />
+                    <Avatar alt={session?.user?.name || 'User'} src={session?.user?.image || '/images/avatars/1.png'} />
                     <div className='flex items-start flex-col'>
                       <Typography className='font-medium' color='text.primary'>
                         {session?.user?.name || 'User'}
@@ -126,22 +125,22 @@ const UserDropdown = () => {
                     </div>
                   </div>
                   <Divider className='mlb-1' />
-                  <MenuItem className='mli-2 gap-3' onClick={e => handleDropdownClose(e)}>
+                  <MenuItem className='mli-2 gap-3' onClick={e => handleDropdownClose(e, ROUTES.PROFILE.LIST)}>
                     <i className='tabler-user' />
                     <Typography color='text.primary'>{t('my_profile')}</Typography>
                   </MenuItem>
-                  <MenuItem className='mli-2 gap-3' onClick={e => handleDropdownClose(e)}>
+                  <MenuItem className='mli-2 gap-3' onClick={e => handleDropdownClose(e, ROUTES.PROFILE.SETTINGS)}>
                     <i className='tabler-settings' />
                     <Typography color='text.primary'>{t('settings')}</Typography>
                   </MenuItem>
-                  <MenuItem className='mli-2 gap-3' onClick={e => handleDropdownClose(e)}>
+                  {/* <MenuItem className='mli-2 gap-3' onClick={e => handleDropdownClose(e)}>
                     <i className='tabler-currency-dollar' />
                     <Typography color='text.primary'>{t('pricing')}</Typography>
                   </MenuItem>
                   <MenuItem className='mli-2 gap-3' onClick={e => handleDropdownClose(e)}>
                     <i className='tabler-help-circle' />
                     <Typography color='text.primary'>{t('faq')}</Typography>
-                  </MenuItem>
+                  </MenuItem> */}
                   <div className='flex items-center plb-2 pli-3'>
                     <Button
                       fullWidth

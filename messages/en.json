@@ -417,7 +417,21 @@
     "hoac": "or",
     "tai_len_tu_may_tinh": "Upload from computer",
     "dinh_dang_ho_so_excel": "File format {all excel file formats}.",
-    "nhap_du_lieu": "Enter data"
+    "nhap_du_lieu": "Enter data",
+    "my_profile": "My Profile",
+    "mat_khau_hien_tai": "Current Password",
+    "xac_nhan_mat_khau_moi": "Confirm New Password",
+    "dat_lai": "Reset",
+    "vui_long_nhap_mat_khau_hien_tai": "Please enter current password",
+    "vui_long_nhap_lai_mat_khau_moi": "Please confirm new password",
+    "mat_khau_khong_khop": "Passwords do not match",
+    "doi_mat_khau": "Change Password",
+    "yeu_cau_mat_khau": "Password requirements",
+    "luu_lai": "Save",
+    "tai_len_anh_moi": "Upload new image",
+    "phan_quyen": "Role",
+    "tinh_thanh_pho": "Province/City",
+    "xa_phuong": "Ward/Commune"
   },
   "admin_account": {
     "stt": "STT",

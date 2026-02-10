@@ -1,6 +1,10 @@
 export const ROUTES = {
   DASHBOARD: '/dashboard',
 
+  PROFILE: {
+    LIST: '/users/profile',
+    SETTINGS: '/users/settings'
+  },
   CATEGORY: {
     TOURISM: {
       LIST: '/category/tourism',
