@@ -34,7 +34,8 @@ export const useActivateUser = () => {
 
   return useMutation({
     mutationFn: (id: string) => userService.activate(id),
-    onSuccess: () => {
+    onSuccess: (_, id) => {
+      queryClient.invalidateQueries({ queryKey: ['user', id] })
       queryClient.invalidateQueries({ queryKey: ['users'] })
     }
   })
@@ -45,7 +46,8 @@ export const useSuspendUser = () => {
 
   return useMutation({
     mutationFn: (id: string) => userService.suspend(id),
-    onSuccess: () => {
+    onSuccess: (_, id) => {
+      queryClient.invalidateQueries({ queryKey: ['user', id] })
       queryClient.invalidateQueries({ queryKey: ['users'] })
     }
   })
