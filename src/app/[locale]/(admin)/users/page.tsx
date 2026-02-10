@@ -323,7 +323,7 @@ export default function Page() {
         select
         value={statusFilter}
         onChange={e => handleStatusFilterChange(e.target.value as 'active' | 'inactive' | 'all')}
-        sx={{ minWidth: 150, '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
+        sx={{ minWidth: 170, '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
         slotProps={{
           select: {
             IconComponent: () => (

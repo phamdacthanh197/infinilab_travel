@@ -120,7 +120,7 @@ const UserForm = ({ open, onClose, payload }: DialogProps<FormProps>) => {
 
     if (file) {
       if (file.size > 1024 * 1024) {
-        showNotification({ message: 'Kích thước file không được vượt quá 1MB', severity: 'error' })
+        showNotification({ message: t('kich_thuoc_toi_da_1mb'), severity: 'error' })
 
         return
       }
@@ -188,10 +188,10 @@ const UserForm = ({ open, onClose, payload }: DialogProps<FormProps>) => {
     >
       <DialogTitle component='div' sx={{ textAlign: 'center', pb: 0 }}>
         <Typography variant='h4' fontWeight={600} gutterBottom>
-          {isEdit ? 'Chỉnh sửa hồ sơ' : 'Tạo hồ sơ mới'}
+          {isEdit ? t('chinh_sua_ho_so') : t('tao_ho_so_moi')}
         </Typography>
         <Typography variant='body1' color='text.secondary'>
-          Vui lòng nhập đầy đủ thông tin hồ sơ mới.
+          {t('mo_ta_tao_ho_so')}
         </Typography>
         <IconButton aria-label='close' onClick={() => onClose()} sx={{ position: 'absolute', right: 16, top: 16 }}>
           <i className='tabler-x' />
@@ -222,25 +222,25 @@ const UserForm = ({ open, onClose, payload }: DialogProps<FormProps>) => {
               </Box>
               <Box>
                 <Typography variant='body2' fontWeight={600} sx={{ mb: 2 }}>
-                  Tải ảnh{' '}
+                  {t('tai_anh')}{' '}
                   <Typography component='span' variant='caption' color='text.disabled'>
-                    (không bắt buộc)
+                    {t('khong_bat_buoc')}
                   </Typography>
                 </Typography>
                 <Box sx={{ border: '1px dashed', borderColor: 'divider', p: 2, borderRadius: 1, mb: 2 }}>
                   <Typography variant='caption' display='block' color='text.secondary'>
-                    • Tỉ lệ 1:1, 3:4
+                    {t('ti_le_anh')}
                   </Typography>
                   <Typography variant='caption' display='block' color='text.secondary'>
-                    • Định dạng JPG, PNG
+                    {t('dinh_dang_anh')}
                   </Typography>
                   <Typography variant='caption' display='block' color='text.secondary'>
-                    • Kích thước tối đa 1MB
+                    {t('kich_thuoc_toi_da_1mb')}
                   </Typography>
                 </Box>
                 <Box display='flex' gap={2}>
                   <Button variant='contained' size='small' component='label' disabled={uploading}>
-                    {uploading ? 'Đang tải...' : 'Tải ảnh'}
+                    {uploading ? t('dang_tai') : t('tai_anh')}
                     <input
                       hidden
                       type='file'
@@ -256,7 +256,7 @@ const UserForm = ({ open, onClose, payload }: DialogProps<FormProps>) => {
                     onClick={handleClearImage}
                     disabled={!previewSrc || uploading}
                   >
-                    Xoá ảnh
+                    {t('xoa_anh')}
                   </Button>
                 </Box>
               </Box>
@@ -272,11 +272,11 @@ const UserForm = ({ open, onClose, payload }: DialogProps<FormProps>) => {
                 <CustomTextField
                   {...field}
                   fullWidth
-                  label='Tên người dùng'
+                  label={t('ten_dang_nhap')}
                   required
                   error={!!errors.fullName}
                   helperText={errors.fullName?.message}
-                  placeholder='Tên người dùng'
+                  placeholder={t('ten_dang_nhap')}
                 />
               )}
             />
@@ -290,11 +290,11 @@ const UserForm = ({ open, onClose, payload }: DialogProps<FormProps>) => {
                 <CustomTextField
                   {...field}
                   fullWidth
-                  label='Email'
+                  label={t('email')}
                   required
                   error={!!errors.email}
                   helperText={errors.email?.message}
-                  placeholder='example@email.com'
+                  placeholder={t('email')}
                 />
               )}
             />
@@ -307,11 +307,11 @@ const UserForm = ({ open, onClose, payload }: DialogProps<FormProps>) => {
                 <CustomTextField
                   {...field}
                   fullWidth
-                  label='Số điện thoại'
+                  label={t('so_dien_thoai')}
                   required
                   error={!!errors.phoneNumber}
                   helperText={errors.phoneNumber?.message}
-                  placeholder='Số điện thoại'
+                  placeholder={t('so_dien_thoai')}
                 />
               )}
             />
@@ -326,13 +326,13 @@ const UserForm = ({ open, onClose, payload }: DialogProps<FormProps>) => {
                   {...field}
                   fullWidth
                   select
-                  label='Giới tính'
+                  label={t('gioi_tinh')}
                   required
                   error={!!errors.gender}
                   helperText={errors.gender?.message}
                 >
-                  <MenuItem value='male'>Nam</MenuItem>
-                  <MenuItem value='female'>Nữ</MenuItem>
+                  <MenuItem value='male'>{t('nam')}</MenuItem>
+                  <MenuItem value='female'>{t('nu')}</MenuItem>
                 </CustomTextField>
               )}
             />
@@ -347,12 +347,12 @@ const UserForm = ({ open, onClose, payload }: DialogProps<FormProps>) => {
                   onChange={(date: Date | null) => {
                     onChange(date ? date.toISOString().split('T')[0] : '')
                   }}
-                  placeholderText='Chọn ngày sinh'
+                  placeholderText={t('chon_ngay_sinh')}
                   dateFormat='dd/MM/yyyy'
                   customInput={
                     <CustomTextField
                       fullWidth
-                      label='Ngày sinh'
+                      label={t('ngay_sinh')}
                       required
                       error={!!errors.birthday}
                       helperText={errors.birthday?.message}
@@ -380,10 +380,10 @@ const UserForm = ({ open, onClose, payload }: DialogProps<FormProps>) => {
                 <CustomTextField
                   {...field}
                   fullWidth
-                  label='Địa chỉ (không bắt buộc)'
+                  label={t('dia_chi_khong_bat_buoc')}
                   error={!!errors.address}
                   helperText={errors.address?.message}
-                  placeholder='Địa chỉ'
+                  placeholder={t('dia_chi')}
                 />
               )}
             />
@@ -398,7 +398,7 @@ const UserForm = ({ open, onClose, payload }: DialogProps<FormProps>) => {
               }}
             >
               <Typography variant='body2' color='text.secondary' fontWeight={600}>
-                Thông tin đăng nhập
+                {t('thong_tin_dang_nhap')}
               </Typography>
             </Divider>
           </Grid>
@@ -411,11 +411,11 @@ const UserForm = ({ open, onClose, payload }: DialogProps<FormProps>) => {
                 <CustomTextField
                   {...field}
                   fullWidth
-                  label='Tên đăng nhập'
+                  label={t('ten_dang_nhap')}
                   required
                   error={!!errors.username}
                   helperText={errors.username?.message}
-                  placeholder='Tên đăng nhập'
+                  placeholder={t('ten_dang_nhap')}
                 />
               )}
             />
@@ -429,12 +429,12 @@ const UserForm = ({ open, onClose, payload }: DialogProps<FormProps>) => {
                 <CustomTextField
                   {...field}
                   fullWidth
-                  label='Mật khẩu'
+                  label={t('mat_khau')}
                   required
                   type='password'
                   error={!!errors.password}
                   helperText={errors.password?.message}
-                  placeholder='Mật khẩu'
+                  placeholder={t('mat_khau')}
                   slotProps={{
                     input: {
                       startAdornment: (
@@ -453,7 +453,7 @@ const UserForm = ({ open, onClose, payload }: DialogProps<FormProps>) => {
 
       <DialogActions sx={{ justifyContent: 'center', pb: 6, gap: 4 }}>
         <Button variant='contained' type='submit' disabled={isSubmitting} sx={{ minWidth: 120, borderRadius: 2 }}>
-          {isEdit ? 'Cập nhật' : 'Tạo mới'}
+          {isEdit ? t('cap_nhat') : t('tao_moi')}
         </Button>
         <Button
           variant='tonal'

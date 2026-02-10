@@ -38,12 +38,12 @@ const ImportExcelDialog = ({ open, onClose, payload }: DialogProps<ImportExcelPr
     >
       <DialogTitle component='div' sx={{ textAlign: 'center', pb: 0 }}>
         <Typography variant='h4' fontWeight={600} gutterBottom>
-          Nhập hồ sơ người dùng
+          {t('nhap_ho_so_nguoi_dung')}
         </Typography>
         <Typography variant='body1' color='text.secondary'>
-          Vui lòng nhập hồ sơ bằng Excel. Nếu chưa có mẫu, hãy tải{' '}
+          {t('mo_ta_nhap_excel')}. Nếu chưa có mẫu, hãy tải{' '}
           <Link href='#' sx={{ color: 'primary.main', fontWeight: 600 }}>
-            ở đây
+            {t('o_day')}
           </Link>
           .
         </Typography>
@@ -70,17 +70,17 @@ const ImportExcelDialog = ({ open, onClose, payload }: DialogProps<ImportExcelPr
           </Avatar>
           <Box>
             <Typography variant='h6' fontWeight={600}>
-              Kéo và thả tệp của bạn vào đây
+              {t('keo_tha_tep_vao_day')}
             </Typography>
             <Typography variant='body2' color='text.secondary'>
-              hoặc
+              {t('hoac')}
             </Typography>
           </Box>
           <Button variant='contained' sx={{ textTransform: 'none' }}>
-            Tải lên từ máy tính
+            {t('tai_len_tu_may_tinh')}
           </Button>
           <Typography variant='caption' color='text.disabled'>
-            Định dạng hồ sơ {`{tất cả định dạng file excel}`}.
+            {t('dinh_dang_ho_so_excel')}
           </Typography>
         </Box>
       </DialogContent>
@@ -92,7 +92,7 @@ const ImportExcelDialog = ({ open, onClose, payload }: DialogProps<ImportExcelPr
           sx={{ minWidth: 120, borderRadius: 2, bgcolor: '#beaffd' }}
           disabled
         >
-          Nhập dữ liệu
+          {t('nhap_du_lieu')}
         </Button>
         <Button
           variant='tonal'

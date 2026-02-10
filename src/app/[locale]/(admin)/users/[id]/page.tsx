@@ -55,7 +55,7 @@ export default function Page() {
   const user = userRes?.data
 
   const router = useRouter()
-  const { handleDelete, loading: actionLoading } = useActions()
+  const { handleSuspend, handleActivate, loading: actionLoading } = useActions()
   const { showNotification } = useAppActions()
 
   const [openAssignRole, setOpenAssignRole] = useState(false)
@@ -127,12 +127,13 @@ export default function Page() {
     }
   }
 
-  const onDelete = async () => {
+  const onToggleLock = async () => {
     if (!user) return
-    const success = await handleDelete(user.id)
 
-    if (success) {
-      router.push(ROUTES.USER_MANAGEMENT.LIST)
+    if (user.status === 'active') {
+      await handleSuspend(user.id)
+    } else {
+      await handleActivate(user.id)
     }
   }
 
@@ -160,11 +161,11 @@ export default function Page() {
   ]
 
   if (isFetching) {
-    return <Typography>Loading...</Typography>
+    return <Typography>{t('dang_tai')}</Typography>
   }
 
   if (!user) {
-    return <Typography>User not found</Typography>
+    return <Typography>{t('khong_tim_thay_tai_khoan')}</Typography>
   }
 
   return (
@@ -256,13 +257,13 @@ export default function Page() {
               {t('gan_quyen_tai_khoan')}
             </Button>
             <Button
-              id='btn-delete-account'
+              id='btn-lock-account'
               variant='tonal'
-              color='error'
-              onClick={onDelete}
-              disabled={actionLoading.deleting}
+              color={user.status === 'active' ? 'error' : 'success'}
+              onClick={onToggleLock}
+              disabled={user.status === 'active' ? actionLoading.suspending : actionLoading.activating}
             >
-              {t('xoa_tai_khoan')}
+              {user.status === 'active' ? t('khoa_tai_khoan') : t('mo_khoa')}
             </Button>
           </Box>
         </CardContent>
@@ -374,7 +375,17 @@ export default function Page() {
               columns={columns}
               rows={loginSessions}
               renderRow={(row, idx) => (
-                <TableRow key={row.id}>
+                <TableRow
+                  key={row.id}
+                  sx={{
+                    '& .MuiTableCell-root': {
+                      py: 2,
+                      borderBottom: '1px solid',
+                      borderColor: 'divider'
+                    },
+                    '&:last-child .MuiTableCell-root': { borderBottom: 0 }
+                  }}
+                >
                   <TableCell align='center'>{idx + 1}</TableCell>
                   <TableCell padding='none'>
                     <Box sx={{ pl: 5 }}>
@@ -411,23 +422,23 @@ export default function Page() {
         sx={{ '& .MuiDialog-paper': { borderRadius: 3, p: 4 } }}
       >
         <DialogTitle sx={{ textAlign: 'center', fontWeight: 600, fontSize: '1.25rem', pb: 2 }}>
-          Vui lòng chọn vai trò để gán cho tài khoản
+          {t('Vui_long_chon_vai_tro_de_gan_cho_tai_khoan')}
         </DialogTitle>
         <DialogContent sx={{ mt: 4 }}>
           <FormControl fullWidth>
-            <InputLabel id='role-select-label'>Vai trò</InputLabel>
+            <InputLabel id='role-select-label'>{t('vai_tro')}</InputLabel>
             <Select
               labelId='role-select-label'
               id='role-select'
               value={selectedRole}
-              label='Vai trò'
+              label={t('vai_tro')}
               onChange={e => setSelectedRole(e.target.value)}
               sx={{ borderRadius: 2 }}
             >
-              <MenuItem value='user'>User</MenuItem>
-              <MenuItem value='editor'>Editor</MenuItem>
-              <MenuItem value='manager'>Quản lý</MenuItem>
-              <MenuItem value='admin'>Admin</MenuItem>
+              <MenuItem value='user'>{t('user')}</MenuItem>
+              <MenuItem value='editor'>{t('editor')}</MenuItem>
+              <MenuItem value='manager'>{t('manager')}</MenuItem>
+              <MenuItem value='admin'>{t('admin')}</MenuItem>
             </Select>
           </FormControl>
         </DialogContent>
@@ -443,11 +454,11 @@ export default function Page() {
                   { id: user.id, roleId: selectedRole },
                   {
                     onSuccess: () => {
-                      showNotification({ message: 'Gán quyền thành công', severity: 'success' })
+                      showNotification({ message: t('gan_quyen_thanh_cong'), severity: 'success' })
                       setOpenAssignRole(false)
                     },
                     onError: () => {
-                      showNotification({ message: 'Có lỗi xảy ra', severity: 'error' })
+                      showNotification({ message: t('co_loi_xay_ra'), severity: 'error' })
                     }
                   }
                 )
@@ -455,7 +466,7 @@ export default function Page() {
             }}
             sx={{ minWidth: 120, borderRadius: 2, px: 6 }}
           >
-            Xác nhận
+            {t('xac_nhan')}
           </Button>
           <Button
             id='btn-cancel-assign-role'
@@ -464,7 +475,7 @@ export default function Page() {
             onClick={() => setOpenAssignRole(false)}
             sx={{ minWidth: 120, borderRadius: 2, px: 6, backgroundColor: '#f1f1f2' }}
           >
-            Quay lại
+            {t('quay_lai')}
           </Button>
         </DialogActions>
       </Dialog>
@@ -504,7 +515,7 @@ export default function Page() {
               {...register('password')}
               error={!!errors.password}
               helperText={errors.password?.message}
-              placeholder='Nhập mật khẩu mới'
+              placeholder={t('nhap_mat_khau_moi')}
               size='small'
               slotProps={{
                 input: {
@@ -530,7 +541,7 @@ export default function Page() {
                   '& .MuiAlert-message': { p: 0 }
                 }}
               >
-                Mật khẩu đã được sao chép.
+                {t('mat_khau_da_duoc_sao_chep')}
               </Alert>
             )}
           </form>
