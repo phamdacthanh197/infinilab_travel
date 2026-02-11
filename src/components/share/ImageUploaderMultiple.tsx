@@ -1,58 +1,47 @@
-'use client';
+'use client'
 
-import type { ChangeEvent } from 'react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 // MUI Imports
-import {
-  Avatar,
-  Box,
-  Button,
-  CircularProgress,
-  FormControl,
-  Grid,
-  Icon,
-  IconButton,
-  Typography,
-} from '@mui/material';
+import { Box, Button, CircularProgress, FormControl, Grid, Icon, IconButton, Typography } from '@mui/material'
 
-import { useDropzone } from 'react-dropzone';
-import type { FileRejection } from 'react-dropzone';
-import { useTranslations } from 'next-intl';
+import { useDropzone } from 'react-dropzone'
+import type { FileRejection } from 'react-dropzone'
+import { useTranslations } from 'next-intl'
 
-import CustomAvatar from '@core/components/mui/Avatar';
+import CustomAvatar from '@core/components/mui/Avatar'
 
 interface ImageFile {
-  id: string;
-  file: File;
-  preview: string;
-  size: number;
-  uploading?: boolean;
-  error?: string;
-  isExisting?: boolean;
+  id: string
+  file: File
+  preview: string
+  size: number
+  uploading?: boolean
+  error?: string
+  isExisting?: boolean
 }
 
 interface MultiImageUploaderProps {
-  label: string | React.ReactNode;
-  value?: (File | string)[];
-  onChange?: (files: (File | string)[]) => void;
-  onError?: (error: string) => void;
-  error?: string;
-  required?: boolean;
-  accept?: string;
-  maxSizeMB?: number;
-  maxFiles?: number;
-  id?: string;
-  imageRatio?: string;
-  showPreview?: boolean;
+  label: string | React.ReactNode
+  value?: (File | string)[]
+  onChange?: (files: (File | string)[]) => void
+  onError?: (error: string) => void
+  error?: string
+  required?: boolean
+  accept?: string
+  maxSizeMB?: number
+  maxFiles?: number
+  id?: string
+  imageRatio?: string
+  showPreview?: boolean
 }
 
 const ACCEPT_IMAGES = {
   'image/jpeg': ['.jpg', '.jpeg'],
   'image/png': ['.png'],
   'image/webp': ['.webp'],
-  'image/svg+xml': ['.svg'],
-};
+  'image/svg+xml': ['.svg']
+}
 
 function MultiImageUploader({
   label,
@@ -66,96 +55,99 @@ function MultiImageUploader({
   maxFiles = 10,
   id = 'multi-image-upload',
   imageRatio = '1:1',
-  showPreview = true,
+  showPreview = true
 }: MultiImageUploaderProps) {
-  const t = useTranslations('common');
-  const [images, setImages] = useState<ImageFile[]>([]);
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const t = useTranslations('common')
+  const [images, setImages] = useState<ImageFile[]>([])
+  const fileInputRef = useRef<HTMLInputElement>(null)
 
-  const blobUrlsRef = useRef<Set<string>>(new Set());
+  const blobUrlsRef = useRef<Set<string>>(new Set())
 
   const createImageFileFromFile = (file: File, isExisting = false): ImageFile => {
-    const preview = URL.createObjectURL(file);
+    const preview = URL.createObjectURL(file)
 
-    blobUrlsRef.current.add(preview);
+    blobUrlsRef.current.add(preview)
 
     return {
       id: `${file.name}-${Date.now()}-${Math.random()}`,
       file,
       preview,
       size: file.size,
-      isExisting,
-    };
-  };
+      isExisting
+    }
+  }
 
   const createImageFileFromUrl = (url: string): ImageFile => {
-    const filename = url.split('/').pop() || 'image.jpg';
+    const filename = url.split('/').pop() || 'image.jpg'
 
     return {
       id: `url-${url}-${Date.now()}`,
       file: new File([], filename, { type: 'image/jpeg' }),
       preview: url,
       size: 0,
-      isExisting: true,
-    };
-  };
+      isExisting: true
+    }
+  }
 
   useEffect(() => {
-    console.log('Value changed, reinitializing images:', value);
+    console.log('Value changed, reinitializing images:', value)
 
     blobUrlsRef.current.forEach(url => {
       if (url.startsWith('blob:')) {
-        URL.revokeObjectURL(url);
+        URL.revokeObjectURL(url)
       }
-    });
-    blobUrlsRef.current.clear();
+    })
+    blobUrlsRef.current.clear()
 
-    const initImages: ImageFile[] = [];
+    const initImages: ImageFile[] = []
 
-    value?.forEach((val) => {
+    value?.forEach(val => {
       if (typeof val === 'string') {
         // URL string - ảnh từ server
-        initImages.push(createImageFileFromUrl(val));
+        initImages.push(createImageFileFromUrl(val))
       } else if (val instanceof File) {
         // File object - ảnh mới được chọn
-        initImages.push(createImageFileFromFile(val, false));
+        initImages.push(createImageFileFromFile(val, false))
       }
-    });
+    })
 
-    setImages(initImages);
-  }, [value]);
+    setImages(initImages)
+  }, [value])
 
   useEffect(() => {
     return () => {
-      console.log('Cleaning up blob URLs on unmount');
+      console.log('Cleaning up blob URLs on unmount')
       blobUrlsRef.current.forEach(url => {
         if (url.startsWith('blob:')) {
-          URL.revokeObjectURL(url);
+          URL.revokeObjectURL(url)
         }
-      });
-      blobUrlsRef.current.clear();
-    };
-  }, []);
-
-  const validateFile = (file: File): { valid: boolean; error?: string } => {
-    const maxSizeBytes = maxSizeMB * 1024 * 1024;
-
-    if (file.size > maxSizeBytes) {
-      return {
-        valid: false,
-        error: t('kich_thuoc_khong_vuot_mb', { mb: maxSizeMB }),
-      };
+      })
+      blobUrlsRef.current.clear()
     }
+  }, [])
 
-    if (!file.type.startsWith('image/')) {
-      return {
-        valid: false,
-        error: 'Định dạng file không hỗ trợ',
-      };
-    }
+  const validateFile = useCallback(
+    (file: File): { valid: boolean; error?: string } => {
+      const maxSizeBytes = maxSizeMB * 1024 * 1024
 
-    return { valid: true };
-  };
+      if (file.size > maxSizeBytes) {
+        return {
+          valid: false,
+          error: t('kich_thuoc_khong_vuot_mb', { mb: maxSizeMB })
+        }
+      }
+
+      if (!file.type.startsWith('image/')) {
+        return {
+          valid: false,
+          error: 'Định dạng file không hỗ trợ'
+        }
+      }
+
+      return { valid: true }
+    },
+    [maxSizeMB, t]
+  )
 
   const handleFilesAdded = useCallback(
     (acceptedFiles: File[], rejectedFiles: FileRejection[] = []) => {
@@ -163,113 +155,104 @@ function MultiImageUploader({
       if (rejectedFiles.length > 0) {
         const rejectionReasons = rejectedFiles
           .map(f => `${f.file.name}: ${f.errors[0]?.message || 'Unknown error'}`)
-          .join(', ');
+          .join(', ')
 
-        onError?.(`File bị từ chối: ${rejectionReasons}`);
+        onError?.(`File bị từ chối: ${rejectionReasons}`)
 
-        return;
+        return
       }
 
       // Check max files limit
-      const totalFiles = images.length + acceptedFiles.length;
+      const totalFiles = images.length + acceptedFiles.length
 
       if (totalFiles > maxFiles) {
-        onError?.(`Chỉ có thể upload tối đa ${maxFiles} ảnh`);
+        onError?.(`Chỉ có thể upload tối đa ${maxFiles} ảnh`)
 
-        return;
+        return
       }
 
-      const newImages: ImageFile[] = [];
+      const newImages: ImageFile[] = []
 
       acceptedFiles.forEach(file => {
-        const validation = validateFile(file);
+        const validation = validateFile(file)
 
         if (!validation.valid) {
-          onError?.(validation.error || '');
+          onError?.(validation.error || '')
 
-          return;
+          return
         }
 
         // helper function, đảm bảo file có tên
-        newImages.push(createImageFileFromFile(file, false));
-      });
+        newImages.push(createImageFileFromFile(file, false))
+      })
 
-      const updatedImages = [...images, ...newImages];
+      const updatedImages = [...images, ...newImages]
 
-      setImages(updatedImages);
+      setImages(updatedImages)
 
       // Gửi về cả File và URL string (giữ nguyên format)
-      onChange?.(
-        updatedImages.map(img =>
-          img.isExisting ? img.preview : img.file
-        )
-      );
+      onChange?.(updatedImages.map(img => (img.isExisting ? img.preview : img.file)))
     },
-    [images, maxFiles, maxSizeMB, onChange, onError, t]
-  );
+    [images, maxFiles, maxSizeMB, onChange, onError, t, validateFile]
+  )
 
   const { getRootProps, getInputProps, isDragActive } = useDropzone({
     onDrop: handleFilesAdded,
     accept: ACCEPT_IMAGES,
     maxSize: maxSizeMB * 1024 * 1024,
-    maxFiles,
-  });
+    maxFiles
+  })
 
   const handleRemoveImage = (imageId: string) => {
-    const removedImage = images.find(img => img.id === imageId);
+    const removedImage = images.find(img => img.id === imageId)
 
     if (removedImage && removedImage.preview.startsWith('blob:')) {
-      URL.revokeObjectURL(removedImage.preview);
-      blobUrlsRef.current.delete(removedImage.preview);
+      URL.revokeObjectURL(removedImage.preview)
+      blobUrlsRef.current.delete(removedImage.preview)
     }
 
-    const updatedImages = images.filter(img => img.id !== imageId);
+    const updatedImages = images.filter(img => img.id !== imageId)
 
-    setImages(updatedImages);
+    setImages(updatedImages)
 
-    onChange?.(
-      updatedImages.map(img =>
-        img.isExisting ? img.preview : img.file
-      )
-    );
-  };
+    onChange?.(updatedImages.map(img => (img.isExisting ? img.preview : img.file)))
+  }
 
   const handleClearAll = () => {
-
     images.forEach(img => {
       if (img.preview.startsWith('blob:')) {
-        URL.revokeObjectURL(img.preview);
-        blobUrlsRef.current.delete(img.preview);
+        URL.revokeObjectURL(img.preview)
+        blobUrlsRef.current.delete(img.preview)
       }
-    });
+    })
 
-    setImages([]);
-    onChange?.([]);
+    setImages([])
+    onChange?.([])
 
     if (fileInputRef.current) {
-      fileInputRef.current.value = '';
+      fileInputRef.current.value = ''
     }
-  };
+  }
 
   const formatFileSize = (bytes: number): string => {
-    if (bytes === 0) return '0 B';
+    if (bytes === 0) return '0 B'
 
-    const k = 1024;
-    const sizes = ['B', 'KB', 'MB'];
-    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    const k = 1024
+    const sizes = ['B', 'KB', 'MB']
+    const i = Math.floor(Math.log(bytes) / Math.log(k))
 
-    return `${(bytes / Math.pow(k, i)).toFixed(1)} ${sizes[i]}`;
-  };
+    return `${(bytes / Math.pow(k, i)).toFixed(1)} ${sizes[i]}`
+  }
 
-  const remainingSlots = maxFiles - images.length;
+  const remainingSlots = maxFiles - images.length
 
   return (
     <FormControl fullWidth sx={{ mb: 4 }}>
       {/* Label */}
-      <Typography variant="body2" component="label" color={!error ? 'text.primary' : 'error.main'} mb={2}>
+      <Typography variant='body2' component='label' color={!error ? 'text.primary' : 'error.main'} mb={2}>
         {label}{' '}
         {required && (
-          <Typography component="span" fontSize={14} lineHeight={1} color="error.main">
+          <Typography component='span' fontSize={14} lineHeight={1} color='error.main'>
             *
           </Typography>
         )}
@@ -291,34 +274,34 @@ function MultiImageUploader({
 
           '&:hover': {
             borderColor: 'primary.main',
-            backgroundColor: 'action.hover',
-          },
+            backgroundColor: 'action.hover'
+          }
         }}
       >
         <input {...getInputProps()} ref={fileInputRef} />
 
-        <CustomAvatar variant="rounded" sx={{ width: 60, height: 60, mx: 'auto', mb: 2 }}>
-          <Icon className="tabler-photo-plus" fontSize="large" />
+        <CustomAvatar variant='rounded' sx={{ width: 60, height: 60, mx: 'auto', mb: 2 }}>
+          <Icon className='tabler-photo-plus' fontSize='large' />
         </CustomAvatar>
 
-        <Typography variant="h6" mb={1}>
+        <Typography variant='h6' mb={1}>
           {isDragActive ? 'Thả ảnh vào đây' : 'Kéo ảnh vào đây'}
         </Typography>
 
-        <Typography color="text.secondary" mb={2}>
+        <Typography color='text.secondary' mb={2}>
           hoặc
         </Typography>
 
-        <Button variant="contained" size="small" sx={{ textTransform: 'none' }}>
+        <Button variant='contained' size='small' sx={{ textTransform: 'none' }}>
           Chọn ảnh từ máy tính
         </Button>
 
-        <Typography color="text.secondary" variant="caption" display="block" mt={2}>
+        <Typography color='text.secondary' variant='caption' display='block' mt={2}>
           Định dạng: JPG, PNG, WebP, SVG | Max {maxSizeMB}MB/ảnh | Tối đa {maxFiles} ảnh
         </Typography>
 
         {remainingSlots < maxFiles && (
-          <Typography color="text.secondary" variant="caption" display="block" mt={1}>
+          <Typography color='text.secondary' variant='caption' display='block' mt={1}>
             Còn lại: {remainingSlots}/{maxFiles} ảnh
           </Typography>
         )}
@@ -326,7 +309,7 @@ function MultiImageUploader({
 
       {/* Error Message */}
       {error && (
-        <Typography component="span" fontSize={14} mb={2} color="error.main">
+        <Typography component='span' fontSize={14} mb={2} color='error.main'>
           ❌ {error}
         </Typography>
       )}
@@ -334,12 +317,12 @@ function MultiImageUploader({
       {/* Images Grid */}
       {showPreview && images.length > 0 && (
         <Box mb={3}>
-          <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
-            <Typography variant="body2" fontWeight={600}>
+          <Box display='flex' justifyContent='space-between' alignItems='center' mb={2}>
+            <Typography variant='body2' fontWeight={600}>
               Ảnh đã chọn ({images.length}/{maxFiles})
             </Typography>
             {images.length > 0 && (
-              <Button size="small" color="error" onClick={handleClearAll}>
+              <Button size='small' color='error' onClick={handleClearAll}>
                 Xóa tất cả
               </Button>
             )}
@@ -356,7 +339,7 @@ function MultiImageUploader({
                     overflow: 'hidden',
                     border: '1px solid',
                     borderColor: 'divider',
-                    backgroundColor: 'action.hover',
+                    backgroundColor: 'action.hover'
                   }}
                 >
                   <img
@@ -368,13 +351,13 @@ function MultiImageUploader({
                       left: 0,
                       width: '100%',
                       height: '100%',
-                      objectFit: 'cover',
+                      objectFit: 'cover'
                     }}
                   />
 
                   {/* Remove Button */}
                   <IconButton
-                    size="small"
+                    size='small'
                     onClick={() => handleRemoveImage(image.id)}
                     sx={{
                       position: 'absolute',
@@ -384,11 +367,11 @@ function MultiImageUploader({
                       color: 'white',
 
                       '&:hover': {
-                        backgroundColor: 'rgba(0, 0, 0, 0.7)',
-                      },
+                        backgroundColor: 'rgba(0, 0, 0, 0.7)'
+                      }
                     }}
                   >
-                    <Icon className="tabler-x" />
+                    <Icon className='tabler-x' />
                   </IconButton>
 
                   {/* Loading Indicator */}
@@ -403,7 +386,7 @@ function MultiImageUploader({
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'center',
-                        backgroundColor: 'rgba(0, 0, 0, 0.5)',
+                        backgroundColor: 'rgba(0, 0, 0, 0.5)'
                       }}
                     >
                       <CircularProgress size={30} sx={{ color: 'white' }} />
@@ -422,7 +405,7 @@ function MultiImageUploader({
                         color: 'white',
                         p: 0.5,
                         fontSize: '0.7rem',
-                        textAlign: 'center',
+                        textAlign: 'center'
                       }}
                     >
                       {image.error}
@@ -440,13 +423,13 @@ function MultiImageUploader({
                       color: 'white',
                       p: 1,
                       fontSize: '0.75rem',
-                      textAlign: 'center',
+                      textAlign: 'center'
                     }}
                   >
-                    <Typography fontSize="0.7rem" color="white" noWrap title={image.file.name}>
+                    <Typography fontSize='0.7rem' color='white' noWrap title={image.file.name}>
                       {image.file.name || image.preview.split('/').pop() || 'Image'}
                     </Typography>
-                    <Typography fontSize="0.65rem" color="rgba(255,255,255,0.7)">
+                    <Typography fontSize='0.65rem' color='rgba(255,255,255,0.7)'>
                       {formatFileSize(image.size)}
                     </Typography>
                   </Box>
@@ -464,7 +447,7 @@ function MultiImageUploader({
                         py: 0.5,
                         borderRadius: 1,
                         fontSize: '0.65rem',
-                        fontWeight: 600,
+                        fontWeight: 600
                       }}
                     >
                       Hiện có
@@ -477,7 +460,7 @@ function MultiImageUploader({
         </Box>
       )}
     </FormControl>
-  );
+  )
 }
 
-export default MultiImageUploader;
+export default MultiImageUploader
