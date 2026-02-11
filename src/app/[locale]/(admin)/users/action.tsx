@@ -14,7 +14,10 @@ export const useActions = () => {
   const handleSuspend = async (id: string) => {
     // @ts-ignore
     const { confirmed } = await showConfirmation({
-      description: t('ban_co_chac_chan_muon_tam_dung')
+      description: t('ban_co_chac_chan_muon_tam_dung'),
+      confirmationButtonProps: {
+        color: 'error'
+      }
     })
 
     if (confirmed) {
@@ -36,7 +39,10 @@ export const useActions = () => {
   const handleActivate = async (id: string) => {
     // @ts-ignore
     const { confirmed } = await showConfirmation({
-      description: t('ban_co_chac_chan_muon_kich_hoat')
+      description: t('ban_co_chac_chan_muon_kich_hoat'),
+      confirmationButtonProps: {
+        color: 'success'
+      }
     })
 
     if (confirmed) {

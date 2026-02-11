@@ -15,15 +15,15 @@ export const useActions = () => {
     const { confirmed } = await showConfirmation({
       description: t('ban_co_chac_chan_muon_xoa'),
       confirmationButtonProps: {
-        color: 'error',
-      },
+        color: 'error'
+      }
     })
 
     if (confirmed) {
       try {
         await deleteOcop(id)
         showNotification({
-          message: t('da_xoa_thanh_cong'),
+          message: t('da_xoa_thanh_cong')
         })
 
         return true
@@ -38,13 +38,16 @@ export const useActions = () => {
   const handleActivate = async (id: string) => {
     const { confirmed } = await showConfirmation({
       description: t('ban_co_chac_chan_muon_mo_khoa'),
+      confirmationButtonProps: {
+        color: 'success'
+      }
     })
 
     if (confirmed) {
       try {
         await activateOcop(id)
         showNotification({
-          message: t('chuyen_doi_trang_thai_thanh_cong'),
+          message: t('chuyen_doi_trang_thai_thanh_cong')
         })
 
         return true
@@ -59,13 +62,16 @@ export const useActions = () => {
   const handleSuspend = async (id: string) => {
     const { confirmed } = await showConfirmation({
       description: t('ban_co_chac_chan_muon_tam_dung'),
+      confirmationButtonProps: {
+        color: 'error'
+      }
     })
 
     if (confirmed) {
       try {
         await suspendOcop(id)
         showNotification({
-          message: t('chuyen_doi_trang_thai_thanh_cong'),
+          message: t('chuyen_doi_trang_thai_thanh_cong')
         })
 
         return true
@@ -84,7 +90,7 @@ export const useActions = () => {
     loading: {
       deleting,
       activating,
-      suspending,
-    },
+      suspending
+    }
   }
 }

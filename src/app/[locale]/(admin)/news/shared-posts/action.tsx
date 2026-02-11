@@ -1,10 +1,6 @@
 import { useTranslations } from 'next-intl'
 
-import {
-  useActivateSharedPost,
-  useDeleteSharedPost,
-  useSuspendSharedPost,
-} from '@/hooks/news/shared-post'
+import { useActivateSharedPost, useDeleteSharedPost, useSuspendSharedPost } from '@/hooks/news/shared-post'
 import { useAppActions } from '@/utils/use-app-actions'
 
 export const useActions = () => {
@@ -18,13 +14,16 @@ export const useActions = () => {
   const handleSuspend = async (id: string) => {
     const { confirmed } = await showConfirmation({
       description: t('ban_co_chac_chan_muon_tam_dung'),
+      confirmationButtonProps: {
+        color: 'error'
+      }
     })
 
     if (confirmed) {
       try {
         await suspend(id)
         showNotification({
-          message: t('chuyen_doi_trang_thai_thanh_cong'),
+          message: t('chuyen_doi_trang_thai_thanh_cong')
         })
 
         return true
@@ -39,13 +38,16 @@ export const useActions = () => {
   const handleActivate = async (id: string) => {
     const { confirmed } = await showConfirmation({
       description: t('ban_co_chac_chan_muon_kich_hoat'),
+      confirmationButtonProps: {
+        color: 'success'
+      }
     })
 
     if (confirmed) {
       try {
         await activate(id)
         showNotification({
-          message: t('chuyen_doi_trang_thai_thanh_cong'),
+          message: t('chuyen_doi_trang_thai_thanh_cong')
         })
 
         return true
@@ -61,15 +63,15 @@ export const useActions = () => {
     const { confirmed } = await showConfirmation({
       description: t('ban_co_chac_chan_muon_xoa'),
       confirmationButtonProps: {
-        color: 'error',
-      },
+        color: 'error'
+      }
     })
 
     if (confirmed) {
       try {
         await deletes(id)
         showNotification({
-          message: t('da_xoa_thanh_cong'),
+          message: t('da_xoa_thanh_cong')
         })
 
         return true
@@ -85,7 +87,6 @@ export const useActions = () => {
     handleDelete,
     handleSuspend,
     handleActivate,
-    loading: { deleting, suspending, activating },
+    loading: { deleting, suspending, activating }
   }
 }
-
