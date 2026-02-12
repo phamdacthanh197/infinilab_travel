@@ -596,7 +596,7 @@
     "hoat_dong_du_khach": "Tourist Activities",
     "loai_hinh_du_lich": "Selected Tourism Types",
     "nam_nay": "This year",
-    "nam_ngoai": "Last year",
+    "nam_truoc": "Last year",
     "hoat_dong": "Activities",
     "lua_chon": "Selection",
     "thang_1": "Jan",
@@ -605,7 +605,11 @@
     "thang_4": "Apr",
     "thang_5": "May",
     "thang_6": "Jun",
-    "thang_7": "Jul"
+    "du_lieu_cac_thang_trong_nam": "Data of each month in a year",
+    "khac": "Other",
+    "luot_quan_tam_dich_vu": "Tourist Activities",
+    "online": "Online",
+    "offline_phone": "Offline/Phone"
   },
   "festivalsEvents": {
     "them_moi": "Add new",

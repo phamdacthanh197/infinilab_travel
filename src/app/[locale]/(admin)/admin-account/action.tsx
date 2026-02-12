@@ -1,6 +1,10 @@
 import { useTranslations } from 'next-intl'
 
-import { useActivateAdminAccount, useDeleteAdminAccount, useSuspendAdminAccount } from '@/hooks/admin-account/admin-account'
+import {
+  useActivateAdminAccount,
+  useDeleteAdminAccount,
+  useSuspendAdminAccount
+} from '@/hooks/admin-account/admin-account'
 import { useAppActions } from '@/utils/use-app-actions'
 
 export const useActions = () => {
@@ -14,7 +18,10 @@ export const useActions = () => {
   const handleSuspend = async (id: string) => {
     // @ts-ignore
     const { confirmed } = await showConfirmation({
-      description: t('ban_co_chac_chan_muon_tam_dung')
+      description: t('ban_co_chac_chan_muon_tam_dung'),
+      confirmationButtonProps: {
+        color: 'error'
+      }
     })
 
     if (confirmed) {
@@ -36,7 +43,10 @@ export const useActions = () => {
   const handleActivate = async (id: string) => {
     // @ts-ignore
     const { confirmed } = await showConfirmation({
-      description: t('ban_co_chac_chan_muon_kich_hoat')
+      description: t('ban_co_chac_chan_muon_kich_hoat'),
+      confirmationButtonProps: {
+        color: 'success'
+      }
     })
 
     if (confirmed) {

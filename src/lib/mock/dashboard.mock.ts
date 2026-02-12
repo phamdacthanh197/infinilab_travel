@@ -7,6 +7,21 @@ export interface DashboardStatsDto {
     newUsers: number
     activeUsers: number
   }
+  tour360: {
+    total: number
+    categories: string[]
+    data: number[]
+  }
+  ocop: {
+    total: number
+    categories: string[]
+    data: number[]
+  }
+  khac: {
+    total: number
+    categories: string[]
+    data: number[]
+  }
   userGrowth: {
     thisYear: number[]
     lastYear: number[]
@@ -30,9 +45,24 @@ export const initialDashboardMockData: DashboardStatsDto = {
     newUsers: 6265,
     activeUsers: 16350265
   },
+  tour360: {
+    total: 15420,
+    categories: ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6'],
+    data: [1200, 1500, 1800, 2200, 2600, 3120]
+  },
+  ocop: {
+    total: 8920,
+    categories: ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6'],
+    data: [800, 950, 1100, 1450, 1800, 2820]
+  },
+  khac: {
+    total: 6230,
+    categories: ['Tháng 1', 'Tháng 2', 'Tháng 3', 'Tháng 4', 'Tháng 5', 'Tháng 6'],
+    data: [600, 720, 850, 980, 1150, 1930]
+  },
   userGrowth: {
-    thisYear: [10000, 12000, 15000, 25000, 22000, 23000, 28000],
-    lastYear: [8000, 9000, 11000, 13000, 12000, 18000, 20000]
+    thisYear: [10000, 12000, 15000, 25000, 22000, 23000],
+    lastYear: [8000, 9000, 11000, 13000, 12000, 18000]
   },
   touristActivities: {
     categories: [
@@ -46,7 +76,7 @@ export const initialDashboardMockData: DashboardStatsDto = {
       'Hỏi nữa',
       'Phản ánh'
     ],
-    data: [18000, 30000, 35000, 12000, 25000, 17000, 33000, 38000, 13000]
+    data: [18000, 30000, 35000, 12000, 25000, 17000, 33000, 38000]
   },
   tourismTypes: {
     categories: ['Lễ hội', 'Nghỉ dưỡng', 'Tầm linh'],

@@ -603,7 +603,7 @@
     "hoat_dong_du_khach": "Hoạt động của du khách",
     "loai_hinh_du_lich": "Loại hình du lịch được lựa chọn",
     "nam_nay": "Năm nay",
-    "nam_ngoai": "Năm ngoái",
+    "nam_truoc": "Năm trước",
     "hoat_dong": "Hoạt động",
     "lua_chon": "Lựa chọn",
     "thang_1": "Tháng 1",
@@ -612,7 +612,11 @@
     "thang_4": "Tháng 4",
     "thang_5": "Tháng 5",
     "thang_6": "Tháng 6",
-    "thang_7": "Tháng 7"
+    "du_lieu_cac_thang_trong_nam": "Dữ liệu các tháng trong năm",
+    "khac": "Khác",
+    "luot_quan_tam_dich_vu": "Lượt quan tâm dịch vụ",
+    "online": "Online",
+    "offline_phone": "Offline/Phone"
   },
   "festivalsEvents": {
     "them_moi": "Thêm mới  mới",

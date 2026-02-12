@@ -18,13 +18,16 @@ export const useActions = () => {
   const handleSuspend = async (id: string) => {
     const { confirmed } = await showConfirmation({
       description: t('ban_co_chac_chan_muon_tam_dung') || 'Bạn có chắc chắn muốn tạm dừng?',
+      confirmationButtonProps: {
+        color: 'error'
+      }
     })
 
     if (confirmed) {
       try {
         await suspendItem(id)
         showNotification({
-          message: t('chuyen_doi_trang_thai_thanh_cong') || 'Chuyển đổi trạng thái thành công',
+          message: t('chuyen_doi_trang_thai_thanh_cong') || 'Chuyển đổi trạng thái thành công'
         })
 
         return true
@@ -39,13 +42,16 @@ export const useActions = () => {
   const handleActivate = async (id: string) => {
     const { confirmed } = await showConfirmation({
       description: t('ban_co_chac_chan_muon_kich_hoat') || 'Bạn có chắc chắn muốn kích hoạt?',
+      confirmationButtonProps: {
+        color: 'success'
+      }
     })
 
     if (confirmed) {
       try {
         await activateItem(id)
         showNotification({
-          message: t('chuyen_doi_trang_thai_thanh_cong') || 'Chuyển đổi trạng thái thành công',
+          message: t('chuyen_doi_trang_thai_thanh_cong') || 'Chuyển đổi trạng thái thành công'
         })
 
         return true
@@ -61,15 +67,15 @@ export const useActions = () => {
     const { confirmed } = await showConfirmation({
       description: t('ban_co_chac_chan_muon_xoa') || 'Bạn có chắc chắn muốn xóa?',
       confirmationButtonProps: {
-        color: 'error',
-      },
+        color: 'error'
+      }
     })
 
     if (confirmed) {
       try {
         await deleteItem(id)
         showNotification({
-          message: t('da_xoa_thanh_cong') || 'Đã xóa thành công',
+          message: t('da_xoa_thanh_cong') || 'Đã xóa thành công'
         })
 
         return true
@@ -85,6 +91,6 @@ export const useActions = () => {
     handleDelete,
     handleSuspend,
     handleActivate,
-    loading: { deleting, suspending, activating },
+    loading: { deleting, suspending, activating }
   }
 }
