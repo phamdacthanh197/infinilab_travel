@@ -154,13 +154,6 @@ export default function Page() {
         showDivider: true
       },
       {
-        value: statsData.totalNew,
-        label: t('moi_30_ngay_gan_nhat'),
-        iconBg: '#DBEAFF',
-        iconColor: 'text-blue-600',
-        icon: 'tabler-user-plus'
-      },
-      {
         value: statsData.totalActive,
         label: t('dang_hoat_dong'),
         iconBg: '#D1FAE5',

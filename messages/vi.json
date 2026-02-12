@@ -594,7 +594,7 @@
   },
   "dashboard": {
     "luot_truy_cap": "Lượt Truy cập",
-    "lich_trinh_khoi_tao": "Lịch trình được khởi tạo",
+    "lich_trinh_khoi_tao": "Lịch trình khởi tạo",
     "nguoi_dung_moi": "Người dùng mới",
     "nguoi_dung_hoat_dong": "Người dùng hoạt động",
     "tong_nguoi_dung": "Tổng người dùng",
@@ -616,7 +616,9 @@
     "khac": "Khác",
     "luot_quan_tam_dich_vu": "Lượt quan tâm dịch vụ",
     "online": "Online",
-    "offline_phone": "Offline/Phone"
+    "offline_phone": "Offline/Phone",
+    "dang_ky_moi": "Đăng ký mới",
+    "so_luot_danh_gia": "Số lượng đánh giá"
   },
   "festivalsEvents": {
     "them_moi": "Thêm mới  mới",

@@ -609,7 +609,9 @@
     "khac": "Other",
     "luot_quan_tam_dich_vu": "Tourist Activities",
     "online": "Online",
-    "offline_phone": "Offline/Phone"
+    "offline_phone": "Offline/Phone",
+    "dang_ky_moi": "New Registrations",
+    "so_luot_danh_gia": "Number of Reviews"
   },
   "festivalsEvents": {
     "them_moi": "Add new",
