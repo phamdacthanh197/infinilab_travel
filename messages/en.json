@@ -431,7 +431,9 @@
     "tai_len_anh_moi": "Upload new image",
     "phan_quyen": "Role",
     "tinh_thanh_pho": "Province/City",
-    "xa_phuong": "Ward/Commune"
+    "xa_phuong": "Ward/Commune",
+    "filter_from_date": "From date",
+    "filter_to_date": "To date"
   },
   "admin_account": {
     "stt": "STT",
@@ -609,7 +611,9 @@
     "khac": "Other",
     "luot_quan_tam_dich_vu": "Tourist Activities",
     "online": "Online",
-    "offline_phone": "Offline/Phone"
+    "offline_phone": "Offline/Phone",
+    "dang_ky_moi": "New Registrations",
+    "so_luot_danh_gia": "Number of Reviews"
   },
   "festivalsEvents": {
     "them_moi": "Add new",

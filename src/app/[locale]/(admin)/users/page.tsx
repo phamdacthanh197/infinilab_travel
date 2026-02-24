@@ -30,12 +30,14 @@ import ContentPagination from '@/components/share/ContentPagination'
 import type { Column } from '@/components/share/ContentTable'
 import ContentTable from '@/components/share/ContentTable'
 import CustomTextField from '@core/components/mui/TextField'
+import AppReactDatepicker from '@/components/share/AppReactDatepicker'
 import { useActions } from './action'
 
 import CustomIconButton from '@/@core/components/mui/IconButton'
 import ChipStatus from '@/components/share/ChipStatus'
 import { StatsSummary } from '@/components/share/StatsSummary'
 import { usePagination } from '@/hooks/common/pagination'
+import { useReportDateRange } from '@/hooks/reports/useDestinationReport'
 import { useUsers } from '@/hooks/user/user'
 import type { UserDto, UserListQueryParams } from '@/lib/api/services/user/user.service'
 import { Link as NextLink } from '@/i18n/navigation'
@@ -74,7 +76,11 @@ export default function Page() {
   const { page, rowsPerPage, searchTerm, debouncedSearchTerm, setPage, setRowsPerPage, setSearchTerm } = usePagination()
 
   const [statusFilter, setStatusFilter] = useState<'active' | 'inactive' | 'all'>('all')
-  const [selectedMonth, setSelectedMonth] = useState<string>('all')
+
+  // Initialize date range with current month
+  const defaultDateRange = useReportDateRange('month')
+  const [fromDate, setFromDate] = useState<Date | null>(new Date(defaultDateRange.from))
+  const [toDate, setToDate] = useState<Date | null>(new Date(defaultDateRange.to))
 
   const [order, setOrder] = useState<{ field: string; direction: 'asc' | 'desc' }>({
     field: 'createdAt',
@@ -94,6 +100,8 @@ export default function Page() {
     perPage: rowsPerPage,
     search: debouncedSearchTerm || undefined,
     status: statusFilter === 'all' ? undefined : statusFilter,
+    fromDate: fromDate ? fromDate.toISOString().split('T')[0] : undefined,
+    toDate: toDate ? toDate.toISOString().split('T')[0] : undefined,
     orderBy: order.field,
     orderDirection: order.direction
   }
@@ -336,26 +344,59 @@ export default function Page() {
         <MenuItem value='active'>{t('hoat_dong')}</MenuItem>
         <MenuItem value='inactive'>{t('da_khoa')}</MenuItem>
       </CustomTextField>
-      <CustomTextField
-        select
-        value={selectedMonth}
-        onChange={e => setSelectedMonth(e.target.value)}
-        sx={{ minWidth: 120, '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
-        slotProps={{
-          select: {
-            IconComponent: () => (
-              <i className='tabler-chevron-right mr-2' style={{ fontSize: '1.25rem', color: '#666' }} />
-            )
-          }
+      <AppReactDatepicker
+        selected={fromDate}
+        onChange={(date: Date | null) => {
+          setFromDate(date)
+          setPage(0)
         }}
-      >
-        <MenuItem value='all'>Cả năm</MenuItem>
-        {[...Array(12)].map((_, i) => (
-          <MenuItem key={i + 1} value={(i + 1).toString()}>
-            Tháng {i + 1}
-          </MenuItem>
-        ))}
-      </CustomTextField>
+        placeholderText={t('filter_from_date') || 'Từ ngày'}
+        dateFormat='dd/MM/yyyy'
+        customInput={
+          <CustomTextField
+            sx={{
+              width: { xs: '100%', md: 'calc(100% - 8px)', lg: 150 },
+              '& .MuiOutlinedInput-root': { borderRadius: 2 }
+            }}
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position='start'>
+                    <i className='tabler-calendar' />
+                  </InputAdornment>
+                )
+              }
+            }}
+          />
+        }
+      />
+      <AppReactDatepicker
+        selected={toDate}
+        onChange={(date: Date | null) => {
+          setToDate(date)
+          setPage(0)
+        }}
+        placeholderText={t('filter_to_date') || 'Đến ngày'}
+        dateFormat='dd/MM/yyyy'
+        minDate={fromDate ?? undefined}
+        customInput={
+          <CustomTextField
+            sx={{
+              width: { xs: '100%', md: 'calc(100% - 8px)', lg: 150 },
+              '& .MuiOutlinedInput-root': { borderRadius: 2 }
+            }}
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position='start'>
+                    <i className='tabler-calendar' />
+                  </InputAdornment>
+                )
+              }
+            }}
+          />
+        }
+      />
     </Box>
   )
 

@@ -8,7 +8,7 @@ import { Box, Typography, Grid, CircularProgress } from '@mui/material'
 import type { ApexOptions } from 'apexcharts'
 
 // Component Imports
-import { StatsSummary } from '@/components/share/StatsSummary'
+import { StatsSummaryDashboard } from '@/components/share/StatsSummaryDashboard'
 import AppReactApexCharts from '@/components/share/AppReactApexCharts'
 import { useDashboardStats } from '@/hooks/dashboard/useDashboard'
 
@@ -25,44 +25,48 @@ export default function DashboardPage() {
         value: statsData.overview.totalVisits,
         label: t('luot_truy_cap'),
         iconBg: '#8E5DFF29',
-        iconColor: 'text-purple-600',
+        iconColor: 'text-blue-600',
         icon: 'tabler-eye',
-        color: '#8E5DFF',
+        color: '#2B5DF5',
         showDivider: true,
         trend: 'up' as const,
-        trendDiff: 12
+        trendDiff: 12,
+        borderBottom: '#BB9EFF'
+      },
+      {
+        value: statsData.overview.newUsers,
+        label: t('dang_ky_moi'),
+        iconBg: '#FF9F4329',
+        iconColor: 'text-black-600',
+        icon: 'tabler-user-plus',
+        color: '#FF9F43',
+        showDivider: true,
+        trend: 'down' as const,
+        trendDiff: 3,
+        borderBottom: '#FF9F4361'
       },
       {
         value: statsData.overview.itinerariesCreated,
         label: t('lich_trinh_khoi_tao'),
-        iconBg: '#D1FAE5',
-        iconColor: 'text-green-600',
+        iconBg: '#FF4C5129',
+        iconColor: 'text-black-600',
         icon: 'tabler-calendar',
-        color: '#10B981',
+        color: '#FF4C51',
         showDivider: true,
         trend: 'up' as const,
-        trendDiff: 8
-      },
-      {
-        value: statsData.overview.newUsers,
-        label: t('nguoi_dung_moi'),
-        iconBg: '#DBEAFF',
-        iconColor: 'text-blue-600',
-        icon: 'tabler-user-plus',
-        color: '#3B82F6',
-        showDivider: true,
-        trend: 'down' as const,
-        trendDiff: 3
+        trendDiff: 8,
+        borderBottom: '#FF4C5161'
       },
       {
         value: statsData.overview.activeUsers,
-        label: t('nguoi_dung_hoat_dong'),
-        iconBg: '#FEF3C7',
-        iconColor: 'text-yellow-600',
+        label: t('so_luot_danh_gia'),
+        iconBg: '#50BCF729',
+        iconColor: 'text-black-600',
         icon: 'tabler-users',
-        color: '#F59E0B',
+        color: '#50BCF7',
         trend: 'neutral' as const,
-        trendDiff: 0
+        trendDiff: 0,
+        borderBottom: '#50BCF761'
       }
     ]
   }, [statsData, t])
@@ -101,7 +105,6 @@ export default function DashboardPage() {
     },
     grid: {
       borderColor: 'var(--mui-palette-divider)',
-      strokeDashArray: 4,
       xaxis: {
         lines: {
           show: true
@@ -173,8 +176,8 @@ export default function DashboardPage() {
     legend: { show: false },
     grid: {
       borderColor: 'var(--mui-palette-divider)',
-      strokeDashArray: 4,
-      xaxis: { lines: { show: false } },
+      xaxis: { lines: { show: true } },
+      yaxis: { lines: { show: true } },
       padding: { top: -20, bottom: -10 }
     },
     xaxis: {
@@ -262,10 +265,14 @@ export default function DashboardPage() {
     colors: ['#8C57FF'],
     grid: {
       borderColor: 'var(--mui-palette-divider)',
-      strokeDashArray: 4,
       xaxis: {
         lines: {
-          show: false
+          show: true
+        }
+      },
+      yaxis: {
+        lines: {
+          show: true
         }
       },
       padding: {
@@ -320,11 +327,11 @@ export default function DashboardPage() {
     <Box display='flex' flexDirection='column' gap={6} flex={1}>
       <Box>
         <Box className='hidden xl:block'>
-          <StatsSummary stats={stats} />
+          <StatsSummaryDashboard stats={stats} />
         </Box>
         <Box className='grid grid-cols-1 md:grid-cols-2 gap-4 xl:hidden'>
           {stats.map((stat, index) => (
-            <StatsSummary key={index} stats={[stat]} />
+            <StatsSummaryDashboard key={index} stats={[stat]} />
           ))}
         </Box>
       </Box>
@@ -334,11 +341,11 @@ export default function DashboardPage() {
           <Box className='common-paper' p={6} bgcolor='background.paper' borderRadius={2}>
             <Box mb={4} display='flex' justifyContent='space-between' alignItems='flex-start'>
               <Box>
-                <Typography variant='body2' color='text.secondary' mb={1}>
+                <Typography variant='h4' sx={{ fontWeight: 600, color: '#2F2B3DE5' }} color='text.secondary' mb={1}>
                   {t('tong_nguoi_dung')}
                 </Typography>
                 <Box display='flex' alignItems='center' gap={1}>
-                  <Typography variant='h3' fontWeight={700}>
+                  <Typography variant='h1' fontWeight={700}>
                     {statsData?.userGrowth.thisYear
                       .slice(0, 6)
                       .reduce((a, b) => a + b, 0)
@@ -359,44 +366,51 @@ export default function DashboardPage() {
                   </Box>
                 </Box>
               </Box>
-              <Box display='flex' gap={4} alignItems='center'>
-                <Box display='flex' alignItems='center' gap={1}>
-                  <Box
-                    sx={{
-                      width: 12,
-                      height: 12,
-                      borderRadius: '50%',
-                      bgcolor: '#74A9FA'
-                    }}
-                  />
-                  <Typography variant='body2' color='text.secondary'>
-                    {t('nam_nay')}
-                  </Typography>
-                  <Typography variant='body2' fontWeight={600}>
+              <Box display='flex' gap={6} alignItems='center'>
+                <Box display='flex' flexDirection='column' alignItems='center'>
+                  <Typography variant='body2' fontWeight={600} sx={{ color: '#2F2B3DE5', mb: 0.5 }}>
                     {statsData?.userGrowth.thisYear
                       .slice(0, 6)
                       .reduce((a, b) => a + b, 0)
                       .toLocaleString() || '0'}
                   </Typography>
+
+                  <Box display='flex' alignItems='center' gap={1.5}>
+                    <Box
+                      sx={{
+                        width: 8,
+                        height: 8,
+                        borderRadius: '50%',
+                        bgcolor: '#7367F0'
+                      }}
+                    />
+                    <Typography variant='body2' color='text.secondary'>
+                      {t('nam_nay')}
+                    </Typography>
+                  </Box>
                 </Box>
-                <Box display='flex' alignItems='center' gap={1}>
-                  <Box
-                    sx={{
-                      width: 12,
-                      height: 12,
-                      borderRadius: '50%',
-                      bgcolor: '#FF4961'
-                    }}
-                  />
-                  <Typography variant='body2' color='text.secondary'>
-                    {t('nam_truoc')}
-                  </Typography>
-                  <Typography variant='body2' fontWeight={600}>
+
+                <Box display='flex' flexDirection='column' alignItems='center'>
+                  <Typography variant='body2' fontWeight={600} sx={{ color: '#2F2B3DE5', mb: 0.5 }}>
                     {statsData?.userGrowth.lastYear
                       .slice(0, 6)
                       .reduce((a, b) => a + b, 0)
                       .toLocaleString() || '0'}
                   </Typography>
+
+                  <Box display='flex' alignItems='center' gap={1.5}>
+                    <Box
+                      sx={{
+                        width: 8,
+                        height: 8,
+                        borderRadius: '50%',
+                        bgcolor: '#FF4C51'
+                      }}
+                    />
+                    <Typography variant='body2' color='text.secondary'>
+                      {t('nam_truoc')}
+                    </Typography>
+                  </Box>
                 </Box>
               </Box>
             </Box>

@@ -36,6 +36,8 @@ export interface UserCreateRequestDto {
 export interface UserListQueryParams extends PaginationRequest {
   status?: 'active' | 'inactive'
   search?: string
+  fromDate?: string
+  toDate?: string
 }
 
 export interface UserUpdateRequestDto {
