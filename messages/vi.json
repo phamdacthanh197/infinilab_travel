@@ -438,7 +438,9 @@
     "xa_phuong": "Xã/Phường",
     "luu_lai": "Lưu lại",
     "yeu_cau_mat_khau": "Yêu cầu mật khẩu",
-    "kich_thuoc_toi_da_mb": "Kích thước tối đa: {mb}MB"
+    "kich_thuoc_toi_da_mb": "Kích thước tối đa: {mb}MB",
+    "filter_from_date": "Từ ngày",
+    "filter_to_date": "Đến ngày"
   },
   "admin_account": {
     "stt": "STT",

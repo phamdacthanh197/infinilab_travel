@@ -105,7 +105,6 @@ export default function DashboardPage() {
     },
     grid: {
       borderColor: 'var(--mui-palette-divider)',
-      strokeDashArray: 4,
       xaxis: {
         lines: {
           show: true
@@ -177,8 +176,8 @@ export default function DashboardPage() {
     legend: { show: false },
     grid: {
       borderColor: 'var(--mui-palette-divider)',
-      strokeDashArray: 4,
-      xaxis: { lines: { show: false } },
+      xaxis: { lines: { show: true } },
+      yaxis: { lines: { show: true } },
       padding: { top: -20, bottom: -10 }
     },
     xaxis: {
@@ -266,10 +265,14 @@ export default function DashboardPage() {
     colors: ['#8C57FF'],
     grid: {
       borderColor: 'var(--mui-palette-divider)',
-      strokeDashArray: 4,
       xaxis: {
         lines: {
-          show: false
+          show: true
+        }
+      },
+      yaxis: {
+        lines: {
+          show: true
         }
       },
       padding: {

@@ -292,13 +292,6 @@ export default function SettingsPage() {
                       >
                         {uploading ? t('dang_tai') : t('tai_len_anh_moi')}
                       </Button>
-
-                      {/* Nút xóa ảnh - Thêm vào để UI đầy đủ hơn */}
-                      {watch('avatar') && (
-                        <Button variant='tonal' color='secondary' size='small' onClick={() => handleAvatarChange('')}>
-                          {t('xoa_anh')}
-                        </Button>
-                      )}
                     </Box>
 
                     <Typography variant='caption' color='text.secondary'>

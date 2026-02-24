@@ -15,6 +15,7 @@ export const initialUserMockData: UserDto[] = [
     address: 'KĐT Smart City, S203, Tây Mỗ, Nam Từ Liêm',
     roleId: 'admin',
     role: { id: 'admin', name: 'Admin' },
+    avatar: '/images/avatars/1.png',
     createdAt: '2025-01-01T00:00:00Z',
     updatedAt: '2025-01-01T00:00:00Z'
   },
@@ -29,6 +30,7 @@ export const initialUserMockData: UserDto[] = [
     address: 'Hà Nội',
     roleId: 'user',
     role: { id: 'user', name: 'User' },
+    avatar: 'https://ui-avatars.com/api/?name=Tran+Thi+Hoa&background=random',
     createdAt: '2023-10-21T00:00:00Z',
     updatedAt: '2023-10-21T00:00:00Z'
   },
@@ -43,6 +45,7 @@ export const initialUserMockData: UserDto[] = [
     address: 'Hà Nội',
     roleId: 'user',
     role: { id: 'user', name: 'User' },
+    avatar: 'https://i.pravatar.cc/150?u=3',
     createdAt: '2023-10-22T00:00:00Z',
     updatedAt: '2023-10-22T00:00:00Z'
   }
@@ -96,6 +99,19 @@ export const userMockService = {
 
     if (params?.status && params.status !== ('all' as 'active' | 'inactive')) {
       data = data.filter(item => item.status === params.status)
+    }
+
+    if (params?.fromDate) {
+      const fromDate = new Date(params.fromDate)
+
+      data = data.filter(item => new Date(item.createdAt) >= fromDate)
+    }
+
+    if (params?.toDate) {
+      const toDate = new Date(params.toDate)
+
+      toDate.setHours(23, 59, 59, 999)
+      data = data.filter(item => new Date(item.createdAt) <= toDate)
     }
 
     if (params?.orderBy) {

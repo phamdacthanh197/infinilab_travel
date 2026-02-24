@@ -431,7 +431,9 @@
     "tai_len_anh_moi": "Upload new image",
     "phan_quyen": "Role",
     "tinh_thanh_pho": "Province/City",
-    "xa_phuong": "Ward/Commune"
+    "xa_phuong": "Ward/Commune",
+    "filter_from_date": "From date",
+    "filter_to_date": "To date"
   },
   "admin_account": {
     "stt": "STT",

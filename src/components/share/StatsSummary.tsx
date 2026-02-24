@@ -49,7 +49,9 @@ export const StatsSummary: React.FC<StatsSummaryProps> = ({ stats }) => {
             {typeof stat.icon === 'string' ? <i className={`${stat.icon} ${stat.iconColor} text-xl`} /> : stat.icon}
           </Box>
           <Box>
-            <Typography variant='h5'>{stat.value}</Typography>
+            <Typography variant='h5' sx={{ fontSize: '35px' }}>
+              {stat.value}
+            </Typography>
             <Typography variant='body2'>{stat.label}</Typography>
           </Box>
         </Paper>
