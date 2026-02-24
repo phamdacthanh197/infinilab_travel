@@ -2,14 +2,7 @@
 
 import { useMemo } from 'react'
 
-import {
-  Box,
-  Button,
-  Grid,
-  MenuItem,
-  Paper,
-  Typography,
-} from '@mui/material'
+import { Box, Button, Grid, MenuItem, Paper, Typography } from '@mui/material'
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, useForm } from 'react-hook-form'
@@ -29,7 +22,6 @@ import { useUpload } from '@/hooks/upload'
 import { useAppActions } from '@/utils/use-app-actions'
 import { initialMockData } from '@/lib/mock/tourist-destination.mock'
 
-
 const createFormSchema = (t: any) =>
   z.object({
     topic: z.string().min(1, { message: t('vui_long_nhap_day_du_thong_tin') }),
@@ -39,7 +31,7 @@ const createFormSchema = (t: any) =>
     ward: z.string().optional(),
     description: z.string().optional(),
     fairyTale: z.string().optional(),
-    image: z.union([z.instanceof(File), z.string()]).optional(),
+    image: z.union([z.instanceof(File), z.string()]).optional()
   })
 
 type FormValues = z.infer<ReturnType<typeof createFormSchema>>
@@ -47,7 +39,7 @@ type FormValues = z.infer<ReturnType<typeof createFormSchema>>
 const topicOptions = [
   { value: 'nghi-duong', label: 'Nghỉ dưỡng' },
   { value: 'tham-quan', label: 'Tham quan' },
-  { value: 'van-hoa', label: 'Văn hóa' },
+  { value: 'van-hoa', label: 'Văn hóa' }
 ]
 
 export default function Page() {
@@ -62,13 +54,11 @@ export default function Page() {
   const provinceOptions = useMemo(() => {
     const uniqueProvinces = Array.from(new Set(initialMockData.map(item => item.province).filter(Boolean)))
 
-
     return uniqueProvinces.map(prov => ({ value: prov, label: prov }))
   }, [])
 
   const wardOptions = useMemo(() => {
     const uniqueWards = Array.from(new Set(initialMockData.map(item => item.ward).filter(Boolean)))
-
 
     return uniqueWards.map(ward => ({ value: ward, label: ward }))
   }, [])
@@ -78,7 +68,7 @@ export default function Page() {
     handleSubmit,
     formState: { errors, isSubmitting },
     setError,
-    clearErrors,
+    clearErrors
   } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -89,9 +79,9 @@ export default function Page() {
       ward: '',
       description: '',
       fairyTale: '',
-      image: '',
+      image: ''
     },
-    mode: 'onBlur',
+    mode: 'onBlur'
   })
 
   const { displayError } = useDisplayApiError(setError)
@@ -102,7 +92,7 @@ export default function Page() {
         name: values.name,
         address: values.address,
         description: values.description,
-        fairyTale: values.fairyTale,
+        fairyTale: values.fairyTale
       }
 
       // Upload image nếu là File
@@ -118,7 +108,7 @@ export default function Page() {
 
       showNotification({
         title: t('thanh_cong'),
-        message: t('tao_moi_thanh_cong'),
+        message: t('tao_moi_thanh_cong')
       })
 
       router.push(ROUTES.CATEGORY.TOURISM.LIST)
@@ -128,43 +118,42 @@ export default function Page() {
   }
 
   return (
-    <Box display="flex" flexDirection="column" gap={4} flex={1}>
-
-      <Box display="flex" alignItems="center" gap={1}>
-        <Typography variant="body2" color="text.secondary">
+    <Box display='flex' flexDirection='column' gap={4} flex={1}>
+      <Box display='flex' alignItems='center' gap={1}>
+        <Typography variant='body2' color='text.secondary'>
           {t('quan_ly_dia_diem_du_lich')}
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant='body2' color='text.secondary'>
           /
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant='body2' color='text.secondary'>
           {t('dia_diem_du_lich')}
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant='body2' color='text.secondary'>
           /
         </Typography>
-        <Typography variant="body2" fontWeight={700} color="text.primary">
+        <Typography variant='body2' fontWeight={700} color='text.primary'>
           {t('them_dia_diem')}
         </Typography>
       </Box>
 
-      <Typography variant="h5" fontWeight={700}>
+      <Typography variant='h5' fontWeight={700}>
         {t('them_dia_diem')}
       </Typography>
 
-      <Paper className="p-6 common-paper" elevation={0}>
+      <Paper className='p-6 common-paper' elevation={0}>
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
           <Grid container spacing={4}>
             <Grid size={{ xs: 12, md: 4 }}>
               <Controller
-                name="topic"
+                name='topic'
                 control={control}
                 render={({ field }) => (
                   <CustomTextField
                     {...field}
                     fullWidth
                     select
-                    label="Chủ đề"
+                    label='Chủ đề'
                     error={!!errors.topic}
                     helperText={errors.topic?.message}
                   >
@@ -180,7 +169,7 @@ export default function Page() {
 
             <Grid size={{ xs: 12, md: 8 }}>
               <Controller
-                name="name"
+                name='name'
                 control={control}
                 render={({ field }) => (
                   <CustomTextField
@@ -198,7 +187,7 @@ export default function Page() {
 
             <Grid size={{ xs: 12, md: 4 }}>
               <Controller
-                name="address"
+                name='address'
                 control={control}
                 render={({ field }) => (
                   <CustomTextField
@@ -215,17 +204,17 @@ export default function Page() {
 
             <Grid size={{ xs: 12, md: 4 }}>
               <Controller
-                name="province"
+                name='province'
                 control={control}
                 render={({ field }) => (
                   <CustomTextField
                     {...field}
                     select
                     fullWidth
-                    label="Tỉnh/Thành phố"
+                    label='Tỉnh/Thành phố'
                     error={!!errors.province}
                     helperText={errors.province?.message}
-                    placeholder="Chọn Tỉnh/TP"
+                    placeholder='Chọn Tỉnh/TP'
                   >
                     {provinceOptions.map(option => (
                       <MenuItem key={option.value} value={option.value}>
@@ -239,17 +228,17 @@ export default function Page() {
 
             <Grid size={{ xs: 12, md: 4 }}>
               <Controller
-                name="ward"
+                name='ward'
                 control={control}
                 render={({ field }) => (
                   <CustomTextField
                     {...field}
                     select
                     fullWidth
-                    label="Xã/Phường"
+                    label='Xã/Phường'
                     error={!!errors.ward}
                     helperText={errors.ward?.message}
-                    placeholder="Chọn Xã/Phường"
+                    placeholder='Chọn Xã/Phường'
                   >
                     {wardOptions.map(option => (
                       <MenuItem key={option.value} value={option.value}>
@@ -263,7 +252,7 @@ export default function Page() {
 
             <Grid size={{ xs: 12 }}>
               <Controller
-                name="description"
+                name='description'
                 control={control}
                 render={({ field }) => (
                   <Editor
@@ -274,7 +263,7 @@ export default function Page() {
                     helperText={errors.description?.message}
                     placeholder={t('mo_ta')}
                     minHeight={200}
-                    variant="outlined"
+                    variant='outlined'
                   />
                 )}
               />
@@ -282,7 +271,7 @@ export default function Page() {
 
             <Grid size={{ xs: 12 }}>
               <Controller
-                name="fairyTale"
+                name='fairyTale'
                 control={control}
                 render={({ field }) => (
                   <Editor
@@ -293,7 +282,7 @@ export default function Page() {
                     helperText={errors.fairyTale?.message}
                     placeholder={t('cau_chuyen_co_tich')}
                     minHeight={200}
-                    variant="outlined"
+                    variant='outlined'
                   />
                 )}
               />
@@ -301,11 +290,11 @@ export default function Page() {
 
             <Grid size={{ xs: 12 }}>
               <Controller
-                name="image"
+                name='image'
                 control={control}
                 render={({ field }) => (
                   <ImageUploadField
-                    label="Hình ảnh"
+                    label='Hình ảnh'
                     value={field.value}
                     onChange={(file: File | string | null) => {
                       if (file instanceof File) {
@@ -314,7 +303,7 @@ export default function Page() {
                         if (!validTypes.includes(file.type)) {
                           setError('image', {
                             type: 'validate',
-                            message: 'Định dạng ảnh không hợp lệ. Chỉ hỗ trợ jpg, png, webp',
+                            message: 'Định dạng ảnh không hợp lệ. Chỉ hỗ trợ jpg, png, webp'
                           })
 
                           return
@@ -328,31 +317,21 @@ export default function Page() {
                     onError={errorMessage => setError('image', { type: 'validate', message: errorMessage })}
                     error={errors.image?.message?.toString()}
                     required={false}
-                    imageType="thumbnail"
+                    imageType='thumbnail'
                     maxSizeMB={5}
-                    accept="image/jpeg,image/png,image/webp"
-                    id="tourist-image-upload"
+                    accept='image/jpeg,image/png,image/webp'
+                    id='tourist-image-upload'
                   />
                 )}
               />
             </Grid>
 
             <Grid size={{ xs: 12 }}>
-              <Box display="flex" gap={2}>
-                <Button
-                  type="submit"
-                  variant="contained"
-                  loading={isSubmitting}
-                  disabled={isSubmitting}
-                >
+              <Box display='flex' gap={2}>
+                <Button type='submit' variant='contained' loading={isSubmitting} disabled={isSubmitting}>
                   {t('tao_moi')}
                 </Button>
-                <Button
-                  variant="tonal"
-                  color="secondary"
-                  onClick={() => router.back()}
-                  disabled={isSubmitting}
-                >
+                <Button variant='tonal' color='secondary' onClick={() => router.back()} disabled={isSubmitting}>
                   {t('huy_bo')}
                 </Button>
               </Box>

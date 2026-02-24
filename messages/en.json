@@ -94,7 +94,10 @@
     "chuyen_doi_trang_thai_thanh_cong": "Status changed successfully",
     "da_xoa_thanh_cong": "Deleted successfully",
     "chua_co_du_lieu": "No data available",
-    "cau_chuyen_co_tich": "Fairy Tale"
+    "cau_chuyen_co_tich": "Fairy Tale",
+    "luu_nhap": "Draft",
+    "tam_dung": "Suspend",
+    "them_moi": "Add New"
   },
   "accommodations": {
     "stt": "STT",

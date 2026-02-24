@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 
 import {
   Box,
@@ -50,6 +50,11 @@ export default function Page() {
   const dialogs = useDialogs()
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
   const openMenu = Boolean(anchorEl)
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(event.currentTarget)
@@ -113,7 +118,7 @@ export default function Page() {
   const tableData = data?.data ?? []
 
   const statsData = useMemo(() => {
-    if (typeof window === 'undefined') {
+    if (!mounted || typeof window === 'undefined') {
       return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 }
     }
 
@@ -139,7 +144,7 @@ export default function Page() {
       return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data])
+  }, [data, mounted])
 
   const handleDeleteItem = async (data: Row) => {
     const success = await handleDelete(data.id)
@@ -309,7 +314,8 @@ export default function Page() {
       gap={2}
       sx={{
         flexDirection: { xs: 'column', md: 'row' },
-        width: { xs: '100%', md: 'auto' }
+        width: { xs: '100%', md: 'auto' },
+        alignItems: 'center'
       }}
     >
       <CustomTextField
@@ -327,6 +333,7 @@ export default function Page() {
         value={searchTerm}
         onChange={e => handleSearch(e.target.value)}
       />
+
       <CustomTextField
         select
         value={statusFilter}
@@ -344,18 +351,21 @@ export default function Page() {
         <MenuItem value='active'>{t('hoat_dong')}</MenuItem>
         <MenuItem value='inactive'>{t('da_khoa')}</MenuItem>
       </CustomTextField>
+
       <AppReactDatepicker
         selected={fromDate}
         onChange={(date: Date | null) => {
           setFromDate(date)
           setPage(0)
         }}
-        placeholderText={t('filter_from_date') || 'Từ ngày'}
-        dateFormat='dd/MM/yyyy'
+        showMonthYearPicker
+        dateFormat='MM/yyyy'
+        // Sử dụng key có sẵn trong file JSON của bạn để tránh lỗi Type
+        placeholderText={t('filter_from_date')}
         customInput={
           <CustomTextField
             sx={{
-              width: { xs: '100%', md: 'calc(100% - 8px)', lg: 150 },
+              width: { xs: '100%', md: 150 },
               '& .MuiOutlinedInput-root': { borderRadius: 2 }
             }}
             slotProps={{
@@ -370,19 +380,22 @@ export default function Page() {
           />
         }
       />
+
+      {/* 4. Month Picker - Đến tháng */}
       <AppReactDatepicker
         selected={toDate}
         onChange={(date: Date | null) => {
           setToDate(date)
           setPage(0)
         }}
-        placeholderText={t('filter_to_date') || 'Đến ngày'}
-        dateFormat='dd/MM/yyyy'
+        showMonthYearPicker
+        dateFormat='MM/yyyy'
         minDate={fromDate ?? undefined}
+        placeholderText={t('filter_to_date')}
         customInput={
           <CustomTextField
             sx={{
-              width: { xs: '100%', md: 'calc(100% - 8px)', lg: 150 },
+              width: { xs: '100%', md: 150 },
               '& .MuiOutlinedInput-root': { borderRadius: 2 }
             }}
             slotProps={{

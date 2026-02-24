@@ -97,7 +97,9 @@
     "chuyen_doi_trang_thai_thanh_cong": "Chuyển đổi trạng thái thành công",
     "da_xoa_thanh_cong": "Xóa thành công",
     "chua_co_du_lieu": "Chưa có dữ liệu",
-    "cau_chuyen_co_tich": "Câu chuyện cổ tích"
+    "cau_chuyen_co_tich": "Câu chuyện cổ tích",
+    "luu_nhap": "Lưu nháp",
+    "cho_duyet": "Chờ duyệt"
   },
   "accommodations": {
     "stt": "STT",
