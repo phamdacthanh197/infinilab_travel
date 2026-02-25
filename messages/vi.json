@@ -458,7 +458,7 @@
     "keo_tha_tep_vao_day": "Drag and drop your files here",
     "hoac": "or",
     "tai_len_tu_may_tinh": "Upload from computer",
-    "dinh_dang_ho_so_excel": "Profile format {all excel file formats}.",
+    "dinh_dang_ho_so_excel": "Định dạng hồ sơ {formats}.",
     "nhap_du_lieu": "Import Data",
     "my_profile": "Hồ sơ của tôi",
     "mat_khau_hien_tai": "Mật khẩu hiện tại",
@@ -477,7 +477,8 @@
     "yeu_cau_mat_khau": "Yêu cầu mật khẩu",
     "kich_thuoc_toi_da_mb": "Kích thước tối đa: {mb}MB",
     "filter_from_date": "Từ ngày",
-    "filter_to_date": "Đến ngày"
+    "filter_to_date": "Đến ngày",
+    "tai_mau_tai_day": "Tải mẫu tại đây"
   },
   "admin_account": {
     "stt": "STT",

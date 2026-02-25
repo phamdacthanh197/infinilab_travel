@@ -13,6 +13,7 @@ export interface TouristDestinationDto {
   province?: string
   ward?: string
   description?: string
+  topic?: string
   images?: string[]
   googleMapLink?: string
   operatingTime?: string
@@ -29,6 +30,7 @@ export interface TouristDestinationCreateRequestDto {
   address?: string
   province?: string
   ward?: string
+  topic?: string
   description?: string
   images?: string[]
   googleMapLink?: string
@@ -44,9 +46,16 @@ export interface TouristDestinationUpdateRequestDto {
   address?: string
   province?: string
   ward?: string
+  topic?: string
   description?: string
   images?: string[]
+  googleMapLink?: string
+  operatingTime?: string
+  price?: string
+  amenities?: string[]
+  contactPhone?: string
   status?: 'active' | 'inactive' | 'pending' | 'draft'
+  rawFiles?: File[]
 }
 
 export interface TouristDestinationListQueryParams extends PaginationRequest {

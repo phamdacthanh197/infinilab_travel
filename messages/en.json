@@ -454,7 +454,7 @@
     "keo_tha_tep_vao_day": "Drag and drop your file here",
     "hoac": "or",
     "tai_len_tu_may_tinh": "Upload from computer",
-    "dinh_dang_ho_so_excel": "File format {all excel file formats}.",
+    "dinh_dang_ho_so_excel": "File format {formats}.",
     "nhap_du_lieu": "Enter data",
     "my_profile": "My Profile",
     "mat_khau_hien_tai": "Current Password",
@@ -471,7 +471,8 @@
     "tinh_thanh_pho": "Province/City",
     "xa_phuong": "Ward/Commune",
     "filter_from_date": "From date",
-    "filter_to_date": "To date"
+    "filter_to_date": "To date",
+    "tai_mau_tai_day": "Download template here"
   },
   "admin_account": {
     "stt": "STT",
