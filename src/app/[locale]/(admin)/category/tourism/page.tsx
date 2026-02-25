@@ -69,7 +69,7 @@ export default function Page() {
   // State for pagination and filtering
   const { page, rowsPerPage, searchTerm, debouncedSearchTerm, setPage, setRowsPerPage, setSearchTerm } = usePagination()
 
-  const [statusFilter, setStatusFilter] = useState<'active' | 'inactive' | 'pending' | 'all'>('all')
+  const [statusFilter, setStatusFilter] = useState<'active' | 'inactive' | 'draft' | 'all'>('all')
 
   const params: TouristDestinationListQueryParams = {
     page: page + 1, // API uses 1-based pagination
@@ -106,7 +106,7 @@ export default function Page() {
         total: allData.length,
         totalNew: allData.filter(item => item.createdAt && new Date(item.createdAt) >= thirtyDaysAgo).length,
         totalActive: allData.filter(item => item.status === 'active').length,
-        totalInactive: allData.filter(item => item.status === 'inactive' || item.status === 'pending').length
+        totalInactive: allData.filter(item => item.status === 'inactive').length
       }
     } catch (error) {
       return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 }
@@ -162,7 +162,7 @@ export default function Page() {
       },
       {
         value: statsData.totalInactive,
-        label: t('chua_duyet'),
+        label: t('tam_dung'),
         iconBg: '#FEE2E2',
         iconColor: 'text-red-600',
         icon: 'tabler-map-pin'
@@ -238,7 +238,7 @@ export default function Page() {
     setPage(0) // Reset to first page when searching
   }
 
-  const handleStatusFilterChange = (value: 'active' | 'inactive' | 'pending' | 'all') => {
+  const handleStatusFilterChange = (value: 'active' | 'inactive' | 'draft' | 'all') => {
     setStatusFilter(value)
     setPage(0) // Reset to first page when filtering
   }
@@ -270,14 +270,13 @@ export default function Page() {
       <CustomTextField
         select
         value={statusFilter}
-        onChange={e => handleStatusFilterChange(e.target.value as 'active' | 'inactive' | 'pending' | 'all')}
+        onChange={e => handleStatusFilterChange(e.target.value as 'active' | 'inactive' | 'draft' | 'all')}
         sx={{ minWidth: 160 }}
       >
         <MenuItem value='all'>{t('tat_ca_trang_thai')}</MenuItem>
         <MenuItem value='active'>{t('hoat_dong')}</MenuItem>
-        <MenuItem value='pending'>{t('chua_duyet')}</MenuItem>
-        <MenuItem value='inactive'>Tạm dừng</MenuItem>
-        <MenuItem value='draft'>Lưu nháp</MenuItem>
+        <MenuItem value='inactive'>{t('tam_dung')}</MenuItem>
+        <MenuItem value='draft'>{t('luu_nhap')}</MenuItem>
       </CustomTextField>
     </Box>
   )

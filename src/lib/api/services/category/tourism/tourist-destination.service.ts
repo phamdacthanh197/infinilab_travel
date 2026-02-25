@@ -20,7 +20,7 @@ export interface TouristDestinationDto {
   price?: string
   amenities?: string[]
   contactPhone?: string
-  status: 'active' | 'inactive' | 'pending' | 'draft'
+  status: 'active' | 'inactive' | 'draft'
   createdAt?: string
   updatedAt?: string
 }
@@ -54,12 +54,12 @@ export interface TouristDestinationUpdateRequestDto {
   price?: string
   amenities?: string[]
   contactPhone?: string
-  status?: 'active' | 'inactive' | 'pending' | 'draft'
+  status?: 'active' | 'inactive' | 'draft'
   rawFiles?: File[]
 }
 
 export interface TouristDestinationListQueryParams extends PaginationRequest {
-  status?: 'active' | 'inactive' | 'pending' | 'draft'
+  status?: 'active' | 'inactive' | 'draft'
   search?: string
 }
 
