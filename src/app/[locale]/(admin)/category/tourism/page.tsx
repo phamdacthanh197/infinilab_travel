@@ -214,7 +214,7 @@ export default function Page() {
               <Switch
                 checked={isActive}
                 onChange={() => handleToggleItemStatus(row)}
-                disabled={actionLoading.activating || actionLoading.suspending}
+                disabled={actionLoading.activating || actionLoading.suspending || row.status === 'draft'}
               />
             </Tooltip>
             <Tooltip placement='top' title={t('sua')}>
@@ -277,6 +277,7 @@ export default function Page() {
         <MenuItem value='active'>{t('hoat_dong')}</MenuItem>
         <MenuItem value='pending'>{t('chua_duyet')}</MenuItem>
         <MenuItem value='inactive'>Tạm dừng</MenuItem>
+        <MenuItem value='draft'>Lưu nháp</MenuItem>
       </CustomTextField>
     </Box>
   )

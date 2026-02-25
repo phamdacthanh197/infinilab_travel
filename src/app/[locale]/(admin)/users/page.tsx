@@ -33,7 +33,6 @@ import CustomTextField from '@core/components/mui/TextField'
 import AppReactDatepicker from '@/components/share/AppReactDatepicker'
 import { useActions } from './action'
 
-import CustomIconButton from '@/@core/components/mui/IconButton'
 import ChipStatus from '@/components/share/ChipStatus'
 import { StatsSummary } from '@/components/share/StatsSummary'
 import { usePagination } from '@/hooks/common/pagination'
@@ -360,7 +359,6 @@ export default function Page() {
         }}
         showMonthYearPicker
         dateFormat='MM/yyyy'
-        // Sử dụng key có sẵn trong file JSON của bạn để tránh lỗi Type
         placeholderText={t('filter_from_date')}
         customInput={
           <CustomTextField

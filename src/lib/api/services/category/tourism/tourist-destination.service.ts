@@ -1,6 +1,7 @@
 import { BaseApiService } from '../../base.service'
 import type { ResponseDto, ResponsePagingDto, PaginationRequest } from '../../../types/common'
 import { touristDestinationMockService } from '@/lib/mock/tourist-destination.mock'
+import { mediaUploadService } from '@/lib/api/services/media-upload.service'
 
 /**
  * Tourist Destination types
@@ -12,9 +13,13 @@ export interface TouristDestinationDto {
   province?: string
   ward?: string
   description?: string
-  fairyTale?: string
   images?: string[]
-  status: 'active' | 'inactive' | 'pending'
+  googleMapLink?: string
+  operatingTime?: string
+  price?: string
+  amenities?: string[]
+  contactPhone?: string
+  status: 'active' | 'inactive' | 'pending' | 'draft'
   createdAt?: string
   updatedAt?: string
 }
@@ -25,8 +30,13 @@ export interface TouristDestinationCreateRequestDto {
   province?: string
   ward?: string
   description?: string
-  fairyTale?: string
   images?: string[]
+  googleMapLink?: string
+  operatingTime?: string
+  price?: string
+  amenities?: string[]
+  contactPhone?: string
+  rawFiles?: File[] // <-- Thêm trường này để nhận File từ Component
 }
 
 export interface TouristDestinationUpdateRequestDto {
@@ -35,13 +45,12 @@ export interface TouristDestinationUpdateRequestDto {
   province?: string
   ward?: string
   description?: string
-  fairyTale?: string
   images?: string[]
-  status?: 'active' | 'inactive' | 'pending'
+  status?: 'active' | 'inactive' | 'pending' | 'draft'
 }
 
 export interface TouristDestinationListQueryParams extends PaginationRequest {
-  status?: 'active' | 'inactive' | 'pending'
+  status?: 'active' | 'inactive' | 'pending' | 'draft'
   search?: string
 }
 
@@ -55,13 +64,10 @@ export class TouristDestinationService extends BaseApiService {
     super('/categories/tourism')
   }
 
-  
   /**
    * Get all tourist destinations with pagination
    */
-  list = async (
-    params?: TouristDestinationListQueryParams
-  ): Promise<ResponsePagingDto<TouristDestinationDto>> => {
+  list = async (params?: TouristDestinationListQueryParams): Promise<ResponsePagingDto<TouristDestinationDto>> => {
     // Use mock service for now
     return touristDestinationMockService.list(params)
   }
@@ -69,9 +75,7 @@ export class TouristDestinationService extends BaseApiService {
   /**
    * Get a single tourist destination by ID
    */
-  getById = async (
-    id: string
-  ): Promise<ResponseDto<TouristDestinationDto>> => {
+  getById = async (id: string): Promise<ResponseDto<TouristDestinationDto>> => {
     // Use mock service for now
     return touristDestinationMockService.getById(id)
   }
@@ -79,11 +83,43 @@ export class TouristDestinationService extends BaseApiService {
   /**
    * Create a new tourist destination
    */
-  create = async (
-    data: TouristDestinationCreateRequestDto
-  ): Promise<ResponseDto<{ id: string }>> => {
-    // Use mock service for now
-    return touristDestinationMockService.create(data)
+  create = async (data: TouristDestinationCreateRequestDto): Promise<ResponseDto<{ id: string }>> => {
+    const uploadedUrls: string[] = []
+
+    const { rawFiles, ...payloadToSend } = data
+
+    if (rawFiles && rawFiles.length > 0) {
+      for (const file of rawFiles) {
+        const res = await mediaUploadService.uploadFile(file, () => {})
+
+        uploadedUrls.push(res.url)
+      }
+    }
+
+    payloadToSend.images = [...(data.images || []), ...uploadedUrls]
+
+    return touristDestinationMockService.create(payloadToSend)
+  }
+
+  /**
+   * Create a new tourist destination as draft
+   */
+  createDraft = async (data: TouristDestinationCreateRequestDto): Promise<ResponseDto<{ id: string }>> => {
+    const uploadedUrls: string[] = []
+
+    const { rawFiles, ...payloadToSend } = data
+
+    if (rawFiles && rawFiles.length > 0) {
+      for (const file of rawFiles) {
+        const res = await mediaUploadService.uploadFile(file, () => {})
+
+        uploadedUrls.push(res.url)
+      }
+    }
+
+    payloadToSend.images = [...(data.images || []), ...uploadedUrls]
+
+    return touristDestinationMockService.createDraft(payloadToSend)
   }
 
   /**
@@ -91,18 +127,29 @@ export class TouristDestinationService extends BaseApiService {
    */
   update = async (
     id: string,
-    data: TouristDestinationUpdateRequestDto
+    data: TouristDestinationUpdateRequestDto & { rawFiles?: File[] } // Tương tự cho Update nếu cần
   ): Promise<ResponseDto<{ id: string }>> => {
-    // Use mock service for now
-    return touristDestinationMockService.update(id, data)
+    const uploadedUrls: string[] = []
+
+    const { rawFiles, ...payloadToSend } = data
+
+    if (rawFiles && rawFiles.length > 0) {
+      for (const file of rawFiles) {
+        const res = await mediaUploadService.uploadFile(file, () => {})
+
+        uploadedUrls.push(res.url)
+      }
+    }
+
+    payloadToSend.images = [...(data.images || []), ...uploadedUrls]
+
+    return touristDestinationMockService.update(id, payloadToSend)
   }
 
   /**
    * Delete a tourist destination
    */
-  deleteById = async (
-    id: string
-  ): Promise<ResponseDto<{ id: string }>> => {
+  deleteById = async (id: string): Promise<ResponseDto<{ id: string }>> => {
     // Use mock service for now
     return touristDestinationMockService.deleteById(id)
   }
@@ -110,9 +157,7 @@ export class TouristDestinationService extends BaseApiService {
   /**
    * Activate a tourist destination
    */
-  activate = async (
-    id: string
-  ): Promise<ResponseDto<{ id: string }>> => {
+  activate = async (id: string): Promise<ResponseDto<{ id: string }>> => {
     // Use mock service for now
     return touristDestinationMockService.activate(id)
   }
@@ -120,9 +165,7 @@ export class TouristDestinationService extends BaseApiService {
   /**
    * Suspend a tourist destination
    */
-  suspend = async (
-    id: string
-  ): Promise<ResponseDto<{ id: string }>> => {
+  suspend = async (id: string): Promise<ResponseDto<{ id: string }>> => {
     // Use mock service for now
     return touristDestinationMockService.suspend(id)
   }
