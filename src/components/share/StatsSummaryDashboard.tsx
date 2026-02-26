@@ -65,7 +65,7 @@ export const StatsSummaryDashboard: React.FC<StatsSummaryProps> = ({ stats, onSt
                 : {}
             }}
           >
-            <Box display='flex' alignItems='center' gap={2}>
+            <Box display='flex' alignItems='center' gap={2} sx={{ mb: 2 }}>
               <Box
                 sx={{
                   backgroundColor: stat.iconBg,
@@ -86,7 +86,9 @@ export const StatsSummaryDashboard: React.FC<StatsSummaryProps> = ({ stats, onSt
                 </Typography>
               </Box>
             </Box>
-            <Typography variant='h2'>{stat.value}</Typography>
+            <Typography variant='h2' sx={{ mb: 3 }}>
+              {stat.value.toLocaleString('vi-VN')}
+            </Typography>
             {stat.trend && (
               <Box display='flex' alignItems='center' gap={2}>
                 <Box
