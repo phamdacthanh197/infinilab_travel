@@ -319,7 +319,7 @@ export default function Page() {
       >
         <MenuItem onClick={handleMenuClose} sx={{ gap: 2 }}>
           <i className='tabler-file-import' style={{ fontSize: '1.25rem', color: '#7367F0' }} />
-          <Typography color='primary.main'>Nhập bảng excel</Typography>
+          <Typography color='primary.main'>{t('nhap_bang_excel')}</Typography>
         </MenuItem>
         <MenuItem component={NextLink} href={ROUTES.CATEGORY.TOURISM.CREATE} onClick={handleMenuClose} sx={{ gap: 2 }}>
           <i className='tabler-file-plus' style={{ fontSize: '1.25rem' }} />

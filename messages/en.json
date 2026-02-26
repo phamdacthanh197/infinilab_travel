@@ -16,7 +16,9 @@
     "loi_upload": "Upload error",
     "drag_and_drop_files_here_or_click_to_upload": "Drag and drop files here or click to upload.",
     "image_3_2_ratio_supported_formats_jpg_png_svg_maximum_size_5mb": "Image: 3:2 ratio, Supported formats: JPG, PNG, SVG, Maximum size: 5MB",
-    "video_3_2_ratio_supported_formats_mp4_maximum_size_25mb": "Video: 3:2 ratio, Supported formats: MP4, Maximum size: 25MB"
+    "video_3_2_ratio_supported_formats_mp4_maximum_size_25mb": "Video: 3:2 ratio, Supported formats: MP4, Maximum size: 25MB",
+    "upload_media": "Upload media and image",
+    "done": "Done"
   },
   "auth": {
     "email": "Email",
@@ -132,7 +134,8 @@
     "vui_long_tai_len_phuong_tien": "Please upload media",
     "thoi_gian_bat_dau_phai_nho_hon_ket_thuc": "Start time must be before end time",
     "chon_chu_de": "Select topic",
-    "da_luu_nháp_thong_tin": "Information saved as draft"
+    "da_luu_nháp_thong_tin": "Information saved as draft",
+    "nhap_bang_excel": "Import by Excel"
   },
   "accommodations": {
     "stt": "STT",

@@ -16,7 +16,9 @@
     "loi_upload": "Lỗi upload",
     "drag_and_drop_files_here_or_click_to_upload": "Kéo thả tệp vào đây hoặc nhấp để tải lên.",
     "image_3_2_ratio_supported_formats_jpg_png_svg_maximum_size_5mb": "Ảnh: Tỉ lệ hình 3:2, Định dạng hỗ trợ JPG, PNG, SVG, Kích thước tối đa 5MB",
-    "video_3_2_ratio_supported_formats_mp4_maximum_size_25mb": "Video: Tỉ lệ hình 3:2, Định dạng hỗ trợ MP4, Kích thước tối đa 25MB"
+    "video_3_2_ratio_supported_formats_mp4_maximum_size_25mb": "Video: Tỉ lệ hình 3:2, Định dạng hỗ trợ MP4, Kích thước tối đa 25MB",
+    "upload_media": "Tải lên ảnh và video",
+    "done": "Hoàn thành"
   },
   "auth": {
     "email": "Email",
@@ -134,7 +136,8 @@
     "vui_long_tai_len_phuong_tien": "Vui lòng tải lên phương tiện",
     "thoi_gian_bat_dau_phai_nho_hon_ket_thuc": "Thời gian bắt đầu phải nhỏ hơn thời gian kết thúc",
     "chon_chu_de": "Chọn chủ đề",
-    "da_luu_nháp_thong_tin": "Đã lưu nháp thông tin"
+    "da_luu_nháp_thong_tin": "Đã lưu nháp thông tin",
+    "nhap_bang_excel": "Nhập bằng excel"
   },
   "accommodations": {
     "stt": "STT",
