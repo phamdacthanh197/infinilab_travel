@@ -41,7 +41,7 @@ const ImportExcelDialog = ({ open, onClose, payload }: DialogProps<ImportExcelPr
           {t('nhap_ho_so_nguoi_dung')}
         </Typography>
         <Typography variant='body1' color='text.secondary'>
-          {t('mo_ta_nhap_excel')}. Nếu chưa có mẫu, hãy tải{' '}
+          {t('mo_ta_nhap_excel')}. {t('tai_mau_tai_day')}{' '}
           <Link href='#' sx={{ color: 'primary.main', fontWeight: 600 }}>
             {t('o_day')}
           </Link>
@@ -80,7 +80,7 @@ const ImportExcelDialog = ({ open, onClose, payload }: DialogProps<ImportExcelPr
             {t('tai_len_tu_may_tinh')}
           </Button>
           <Typography variant='caption' color='text.disabled'>
-            {t('dinh_dang_ho_so_excel')}
+            {t('dinh_dang_ho_so_excel', { formats: 'XLS, XLSX' })}
           </Typography>
         </Box>
       </DialogContent>
