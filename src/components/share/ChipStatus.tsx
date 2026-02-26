@@ -1,7 +1,7 @@
 import CustomChip from '@core/components/mui/Chip'
 
 interface ChipStatusProps {
-  status: 'active' | 'inactive' | 'blocked' | 'draft' | 'published'
+  status: 'active' | 'inactive' | 'blocked' | 'draft' | 'published' | 'pending'
 }
 
 export default function ChipStatus({ status }: ChipStatusProps) {
@@ -14,6 +14,9 @@ export default function ChipStatus({ status }: ChipStatusProps) {
   if (isDraft) {
     label = 'Lưu nháp'
     color = 'info'
+  } else if (status === 'pending') {
+    label = 'Chờ duyệt'
+    color = 'warning'
   } else if (!isActive) {
     label = status === 'blocked' ? 'Đã khóa' : 'Tạm dừng'
     color = 'error'

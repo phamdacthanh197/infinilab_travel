@@ -30,7 +30,7 @@ export const initialMockData: TouristDestinationDto[] = [
     ward: 'Đông Minh',
     description: 'Địa điểm du lịch biển nổi tiếng của tỉnh Thái Bình, nơi có rừng phi lao và cồn Vành.',
     images: [],
-    status: 'pending',
+    status: 'draft',
     createdAt: '2025-10-25T00:00:00Z',
     updatedAt: '2025-10-25T00:00:00Z'
   },
@@ -90,7 +90,7 @@ export const initialMockData: TouristDestinationDto[] = [
     ward: 'Trường Yên',
     description: 'Di sản thế giới kép đầu tiên của Việt Nam, nổi tiếng với hệ thống hang động và cảnh quan núi đá vôi.',
     images: [],
-    status: 'pending',
+    status: 'draft',
     createdAt: '2025-10-30T00:00:00Z',
     updatedAt: '2025-10-30T00:00:00Z'
   },
@@ -257,7 +257,7 @@ export const touristDestinationMockService = {
       topic: data.topic,
       description: data.description,
       images: data.images ?? [],
-      status: 'pending',
+      status: 'draft',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString()
     }
