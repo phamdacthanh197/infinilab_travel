@@ -12,6 +12,10 @@ export interface AdminAccountDto {
   password?: string
   createdAt: string
   updatedAt: string
+  avatar?: string
+  gender?: 'male' | 'female'
+  birthday?: string
+  address?: string
 }
 
 export interface AdminAccountCreateRequestDto {
@@ -20,11 +24,17 @@ export interface AdminAccountCreateRequestDto {
   phoneNumber: string
   password?: string
   role?: 'admin' | 'user'
+  avatar?: string
+  gender?: 'male' | 'female'
+  birthday?: string
+  address?: string
 }
 
 export interface AdminAccountListQueryParams extends PaginationRequest {
   status?: 'active' | 'inactive'
   search?: string
+  fromDate?: string
+  toDate?: string
 }
 
 export class AdminAccountService extends BaseApiService {

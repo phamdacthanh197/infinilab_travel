@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo, useState, useEffect } from 'react'
 
 import {
   Box,
@@ -13,10 +13,20 @@ import {
   TableCell,
   TableRow,
   Tooltip,
-  Typography
+  Typography,
+  ButtonGroup,
+  Menu
 } from '@mui/material'
 
 import { useTranslations } from 'next-intl'
+import { useDialogs } from '@toolpad/core/useDialogs'
+
+import { Link as NextLink } from '@/i18n/navigation'
+import { ROUTES } from '@/constants/routes'
+
+import AdminAccountForm from './_form'
+
+// ... rest of imports
 
 import ContentHeader from '@/components/share/ContentHeader'
 import ContentPagination from '@/components/share/ContentPagination'
@@ -24,32 +34,90 @@ import type { Column } from '@/components/share/ContentTable'
 import ContentTable from '@/components/share/ContentTable'
 import CustomTextField from '@core/components/mui/TextField'
 import CustomChip from '@core/components/mui/Chip'
+import AppReactDatepicker from '@/components/share/AppReactDatepicker'
 import { useActions } from './action'
 
-import CustomIconButton from '@/@core/components/mui/IconButton'
 import ChipStatus from '@/components/share/ChipStatus'
 import { StatsSummary } from '@/components/share/StatsSummary'
 import { usePagination } from '@/hooks/common/pagination'
+import { useReportDateRange } from '@/hooks/reports/useDestinationReport'
 import { useAdminAccounts } from '@/hooks/admin-account/admin-account'
-import type { AdminAccountDto, AdminAccountListQueryParams } from '@/lib/api/services/admin-account/admin-account.service'
-import { Link as NextLink } from '@/i18n/navigation'
-import { ROUTES } from '@/constants/routes'
+import type {
+  AdminAccountDto,
+  AdminAccountListQueryParams
+} from '@/lib/api/services/admin-account/admin-account.service'
 
 type Row = AdminAccountDto
 
 export default function Page() {
   const { handleDelete, handleActivate, handleSuspend, loading: actionLoading } = useActions()
+  const dialogs = useDialogs()
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
+  const openMenu = Boolean(anchorEl)
+  const [mounted, setMounted] = useState(false)
 
-  const { page, rowsPerPage, searchTerm, debouncedSearchTerm, setPage, setRowsPerPage, setSearchTerm } =
-    usePagination()
+  useEffect(() => {
+    setMounted(true)
+  }, [])
+
+  const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl(event.currentTarget)
+  }
+
+  const handleMenuClose = () => {
+    setAnchorEl(null)
+  }
+
+  const handleOpenCreate = () => {
+    handleMenuClose()
+    dialogs.open(AdminAccountForm, {
+      onSubmit: success => {
+        if (success) refetch()
+      }
+    })
+  }
+
+  const handleOpenEdit = (data: Row) => {
+    dialogs.open(AdminAccountForm, {
+      isEdit: true,
+      data,
+      onSubmit: success => {
+        if (success) refetch()
+      }
+    })
+  }
+
+  const { page, rowsPerPage, searchTerm, debouncedSearchTerm, setPage, setRowsPerPage, setSearchTerm } = usePagination()
 
   const [statusFilter, setStatusFilter] = useState<'active' | 'inactive' | 'all'>('all')
+
+  // Initialize date range with current month
+  const defaultDateRange = useReportDateRange('month')
+  const [fromDate, setFromDate] = useState<Date | null>(new Date(defaultDateRange.from))
+  const [toDate, setToDate] = useState<Date | null>(new Date(defaultDateRange.to))
+
+  const [order, setOrder] = useState<{ field: string; direction: 'asc' | 'desc' }>({
+    field: 'createdAt',
+    direction: 'desc'
+  })
+
+  const handleToggleSort = (field: string) => {
+    setOrder(prev => ({
+      field,
+      direction: prev.field === field && prev.direction === 'desc' ? 'asc' : 'desc'
+    }))
+    setPage(0)
+  }
 
   const queryParams: AdminAccountListQueryParams = {
     page: page + 1,
     perPage: rowsPerPage,
     search: debouncedSearchTerm || undefined,
-    status: statusFilter === 'all' ? undefined : statusFilter
+    status: statusFilter === 'all' ? undefined : statusFilter,
+    fromDate: fromDate ? fromDate.toISOString().split('T')[0] : undefined,
+    toDate: toDate ? toDate.toISOString().split('T')[0] : undefined,
+    orderBy: order.field,
+    orderDirection: order.direction
   }
 
   const { data, isFetching: loadingTable, refetch } = useAdminAccounts(queryParams)
@@ -59,7 +127,7 @@ export default function Page() {
   const tableData = data?.data ?? []
 
   const statsData = useMemo(() => {
-    if (typeof window === 'undefined') {
+    if (!mounted || typeof window === 'undefined') {
       return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 }
     }
 
@@ -85,7 +153,7 @@ export default function Page() {
       return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data])
+  }, [data, mounted])
 
   const handleDeleteItem = async (data: Row) => {
     const success = await handleDelete(data.id)
@@ -138,10 +206,33 @@ export default function Page() {
     { width: 300, label: t('email') },
     { width: 150, label: t('so_dien_thoai') },
     { width: 140, align: 'center', label: t('trang_thai') },
+    {
+      width: 180,
+      align: 'center',
+      label: (
+        <Box
+          sx={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: 1,
+            cursor: 'pointer',
+            userSelect: 'none'
+          }}
+          onClick={() => handleToggleSort('createdAt')}
+        >
+          <Typography variant='body2' sx={{ fontWeight: 600, color: '#2F2B3DE5' }}>
+            {t('ngay_dang_ky').toUpperCase()}
+          </Typography>
+          <i
+            className='tabler-arrows-up-down'
+            style={{ fontSize: '1.1rem', color: order.field === 'createdAt' ? '#7367F0' : '#6B7280' }}
+          />
+        </Box>
+      )
+    },
     { width: 140, align: 'right', label: '' }
   ]
-
-
 
   const handleToggleItemStatus = async (data: Row) => {
     const isActive = data.status === 'active'
@@ -165,52 +256,62 @@ export default function Page() {
 
     return (
       <TableRow key={row.id} hover sx={{ height: 50 }}>
-        <TableCell align="center" padding="none">
+        <TableCell align='center' padding='none'>
           {globalIndex}
         </TableCell>
-        <TableCell padding="none">
-          <Typography color="text.primary" variant="body1">
+        <TableCell padding='none'>
+          <Typography color='text.primary' variant='body1'>
             {row.fullName}
           </Typography>
         </TableCell>
-        <TableCell align="center" padding="none">
+        <TableCell align='center' padding='none'>
           <CustomChip
-            round="true"
+            round='true'
             color={row.role === 'admin' ? 'primary' : 'success'}
             label={row.role === 'admin' ? 'Admin' : 'User'}
             sx={{ textTransform: 'capitalize' }}
           />
         </TableCell>
-        <TableCell padding="none">
-          <Typography variant="body2" color="text.secondary">
+        <TableCell padding='none'>
+          <Typography variant='body2' color='text.secondary'>
             {row.email}
           </Typography>
         </TableCell>
-        <TableCell padding="none">
-          <Typography variant="body2" color="text.secondary">
+        <TableCell padding='none'>
+          <Typography variant='body2' color='text.secondary'>
             {row.phoneNumber}
           </Typography>
         </TableCell>
-        <TableCell align="center" padding="none">
+        <TableCell align='center' padding='none'>
           <ChipStatus status={row.status} />
         </TableCell>
-        <TableCell align="right" padding="none">
-          <Box display="flex" gap={1} justifyContent="center">
-            <Tooltip placement="top" title={isActive ? t('khoa') : t('mo_khoa')}>
+        <TableCell align='center' padding='none'>
+          <Typography variant='body2' color='text.secondary'>
+            {new Date(row.createdAt).toLocaleDateString('vi-VN')}
+          </Typography>
+        </TableCell>
+        <TableCell align='right' padding='none'>
+          <Box display='flex' gap={1} justifyContent='flex-end'>
+            <Tooltip placement='top' title={isActive ? t('khoa') : t('mo_khoa')}>
               <Switch
                 checked={isActive}
                 onChange={() => handleToggleItemStatus(row)}
                 disabled={actionLoading.activating || actionLoading.suspending}
               />
             </Tooltip>
-            <Tooltip placement="top" title={t('chinh_sua')}>
-              <IconButton component={NextLink} href={ROUTES.ADMIN_ACCOUNTS.EDIT(row.id)}>
-                <i className="tabler-edit" />
+            <Tooltip placement='top' title={t('xem_chi_tiet')}>
+              <IconButton component={NextLink} href={ROUTES.ADMIN_ACCOUNTS.DETAIL(row.id)}>
+                <i className='tabler-eye' />
               </IconButton>
             </Tooltip>
-            <Tooltip placement="top" title={t('xoa')}>
+            <Tooltip placement='top' title={t('chinh_sua')}>
+              <IconButton onClick={() => handleOpenEdit(row)}>
+                <i className='tabler-edit' />
+              </IconButton>
+            </Tooltip>
+            <Tooltip placement='top' title={t('xoa')}>
               <IconButton onClick={() => handleDeleteItem(row)} loading={actionLoading.deleting}>
-                <i className="tabler-trash" />
+                <i className='tabler-trash' />
               </IconButton>
             </Tooltip>
           </Box>
@@ -230,94 +331,184 @@ export default function Page() {
   }
 
   const headerLeft = (
-    <Box display="flex" gap={2}
+    <Box
+      display='flex'
+      gap={2}
       sx={{
         flexDirection: { xs: 'column', md: 'row' },
-        width: { xs: '100%', md: 'auto' }
-      }}>
+        width: { xs: '100%', md: 'auto' },
+        alignItems: 'center'
+      }}
+    >
       <CustomTextField
         slotProps={{
           input: {
             startAdornment: (
-              <InputAdornment position="start">
-                <i className="tabler-search" />
+              <InputAdornment position='start'>
+                <i className='tabler-search text-gray-400' />
               </InputAdornment>
             )
           }
         }}
         placeholder={t('tim_kiem')}
-        sx={{ minWidth: 240 }}
+        sx={{ minWidth: 240, '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
         value={searchTerm}
         onChange={e => handleSearch(e.target.value)}
       />
+
       <CustomTextField
         select
         value={statusFilter}
         onChange={e => handleStatusFilterChange(e.target.value as 'active' | 'inactive' | 'all')}
-        sx={{ minWidth: 150 }}
+        sx={{ minWidth: 170, '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
+        slotProps={{
+          select: {
+            IconComponent: () => (
+              <i className='tabler-chevron-right mr-2' style={{ fontSize: '1.25rem', color: '#666' }} />
+            )
+          }
+        }}
       >
-        <MenuItem value="all">{t('tat_ca_trang_thai')}</MenuItem>
-        <MenuItem value="active">{t('hoat_dong')}</MenuItem>
-        <MenuItem value="inactive">{t('da_khoa')}</MenuItem>
+        <MenuItem value='all'>{t('tat_ca_trang_thai')}</MenuItem>
+        <MenuItem value='active'>{t('hoat_dong')}</MenuItem>
+        <MenuItem value='inactive'>{t('da_khoa')}</MenuItem>
       </CustomTextField>
+
+      <AppReactDatepicker
+        selected={fromDate}
+        onChange={(date: Date | null) => {
+          setFromDate(date)
+          setPage(0)
+        }}
+        showMonthYearPicker
+        dateFormat='MM/yyyy'
+        placeholderText={t('filter_from_date')}
+        customInput={
+          <CustomTextField
+            sx={{
+              width: { xs: '100%', md: 150 },
+              '& .MuiOutlinedInput-root': { borderRadius: 2 }
+            }}
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position='start'>
+                    <i className='tabler-calendar' />
+                  </InputAdornment>
+                )
+              }
+            }}
+          />
+        }
+      />
+
+      <AppReactDatepicker
+        selected={toDate}
+        onChange={(date: Date | null) => {
+          setToDate(date)
+          setPage(0)
+        }}
+        showMonthYearPicker
+        dateFormat='MM/yyyy'
+        minDate={fromDate ?? undefined}
+        placeholderText={t('filter_to_date')}
+        customInput={
+          <CustomTextField
+            sx={{
+              width: { xs: '100%', md: 150 },
+              '& .MuiOutlinedInput-root': { borderRadius: 2 }
+            }}
+            slotProps={{
+              input: {
+                startAdornment: (
+                  <InputAdornment position='start'>
+                    <i className='tabler-calendar' />
+                  </InputAdornment>
+                )
+              }
+            }}
+          />
+        }
+      />
     </Box>
   )
 
   const headerRight = (
-    <>
-      <CustomIconButton
-        component={NextLink}
-        href={ROUTES.ADMIN_ACCOUNTS.CREATE}
-        variant="contained"
-        className="flex md:hidden"
-        color="primary"
-        sx={{ width: { xs: '100%', md: 'auto' } }}
+    <Box display='flex' alignItems='center'>
+      <ButtonGroup variant='contained' color='primary' sx={{ height: 40, borderRadius: 2 }}>
+        <Button
+          startIcon={<i className='tabler-plus' />}
+          sx={{ px: 4, textTransform: 'none', fontWeight: 500 }}
+          onClick={handleOpenCreate}
+        >
+          {t('tao_ho_so_moi')}
+        </Button>
+        <Button size='small' sx={{ minWidth: 40, p: 0 }} onClick={handleMenuClick}>
+          <i className='tabler-chevron-down' />
+        </Button>
+      </ButtonGroup>
+      <Menu
+        anchorEl={anchorEl}
+        open={openMenu}
+        onClose={handleMenuClose}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'right'
+        }}
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'right'
+        }}
+        sx={{
+          '& .MuiPaper-root': {
+            borderRadius: 2,
+            mt: 1,
+            minWidth: 180,
+            boxShadow: '0px 4px 18px 0px rgba(15, 20, 34, 0.1)'
+          }
+        }}
       >
-        <i className="tabler-plus" />
-      </CustomIconButton>
-      <Button
-        component={NextLink}
-        href={ROUTES.ADMIN_ACCOUNTS.CREATE}
-        variant="contained"
-        startIcon={<i className="tabler-plus" />}
-        color="primary"
-        className="hidden md:flex"
-        sx={{ width: { xs: '100%', md: 175 }, height: 40 }}
-      >
-        {t('them')}
-      </Button>
-    </>
+        <MenuItem onClick={handleMenuClose} sx={{ gap: 2 }}>
+          <i className='tabler-file-import' style={{ fontSize: '1.25rem', color: '#7367F0' }} />
+          <Typography color='primary.main'>{t('nhap_bang_excel')}</Typography>
+        </MenuItem>
+        <MenuItem onClick={handleOpenCreate} sx={{ gap: 2 }}>
+          <i className='tabler-file-plus' style={{ fontSize: '1.25rem' }} />
+          <Typography>{t('tao_ho_so_moi')}</Typography>
+        </MenuItem>
+      </Menu>
+    </Box>
   )
 
   return (
-    <Box display="flex" flexDirection="column" gap={6} flex={1}>
-      <Box display="flex" alignItems="center" gap={1}>
-        <Typography variant="body2" color="text.secondary">
+    <Box display='flex' flexDirection='column' gap={6} flex={1}>
+      <Box display='flex' alignItems='center' gap={1}>
+        <Typography variant='body2' color='text.secondary'>
           {t('quan_ly_danh_muc')}
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant='body2' color='text.secondary'>
           /
         </Typography>
-        <Typography variant="body2" fontWeight={700} color="text.primary">
+        <Typography variant='body2' fontWeight={700} color='text.primary'>
           {t('danh_sach_tai_khoan')}
         </Typography>
       </Box>
       <Box>
-        <Box className="hidden xl:block">
+        <Box className='hidden xl:block'>
           <StatsSummary stats={stats} />
         </Box>
-        <Box className="grid grid-cols-1 md:grid-cols-2 gap-4 xl:hidden">
+        <Box className='grid grid-cols-1 md:grid-cols-2 gap-4 xl:hidden'>
           {stats.map((stat, index) => (
             <StatsSummary key={index} stats={[{ ...stat, showDivider: false }]} />
           ))}
         </Box>
       </Box>
 
-      <Paper className="flex flex-col flex-1 p-0 common-paper" elevation={0}>
+      <Paper className='flex flex-col flex-1 p-0 common-paper' elevation={0}>
         <Box p={6} pb={0}>
           <ContentHeader title={t('danh_sach_tai_khoan')} left={headerLeft} right={headerRight} />
         </Box>
-        <Box flex={1} display="flex" flexDirection="column">
+        <Box flex={1} display='flex' flexDirection='column'>
           <ContentTable
             columns={columns}
             rows={tableData ?? []}
