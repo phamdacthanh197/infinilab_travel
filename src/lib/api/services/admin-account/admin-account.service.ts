@@ -18,6 +18,12 @@ export interface AdminAccountDto {
   address?: string
 }
 
+export interface AdminAccountLoginSessionDto {
+  id: string
+  session: string
+  date: string
+}
+
 export interface AdminAccountCreateRequestDto {
   fullName: string
   email: string
@@ -35,6 +41,10 @@ export interface AdminAccountListQueryParams extends PaginationRequest {
   search?: string
   fromDate?: string
   toDate?: string
+}
+
+export interface AdminAccountLoginSessionQueryParams extends PaginationRequest {
+  search?: string
 }
 
 export class AdminAccountService extends BaseApiService {
@@ -68,6 +78,25 @@ export class AdminAccountService extends BaseApiService {
 
   suspend = async (id: string): Promise<ResponseDto<{ id: string }>> => {
     return adminAccountMockService.suspend(id)
+  }
+
+  getLoginSessions = async (
+    id: string,
+    params?: AdminAccountLoginSessionQueryParams
+  ): Promise<ResponsePagingDto<AdminAccountLoginSessionDto>> => {
+    return adminAccountMockService.getLoginSessions(id, params)
+  }
+
+  terminateSession = async (id: string, sessionId: string): Promise<ResponseDto<{ id: string }>> => {
+    return adminAccountMockService.terminateSession(id, sessionId)
+  }
+
+  assignRole = async (id: string, roleId: string): Promise<ResponseDto<{ id: string }>> => {
+    return adminAccountMockService.assignRole(id, roleId)
+  }
+
+  resetPassword = async (id: string, data: { password?: string }): Promise<ResponseDto<{ id: string }>> => {
+    return adminAccountMockService.resetPassword(id, data)
   }
 }
 

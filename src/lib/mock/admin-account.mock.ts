@@ -1,7 +1,9 @@
 import type {
   AdminAccountDto,
   AdminAccountListQueryParams,
-  AdminAccountCreateRequestDto
+  AdminAccountCreateRequestDto,
+  AdminAccountLoginSessionDto,
+  AdminAccountLoginSessionQueryParams
 } from '../api/services/admin-account/admin-account.service'
 import type { ResponseDto, ResponsePagingDto } from '../api/types/common'
 
@@ -68,6 +70,44 @@ const setStorageData = (data: AdminAccountDto[]): void => {
     sessionStorage.setItem(STORAGE_KEY, JSON.stringify(data))
   } catch (error) {
     console.error('Error writing to sessionStorage:', error)
+  }
+}
+
+const SESSIONS_STORAGE_KEY = 'admin_login_sessions_v1'
+
+const defaultLoginSessions = [
+  { id: '1', session: 'Hà Nội - Chrome trên Windows', date: '01/01/2025' },
+  { id: '2', session: 'Hà Nội - Safari trên iPhone', date: '02/01/2025' },
+  { id: '3', session: 'Hà Nội - Safari trên iPhone', date: '03/01/2025' }
+]
+
+const getSessionsStorageData = (): Record<string, AdminAccountLoginSessionDto[]> => {
+  if (typeof window === 'undefined') return { '1': defaultLoginSessions }
+
+  try {
+    const stored = sessionStorage.getItem(SESSIONS_STORAGE_KEY)
+
+    if (stored) {
+      return JSON.parse(stored)
+    }
+  } catch (error) {
+    console.error('Error reading sessions from sessionStorage:', error)
+  }
+
+  const initialData = { '1': defaultLoginSessions }
+
+  setSessionsStorageData(initialData)
+
+  return initialData
+}
+
+const setSessionsStorageData = (data: Record<string, AdminAccountLoginSessionDto[]>): void => {
+  if (typeof window === 'undefined') return
+
+  try {
+    sessionStorage.setItem(SESSIONS_STORAGE_KEY, JSON.stringify(data))
+  } catch (error) {
+    console.error('Error writing sessions to sessionStorage:', error)
   }
 }
 
@@ -237,6 +277,98 @@ export const adminAccountMockService = {
     return {
       statusCode: 200,
       message: 'Suspended successfully',
+      data: { id }
+    }
+  },
+  getLoginSessions: async (
+    id: string,
+    params?: AdminAccountLoginSessionQueryParams
+  ): Promise<ResponsePagingDto<AdminAccountLoginSessionDto>> => {
+    await new Promise(resolve => setTimeout(resolve, 200))
+
+    const sessionsMap = getSessionsStorageData()
+    let data: AdminAccountLoginSessionDto[] = sessionsMap[id] || defaultLoginSessions
+
+    if (params?.search) {
+      const searchLower = params.search.toLowerCase()
+
+      data = data.filter(item => item.session.toLowerCase().includes(searchLower))
+    }
+
+    const page = params?.page || 1
+    const perPage = params?.perPage || 10
+    const startIndex = (page - 1) * perPage
+    const endIndex = startIndex + perPage
+    const paginatedData = data.slice(startIndex, endIndex)
+
+    return {
+      statusCode: 200,
+      message: 'Success',
+      data: paginatedData,
+      _metadata: {
+        pagination: {
+          page,
+          perPage,
+          total: data.length,
+          totalPage: Math.ceil(data.length / perPage)
+        }
+      }
+    }
+  },
+
+  terminateSession: async (id: string, sessionId: string): Promise<ResponseDto<{ id: string }>> => {
+    await new Promise(resolve => setTimeout(resolve, 300))
+
+    const sessionsMap = getSessionsStorageData()
+    const userSessions = sessionsMap[id] || defaultLoginSessions
+
+    sessionsMap[id] = userSessions.filter(session => session.id !== sessionId)
+    setSessionsStorageData(sessionsMap)
+
+    return {
+      statusCode: 200,
+      message: 'Session terminated successfully',
+      data: { id: sessionId }
+    }
+  },
+
+  assignRole: async (id: string, roleId: string): Promise<ResponseDto<{ id: string }>> => {
+    await new Promise(resolve => setTimeout(resolve, 300))
+
+    const storageData = getStorageData()
+    const index = storageData.findIndex(item => item.id === id)
+
+    if (index === -1) {
+      throw new Error('Admin account not found')
+    }
+
+    storageData[index].role = roleId as any
+    storageData[index].updatedAt = new Date().toISOString()
+    setStorageData(storageData)
+
+    return {
+      statusCode: 200,
+      message: 'Role assigned successfully',
+      data: { id }
+    }
+  },
+
+  resetPassword: async (id: string, _data: { password?: string }): Promise<ResponseDto<{ id: string }>> => {
+    await new Promise(resolve => setTimeout(resolve, 300))
+
+    const storageData = getStorageData()
+    const index = storageData.findIndex(item => item.id === id)
+
+    if (index === -1) {
+      throw new Error('Admin account not found')
+    }
+
+    storageData[index].updatedAt = new Date().toISOString()
+    setStorageData(storageData)
+
+    return {
+      statusCode: 200,
+      message: 'Password reset successfully',
       data: { id }
     }
   }

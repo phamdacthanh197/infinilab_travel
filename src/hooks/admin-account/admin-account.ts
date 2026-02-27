@@ -78,3 +78,48 @@ export const useSuspendAdminAccount = () => {
     }
   })
 }
+
+export const useAdminAccountLoginSessions = (id: string, params?: any) => {
+  return useQuery({
+    queryKey: [QUERY_KEY, 'sessions', id, params],
+    queryFn: () => adminAccountService.getLoginSessions(id, params),
+    enabled: !!id
+  })
+}
+
+export const useTerminateAdminAccountSession = () => {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({ id, sessionId }: { id: string; sessionId: string }) =>
+      adminAccountService.terminateSession(id, sessionId),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEY, 'sessions', id] })
+    }
+  })
+}
+
+export const useAssignAdminAccountRole = () => {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({ id, roleId }: { id: string; roleId: string }) => adminAccountService.assignRole(id, roleId),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEY] })
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEY, id] })
+    }
+  })
+}
+
+export const useResetAdminAccountPassword = () => {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({ id, data: _data }: { id: string; data: { password?: string } }) =>
+      adminAccountService.resetPassword(id, _data),
+    onSuccess: (_, { id }) => {
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEY] })
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEY, id] })
+    }
+  })
+}

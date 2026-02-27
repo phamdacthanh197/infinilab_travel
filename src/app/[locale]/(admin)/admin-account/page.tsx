@@ -200,7 +200,7 @@ export default function Page() {
   }, [statsData, t])
 
   const columns: Column[] = [
-    { width: 60, align: 'center', label: t('stt') },
+    { width: 50, align: 'center', label: t('stt') },
     { width: 250, label: t('ho_ten') },
     { width: 140, align: 'center', label: t('vai_tro') },
     { width: 300, label: t('email') },
@@ -304,11 +304,11 @@ export default function Page() {
                 <i className='tabler-eye' />
               </IconButton>
             </Tooltip>
-            <Tooltip placement='top' title={t('chinh_sua')}>
+            {/* <Tooltip placement='top' title={t('chinh_sua')}>
               <IconButton onClick={() => handleOpenEdit(row)}>
                 <i className='tabler-edit' />
               </IconButton>
-            </Tooltip>
+            </Tooltip> */}
             <Tooltip placement='top' title={t('xoa')}>
               <IconButton onClick={() => handleDeleteItem(row)} loading={actionLoading.deleting}>
                 <i className='tabler-trash' />
