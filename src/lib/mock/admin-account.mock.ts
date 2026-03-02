@@ -371,5 +371,28 @@ export const adminAccountMockService = {
       message: 'Password reset successfully',
       data: { id }
     }
+  },
+
+  bulkCreate: async (dataList: AdminAccountCreateRequestDto[]): Promise<ResponseDto<{ count: number }>> => {
+    await new Promise(resolve => setTimeout(resolve, 500))
+
+    const storageData = getStorageData()
+
+    const newItems: AdminAccountDto[] = dataList.map(data => ({
+      id: Math.random().toString(36).substr(2, 9),
+      ...data,
+      status: 'active' as const,
+      role: (data.role || 'user') as 'admin' | 'user',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    }))
+
+    setStorageData([...newItems, ...storageData])
+
+    return {
+      statusCode: 201,
+      message: 'Bulk created successfully',
+      data: { count: newItems.length }
+    }
   }
 }

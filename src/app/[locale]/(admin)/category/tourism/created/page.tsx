@@ -401,14 +401,7 @@ export default function Page() {
                         dateFormat='h:mm aa'
                         disabled={!operatingTimeEnabled}
                         placeholderText='Ví dụ: 08:00 AM'
-                        customInput={
-                          <CustomTextField
-                            {...field}
-                            fullWidth
-                            error={!!errors.operatingTimeStart}
-                            helperText={errors.operatingTimeStart?.message}
-                          />
-                        }
+                        customInput={<CustomTextField {...field} fullWidth />}
                       />
                     )}
                   />
@@ -429,14 +422,7 @@ export default function Page() {
                         dateFormat='h:mm aa'
                         disabled={!operatingTimeEnabled}
                         placeholderText='Ví dụ: 05:00 PM'
-                        customInput={
-                          <CustomTextField
-                            {...field}
-                            fullWidth
-                            error={!!errors.operatingTimeEnd}
-                            helperText={errors.operatingTimeEnd?.message}
-                          />
-                        }
+                        customInput={<CustomTextField {...field} fullWidth />}
                       />
                     )}
                   />

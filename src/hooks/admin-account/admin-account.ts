@@ -123,3 +123,14 @@ export const useResetAdminAccountPassword = () => {
     }
   })
 }
+
+export const useBulkCreateAdminAccount = () => {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (dataList: AdminAccountCreateRequestDto[]) => adminAccountService.bulkCreate(dataList),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEY] })
+    }
+  })
+}

@@ -83,3 +83,12 @@ export const useSuspendTouristDestination = () => {
     }
   })
 }
+
+export const useBulkCreateTouristDestination = () => {
+  return useMutation({
+    mutationFn: (dataList: TouristDestinationCreateRequestDto[]) => touristDestinationService.bulkCreate(dataList),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['tourist-destinations'] })
+    }
+  })
+}

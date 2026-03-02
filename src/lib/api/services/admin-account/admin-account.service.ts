@@ -98,6 +98,10 @@ export class AdminAccountService extends BaseApiService {
   resetPassword = async (id: string, data: { password?: string }): Promise<ResponseDto<{ id: string }>> => {
     return adminAccountMockService.resetPassword(id, data)
   }
+
+  bulkCreate = async (dataList: AdminAccountCreateRequestDto[]): Promise<ResponseDto<{ count: number }>> => {
+    return adminAccountMockService.bulkCreate(dataList)
+  }
 }
 
 export const adminAccountService = new AdminAccountService()
