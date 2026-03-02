@@ -27,6 +27,7 @@ const STATUS = {
 
 const FileRow: React.FC<FileRowProps> = ({ item, onRemove, onToggleStar }) => {
   const isVideo = item.file.type.startsWith('video/')
+  const t = useTranslations('common')
 
   return (
     <div
@@ -36,7 +37,7 @@ const FileRow: React.FC<FileRowProps> = ({ item, onRemove, onToggleStar }) => {
         gap: 12,
         padding: '10px 14px',
         borderRadius: 10,
-        border: `1.5px solid ${item.starred ? '#22c55e' : '#e5e7eb'}`,
+        border: `1.5px solid ${item.starred ? '#7367F0' : '#e5e7eb'}`,
         background: '#fff',
         transition: 'border-color 0.2s',
         position: 'relative',
@@ -48,8 +49,8 @@ const FileRow: React.FC<FileRowProps> = ({ item, onRemove, onToggleStar }) => {
         type='button'
         onClick={() => onToggleStar(item.id)}
         style={{
-          background: item.starred ? '#22c55e' : 'transparent',
-          border: `1.5px solid ${item.starred ? '#22c55e' : '#d1d5db'}`,
+          background: item.starred ? '#7367F0' : 'transparent',
+          border: `1.5px solid ${item.starred ? '#7367F0' : '#d1d5db'}`,
           borderRadius: 8,
           width: 32,
           height: 32,
@@ -102,7 +103,7 @@ const FileRow: React.FC<FileRowProps> = ({ item, onRemove, onToggleStar }) => {
         </div>
         <div style={{ fontSize: 12, color: '#6b7280', marginTop: 2, display: 'flex', gap: 8, alignItems: 'center' }}>
           <span>{mediaUploadService.formatSize(item.file.size)}</span>
-          {item.status === STATUS.DONE && <span style={{ color: '#22c55e' }}>✓ Hoàn thành</span>}
+          {item.status === STATUS.DONE && <span style={{ color: '#7367F0' }}>✓ {t('done')}</span>}
           {item.status === STATUS.ERROR && <span style={{ color: '#ef4444' }}>✗ {item.error}</span>}
         </div>
       </div>
@@ -237,7 +238,7 @@ const MediaUpload: React.FC<MultiMediaUploaderProps> = ({
         <h3 style={{ margin: '0 0 16px', fontSize: 16, fontWeight: 600, color: '#111827' }}>{label}</h3>
 
         <div style={{ marginBottom: 16 }}>
-          <p style={{ margin: '0 0 10px', fontSize: 14, fontWeight: 500, color: '#374151' }}>Tải lên ảnh và video</p>
+          <p style={{ margin: '0 0 10px', fontSize: 14, fontWeight: 500, color: '#374151' }}>{t('upload_media')}</p>
 
           <div
             onDragOver={e => {
@@ -248,7 +249,7 @@ const MediaUpload: React.FC<MultiMediaUploaderProps> = ({
             onDrop={handleDrop}
             onClick={() => inputRef.current?.click()}
             style={{
-              border: `2px dashed ${dragging ? '#22c55e' : '#d1d5db'}`,
+              border: `2px dashed ${dragging ? '#7367F0' : '#d1d5db'}`,
               borderRadius: 12,
               padding: '36px 24px',
               textAlign: 'center',

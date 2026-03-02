@@ -52,7 +52,8 @@ export const ROUTES = {
   ADMIN_ACCOUNTS: {
     LIST: '/admin-account',
     CREATE: '/admin-account/created',
-    EDIT: id => `/admin-account/${id}/edit`
+    EDIT: id => `/admin-account/${id}/edit`,
+    DETAIL: id => `/admin-account/${id}`
   },
   FEEDBACKS: '/feedbacks',
   FAQ: {
