@@ -13,9 +13,23 @@ import {
   Typography,
   TableCell,
   TableRow,
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  IconButton,
+  FormControl,
+  InputLabel,
+  Select,
+  MenuItem,
   InputAdornment,
-  MenuItem
+  TextField,
+  Alert
 } from '@mui/material'
+
+import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
+import * as z from 'zod'
 
 import { useTranslations } from 'next-intl'
 
@@ -24,13 +38,20 @@ import { ROUTES } from '@/constants/routes'
 
 import CustomAvatar from '@core/components/mui/Avatar'
 import CustomChip from '@core/components/mui/Chip'
-import CustomTextField from '@core/components/mui/TextField'
 import ContentTable from '@/components/share/ContentTable'
 import type { Column } from '@/components/share/ContentTable'
 import ContentPagination from '@/components/share/ContentPagination'
 
-import { useAdminAccount } from '@/hooks/admin-account/admin-account'
+import { usePagination } from '@/hooks/common/pagination'
+import {
+  useAdminAccount,
+  useAdminAccountLoginSessions,
+  useTerminateAdminAccountSession,
+  useAssignAdminAccountRole,
+  useResetAdminAccountPassword
+} from '@/hooks/admin-account/admin-account'
 import { useActions } from '../action'
+import { useAppActions } from '@/utils/use-app-actions'
 
 export default function AdminAccountDetailPage() {
   const t = useTranslations('admin_account')
@@ -42,8 +63,61 @@ export default function AdminAccountDetailPage() {
 
   const { handleSuspend, handleActivate, loading: actionLoading } = useActions()
 
-  const [searchTerm, setSearchTerm] = useState('')
-  const [serviceType, setServiceType] = useState('all')
+  const { page, rowsPerPage, setPage, setRowsPerPage } = usePagination()
+  const { showNotification } = useAppActions()
+
+  const { data: sessionsRes, isFetching: loadingSessions } = useAdminAccountLoginSessions(id, {
+    page: page + 1,
+    perPage: rowsPerPage
+  })
+
+  const loginSessions = sessionsRes?.data ?? []
+  const totalSessions = sessionsRes?._metadata?.pagination?.total ?? 0
+
+  const [openConfirmTerminal, setOpenConfirmTerminal] = useState(false)
+  const [selectedSessionId, setSelectedSessionId] = useState<string | null>(null)
+
+  const [openAssignRole, setOpenAssignRole] = useState(false)
+  const [selectedRole, setSelectedRole] = useState('')
+  const [openResetPassword, setOpenResetPassword] = useState(false)
+  const [showCopySuccess, setShowCopySuccess] = useState(false)
+
+  const terminateMutation = useTerminateAdminAccountSession()
+  const assignRoleMutation = useAssignAdminAccountRole()
+  const resetPasswordMutation = useResetAdminAccountPassword()
+
+  const passwordSchema = z.object({
+    password: z
+      .string()
+      .min(8, t('yeu_cau_mat_khau_1'))
+      .regex(/[A-Z]/, t('yeu_cau_mat_khau_2'))
+      .regex(/[a-z]/, t('yeu_cau_mat_khau_3'))
+      .regex(/[0-9]/, t('yeu_cau_mat_khau_4'))
+      .regex(/[^A-Za-z0-9]/, t('yeu_cau_mat_khau_5'))
+  })
+
+  type PasswordFormData = z.infer<typeof passwordSchema>
+
+  const {
+    register,
+    handleSubmit,
+    watch,
+    reset: resetForm,
+    formState: { errors }
+  } = useForm<PasswordFormData>({
+    resolver: zodResolver(passwordSchema),
+    defaultValues: { password: '' }
+  })
+
+  const getRoleStyle = (roleName: string) => {
+    const name = roleName?.toLowerCase()
+
+    if (name === 'editor') return { color: '#50BCF7', bg: 'rgba(80, 188, 247, 0.16)' }
+    if (name === 'quản lý' || name === 'manager') return { color: '#FF9F43', bg: 'rgba(255, 159, 67, 0.16)' }
+    if (name === 'admin' || name === 'quản trị viên') return { color: '#8E5DFF', bg: 'rgba(142, 93, 255, 0.16)' }
+
+    return { color: '#808080', bg: 'rgba(128, 128, 128, 0.16)' }
+  }
 
   const onToggleLock = async () => {
     if (!admin) return
@@ -55,19 +129,73 @@ export default function AdminAccountDetailPage() {
     }
   }
 
-  // Mock data for services table as per image
-  const usedServices = [
-    { id: 1, name: 'Đăng ký "Lễ rước cờ"', type: 'active', date: '01/01/2025', typeLabel: 'Hoạt động' },
-    { id: 2, name: 'Thêm "Lễ rước cờ" vào yêu thích', type: 'active', date: '02/01/2025', typeLabel: 'Hoạt động' },
-    { id: 3, name: 'Thêm "Đền Gióng" vào yêu thích', type: 'location', date: '03/01/2025', typeLabel: 'Địa điểm' },
-    { id: 4, name: 'Xem tour360 "Việt phủ Thành Ch...",', type: 'tour360', date: '04/01/2025', typeLabel: 'Tour360' }
-  ]
+  const handleOpenConfirmTerminal = (sessionId: string) => {
+    setSelectedSessionId(sessionId)
+    setOpenConfirmTerminal(true)
+  }
+
+  const handleTerminateSession = async () => {
+    if (admin && selectedSessionId) {
+      terminateMutation.mutate(
+        { id: admin.id, sessionId: selectedSessionId },
+        {
+          onSuccess: () => {
+            showNotification({ message: t('xoa_phien_dang_nhap_thanh_cong'), severity: 'success' })
+            setOpenConfirmTerminal(false)
+            setSelectedSessionId(null)
+          }
+        }
+      )
+    }
+  }
+
+  const onResetPasswordSubmit = (data: PasswordFormData) => {
+    if (admin) {
+      resetPasswordMutation.mutate(
+        { id: admin.id, data: { password: data.password } },
+        {
+          onSuccess: () => {
+            showNotification({ message: t('thanh_cong_cap_mat_khau_moi'), severity: 'success' })
+            setOpenResetPassword(false)
+            resetForm()
+          },
+          onError: () => {
+            showNotification({ message: t('loi_thuc_hien'), severity: 'error' })
+          }
+        }
+      )
+    }
+  }
+
+  const handleCopyPassword = () => {
+    const password = watch('password')
+
+    if (password) {
+      navigator.clipboard.writeText(password)
+      setShowCopySuccess(true)
+      setTimeout(() => setShowCopySuccess(false), 2000)
+    }
+  }
 
   const columns: Column[] = [
-    { width: 60, align: 'center', label: t('stt') || 'STT' },
-    { label: t('dich_vu_su_dung') || 'DỊCH VỤ SỬ DỤNG' },
-    { width: 150, align: 'center', label: t('loai_dich_vu') || 'LOẠI DỊCH VỤ' },
-    { width: 150, align: 'right', label: t('ngay_tao') || 'NGÀY TẠO' }
+    {
+      width: 50,
+      align: 'center',
+      label: <Box sx={{ color: '#2F2B3DE5', fontWeight: 600 }}>{t('stt').toUpperCase()}</Box>
+    },
+    {
+      label: <Box sx={{ pl: 5, color: '#2F2B3DE5', fontWeight: 600 }}>{t('phien_dang_nhap').toUpperCase()}</Box>
+    },
+    {
+      width: 150,
+      align: 'right',
+      label: <Box sx={{ pr: 5, color: '#2F2B3DE5', fontWeight: 600 }}>{t('ngay_tao').toUpperCase()}</Box>
+    },
+    {
+      width: 80,
+      align: 'center',
+      label: ''
+    }
   ]
 
   if (isFetching) {
@@ -126,6 +254,27 @@ export default function AdminAccountDetailPage() {
                   round='true'
                   sx={{ height: 24 }}
                 />
+                {admin.role && (
+                  <>
+                    <Typography variant='body2' color='text.disabled'>
+                      |
+                    </Typography>
+                    <CustomChip
+                      label={t(admin.role)}
+                      size='small'
+                      sx={{
+                        fontWeight: 600,
+                        borderRadius: '6px',
+                        color: getRoleStyle(admin.role).color,
+                        backgroundColor: getRoleStyle(admin.role).bg,
+                        border: 'none',
+                        '& .MuiChip-label': {
+                          px: 2
+                        }
+                      }}
+                    />
+                  </>
+                )}
               </Box>
               <Box display='flex' alignItems='center' gap={2}>
                 <Typography variant='body2' color='text.secondary'>
@@ -138,6 +287,10 @@ export default function AdminAccountDetailPage() {
           <Box display='flex' gap={4}>
             <Button
               variant='tonal'
+              onClick={() => {
+                setSelectedRole(admin.role || 'user')
+                setOpenAssignRole(true)
+              }}
               sx={{
                 color: '#7367F0',
                 backgroundColor: '#7367F01A',
@@ -146,7 +299,7 @@ export default function AdminAccountDetailPage() {
                 px: 6
               }}
             >
-              {t('phan_quyen_tai_khoan') || 'Phân quyền tài khoản'}
+              {t('phan_quyen_tai_khoan')}
             </Button>
             <Button
               variant='tonal'
@@ -160,9 +313,7 @@ export default function AdminAccountDetailPage() {
                 backgroundColor: admin.status === 'active' ? '#FF4C511A' : '#28C76F1A'
               }}
             >
-              {admin.status === 'active'
-                ? t('khoa_tai_khoan') || 'Khóa tài khoản'
-                : t('mo_khoa_tai_khoan') || 'Mở khóa tài khoản'}
+              {admin.status === 'active' ? t('khoa_tai_khoan') : t('mo_khoa_tai_khoan')}
             </Button>
           </Box>
         </CardContent>
@@ -170,7 +321,7 @@ export default function AdminAccountDetailPage() {
 
       <Grid container spacing={6}>
         {/* Left Section - Info cards */}
-        <Grid size={{ xs: 12, md: 4 }}>
+        <Grid size={{ xs: 12, md: 5 }}>
           <Box display='flex' flexDirection='column' gap={6}>
             {/* Basic Info Card */}
             <Card sx={{ borderRadius: 3 }}>
@@ -180,12 +331,12 @@ export default function AdminAccountDetailPage() {
                   color='text.disabled'
                   sx={{ mb: 4, textTransform: 'uppercase', letterSpacing: '1px' }}
                 >
-                  {t('thong_tin_co_ban') || 'Thông tin cơ bản'}
+                  {t('thong_tin_co_ban')}
                 </Typography>
                 <Box display='flex' flexDirection='column' gap={3}>
                   <Box display='flex' justifyContent='space-between'>
                     <Typography fontWeight={600} variant='body2' color='text.primary'>
-                      {t('ho_va_ten') || 'Họ và tên'}:
+                      {t('ho_va_ten')}:
                     </Typography>
                     <Typography variant='body2' color='text.secondary'>
                       {admin.fullName}
@@ -193,15 +344,15 @@ export default function AdminAccountDetailPage() {
                   </Box>
                   <Box display='flex' justifyContent='space-between'>
                     <Typography fontWeight={600} variant='body2' color='text.primary'>
-                      {t('gioi_tinh') || 'Giới tính'}:
+                      {t('gioi_tinh')}:
                     </Typography>
                     <Typography variant='body2' color='text.secondary'>
-                      {admin.gender === 'female' ? t('nu') || 'Nữ' : admin.gender === 'male' ? t('nam') || 'Nam' : '-'}
+                      {admin.gender === 'female' ? t('nu') : admin.gender === 'male' ? t('nam') : '-'}
                     </Typography>
                   </Box>
                   <Box display='flex' justifyContent='space-between'>
                     <Typography fontWeight={600} variant='body2' color='text.primary'>
-                      {t('ngay_sinh') || 'Ngày sinh'}:
+                      {t('ngay_sinh')}:
                     </Typography>
                     <Typography variant='body2' color='text.secondary'>
                       {admin.birthday ? new Date(admin.birthday).toLocaleDateString('vi-VN') : '-'}
@@ -209,7 +360,7 @@ export default function AdminAccountDetailPage() {
                   </Box>
                   <Box display='flex' justifyContent='space-between' gap={4}>
                     <Typography fontWeight={600} variant='body2' color='text.primary' sx={{ whiteSpace: 'nowrap' }}>
-                      {t('dia_chi') || 'Địa chỉ'}:
+                      {t('dia_chi')}:
                     </Typography>
                     <Typography variant='body2' color='text.secondary' sx={{ textAlign: 'right' }}>
                       {admin.address || '-'}
@@ -222,12 +373,12 @@ export default function AdminAccountDetailPage() {
                   color='text.disabled'
                   sx={{ mt: 8, mb: 4, textTransform: 'uppercase', letterSpacing: '1px' }}
                 >
-                  {t('lien_he') || 'Liên hệ'}
+                  {t('lien_he')}
                 </Typography>
                 <Box display='flex' flexDirection='column' gap={3}>
                   <Box display='flex' justifyContent='space-between'>
                     <Typography fontWeight={600} variant='body2' color='text.primary'>
-                      {t('so_dien_thoai') || 'Số điện thoại'}:
+                      {t('so_dien_thoai')}:
                     </Typography>
                     <Typography variant='body2' color='text.secondary'>
                       {admin.phoneNumber}
@@ -235,7 +386,7 @@ export default function AdminAccountDetailPage() {
                   </Box>
                   <Box display='flex' justifyContent='space-between'>
                     <Typography fontWeight={600} variant='body2' color='text.primary'>
-                      {t('email') || 'Email'}:
+                      {t('email')}:
                     </Typography>
                     <Typography variant='body2' color='text.secondary'>
                       {admin.email}
@@ -253,11 +404,11 @@ export default function AdminAccountDetailPage() {
                   color='text.disabled'
                   sx={{ mb: 4, textTransform: 'uppercase', letterSpacing: '1px' }}
                 >
-                  {t('thong_tin_dang_nhap') || 'Thông tin đăng nhập'}
+                  {t('thong_tin_dang_nhap')}
                 </Typography>
                 <Box display='flex' alignItems='center' gap={2} sx={{ mb: 4 }}>
                   <Typography fontWeight={600} variant='body2' color='text.primary'>
-                    {t('ten_dang_nhap') || 'Tên đăng nhập'}:
+                    {t('ten_dang_nhap')}:
                   </Typography>
                   <Typography variant='body2' color='text.secondary'>
                     {admin.email}
@@ -266,6 +417,7 @@ export default function AdminAccountDetailPage() {
                 <Box display='flex' justifyContent='center'>
                   <Button
                     variant='outlined'
+                    onClick={() => setOpenResetPassword(true)}
                     sx={{
                       color: '#7367F0',
                       borderColor: '#7367F0',
@@ -275,7 +427,7 @@ export default function AdminAccountDetailPage() {
                     }}
                     fullWidth
                   >
-                    {t('cap_mat_khau_moi') || 'Cấp mật khẩu mới'}
+                    {t('cap_mat_khau_moi')}
                   </Button>
                 </Box>
               </CardContent>
@@ -283,84 +435,277 @@ export default function AdminAccountDetailPage() {
           </Box>
         </Grid>
 
-        {/* Right Section - Services Table */}
-        <Grid size={{ xs: 12, md: 8 }}>
+        {/* Right Section - Login Sessions Table */}
+        <Grid size={{ xs: 12, md: 7 }}>
           <Card sx={{ borderRadius: 3, height: '100%', display: 'flex', flexDirection: 'column' }}>
             <CardContent sx={{ p: 6, pb: 0 }}>
               <Typography variant='h6' fontWeight={600} sx={{ mb: 6, color: '#4B465C' }}>
-                {t('danh_sach_dich_vu_da_su_dung') || 'Danh sách dịch vụ đã sử dụng'}
+                {t('danh_sach_phien_dang_nhap')}
               </Typography>
-
-              <Box display='flex' gap={4} sx={{ mb: 6 }}>
-                <CustomTextField
-                  placeholder={t('tim_dich_vu') || 'Tìm dịch vụ'}
-                  value={searchTerm}
-                  onChange={e => setSearchTerm(e.target.value)}
-                  sx={{ flex: 1, '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
-                  slotProps={{
-                    input: {
-                      startAdornment: (
-                        <InputAdornment position='start'>
-                          <i className='tabler-search text-gray-400' />
-                        </InputAdornment>
-                      )
-                    }
-                  }}
-                />
-                <CustomTextField
-                  select
-                  value={serviceType}
-                  onChange={e => setServiceType(e.target.value)}
-                  sx={{ minWidth: 200, '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
-                >
-                  <MenuItem value='all'>{t('tat_ca_dich_vu') || 'Tất cả dịch vụ'}</MenuItem>
-                  <MenuItem value='active'>{t('hoat_dong') || 'Hoạt động'}</MenuItem>
-                  <MenuItem value='location'>{t('dia_diem') || 'Địa điểm'}</MenuItem>
-                  <MenuItem value='tour360'>Tour360</MenuItem>
-                </CustomTextField>
-              </Box>
             </CardContent>
 
             <ContentTable
               columns={columns}
-              rows={usedServices}
-              loading={false}
+              rows={loginSessions}
+              loading={loadingSessions}
               renderRow={(row, idx) => (
-                <TableRow key={row.id} hover>
-                  <TableCell align='center'>{idx + 1}</TableCell>
-                  <TableCell>
-                    <Typography variant='body2' color='text.primary' fontWeight={500}>
-                      {row.name}
-                    </Typography>
+                <TableRow
+                  key={row.id}
+                  hover
+                  sx={{
+                    '& .MuiTableCell-root': {
+                      py: 2,
+                      borderBottom: '1px solid',
+                      borderColor: 'divider'
+                    },
+                    '&:last-child .MuiTableCell-root': { borderBottom: 0 }
+                  }}
+                >
+                  <TableCell align='center'>{page * rowsPerPage + idx + 1}</TableCell>
+                  <TableCell padding='none'>
+                    <Box sx={{ pl: 5 }}>
+                      <Typography variant='body2' color='text.primary' fontWeight={500}>
+                        {row.session}
+                      </Typography>
+                    </Box>
                   </TableCell>
-                  <TableCell align='center'>
-                    <CustomChip
-                      label={row.typeLabel}
-                      color={row.type === 'active' ? 'success' : row.type === 'location' ? 'info' : 'primary'}
-                      size='small'
-                      sx={{ height: 24 }}
-                    />
+                  <TableCell align='right' padding='none'>
+                    <Box sx={{ pr: 5 }}>
+                      <Typography variant='body2' color='text.secondary'>
+                        {row.date}
+                      </Typography>
+                    </Box>
                   </TableCell>
-                  <TableCell align='right'>
-                    <Typography variant='body2' color='text.secondary'>
-                      {row.date}
-                    </Typography>
+                  <TableCell align='center' padding='none'>
+                    <IconButton size='small' onClick={() => handleOpenConfirmTerminal(row.id)}>
+                      <i className='tabler-circle-x text-gray-400' />
+                    </IconButton>
                   </TableCell>
                 </TableRow>
               )}
             />
             <Box sx={{ mt: 'auto', p: 4 }}>
               <ContentPagination
-                count={usedServices.length}
-                page={0}
-                rowsPerPage={10}
-                onPageChange={() => {}}
-                onRowsPerPageChange={() => {}}
+                count={totalSessions}
+                page={page}
+                rowsPerPage={rowsPerPage}
+                onPageChange={newPage => setPage(newPage)}
+                onRowsPerPageChange={e => {
+                  setRowsPerPage(parseInt(e.target.value, 10))
+                  setPage(0)
+                }}
               />
             </Box>
           </Card>
         </Grid>
       </Grid>
+
+      {/* Confirm Termination Session Dialog */}
+      <Dialog
+        open={openConfirmTerminal}
+        onClose={() => setOpenConfirmTerminal(false)}
+        maxWidth='xs'
+        fullWidth
+        sx={{ '& .MuiDialog-paper': { borderRadius: 3, p: 4 } }}
+      >
+        <DialogContent sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+          <Box
+            sx={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              width: 80,
+              height: 80,
+              borderRadius: '50%',
+              backgroundColor: '#FFF4F4',
+              color: '#FF4C51',
+              mb: 6
+            }}
+          >
+            <i className='tabler-alert-circle' style={{ fontSize: '3rem' }} />
+          </Box>
+          <Typography variant='body1' sx={{ color: 'text.secondary', mb: 6, px: 2 }}>
+            {t('thong_bao_xoa_phien_dang_nhap', { name: admin?.fullName })}
+          </Typography>
+        </DialogContent>
+        <DialogActions sx={{ justifyContent: 'center', gap: 3, pb: 4 }}>
+          <Button
+            variant='contained'
+            color='error'
+            onClick={handleTerminateSession}
+            disabled={terminateMutation.isPending}
+            sx={{ minWidth: 120, borderRadius: 2 }}
+          >
+            {t('xac_nhan')}
+          </Button>
+          <Button
+            variant='tonal'
+            color='secondary'
+            onClick={() => setOpenConfirmTerminal(false)}
+            sx={{ minWidth: 120, borderRadius: 2, backgroundColor: '#f1f1f2' }}
+          >
+            {t('quay_lai')}
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Assign Role Dialog */}
+      <Dialog
+        open={openAssignRole}
+        onClose={() => setOpenAssignRole(false)}
+        maxWidth='sm'
+        fullWidth
+        sx={{ '& .MuiDialog-paper': { borderRadius: 3, p: 4 } }}
+      >
+        <DialogTitle sx={{ textAlign: 'center', fontWeight: 600, fontSize: '1.25rem', pb: 2 }}>
+          {t('vui_long_chon_vai_tro_de_gan_cho_tai_khoan')}
+        </DialogTitle>
+        <DialogContent sx={{ mt: 4 }}>
+          <FormControl fullWidth>
+            <InputLabel id='role-select-label'>{t('vai_tro')}</InputLabel>
+            <Select
+              labelId='role-select-label'
+              id='role-select'
+              value={selectedRole}
+              label={t('vai_tro')}
+              onChange={e => setSelectedRole(e.target.value)}
+              sx={{ borderRadius: 2 }}
+            >
+              <MenuItem value='user'>{t('user')}</MenuItem>
+              <MenuItem value='editor'>{t('editor')}</MenuItem>
+              <MenuItem value='manager'>{t('manager')}</MenuItem>
+              <MenuItem value='admin'>{t('admin')}</MenuItem>
+            </Select>
+          </FormControl>
+        </DialogContent>
+        <DialogActions sx={{ justifyContent: 'center', gap: 3, pb: 4, mt: 4 }}>
+          <Button
+            id='btn-confirm-assign-role'
+            variant='contained'
+            color='primary'
+            disabled={assignRoleMutation.isPending}
+            onClick={() => {
+              if (admin) {
+                assignRoleMutation.mutate(
+                  { id: admin.id, roleId: selectedRole },
+                  {
+                    onSuccess: () => {
+                      showNotification({ message: t('gan_quyen_thanh_cong'), severity: 'success' })
+                      setOpenAssignRole(false)
+                    },
+                    onError: () => {
+                      showNotification({ message: t('co_loi_xay_ra'), severity: 'error' })
+                    }
+                  }
+                )
+              }
+            }}
+            sx={{ minWidth: 120, borderRadius: 2, px: 6 }}
+          >
+            {t('xac_nhan')}
+          </Button>
+          <Button
+            id='btn-cancel-assign-role'
+            variant='tonal'
+            color='secondary'
+            onClick={() => setOpenAssignRole(false)}
+            sx={{ minWidth: 120, borderRadius: 2, px: 6, backgroundColor: '#f1f1f2' }}
+          >
+            {t('quay_lai')}
+          </Button>
+        </DialogActions>
+      </Dialog>
+
+      {/* Reset Password Dialog */}
+      <Dialog
+        open={openResetPassword}
+        onClose={() => {
+          setOpenResetPassword(false)
+          resetForm()
+        }}
+        maxWidth='sm'
+        fullWidth
+        sx={{ '& .MuiDialog-paper': { borderRadius: 3, p: 4 } }}
+      >
+        <DialogTitle sx={{ textAlign: 'left', fontWeight: 600, fontSize: '1.5rem', pb: 2 }}>
+          {t('cung_cap_mat_khau_moi')}
+        </DialogTitle>
+        <DialogContent>
+          <Typography variant='body2' color='text.secondary' sx={{ mb: 4 }}>
+            {t('mo_ta_cap_mat_khau_moi')}
+          </Typography>
+          <Box component='ul' sx={{ pl: 4, mb: 6, color: 'text.secondary', fontSize: '0.875rem' }}>
+            <li>{t('yeu_cau_mat_khau_1')}</li>
+            <li>{t('yeu_cau_mat_khau_2')}</li>
+            <li>{t('yeu_cau_mat_khau_3')}</li>
+            <li>{t('yeu_cau_mat_khau_4')}</li>
+            <li>{t('yeu_cau_mat_khau_5')}</li>
+          </Box>
+
+          <form id='form-reset-password' onSubmit={handleSubmit(onResetPasswordSubmit)}>
+            <Typography variant='body2' fontWeight={600} sx={{ mb: 1 }}>
+              {t('mat_khau_moi')}
+            </Typography>
+            <TextField
+              fullWidth
+              {...register('password')}
+              error={!!errors.password}
+              helperText={errors.password?.message}
+              placeholder={t('nhap_mat_khau_moi')}
+              size='small'
+              slotProps={{
+                input: {
+                  endAdornment: (
+                    <InputAdornment position='end'>
+                      <IconButton onClick={handleCopyPassword} edge='end'>
+                        <i className='tabler-copy' style={{ fontSize: '1.25rem' }} />
+                      </IconButton>
+                    </InputAdornment>
+                  )
+                }
+              }}
+              sx={{ '& .MuiOutlinedInput-root': { borderRadius: 2 } }}
+            />
+            {showCopySuccess && (
+              <Alert
+                severity='success'
+                icon={false}
+                sx={{
+                  mt: 2,
+                  bgcolor: '#E8F5E9',
+                  color: '#2E7D32',
+                  '& .MuiAlert-message': { p: 0 }
+                }}
+              >
+                {t('mat_khau_da_duoc_sao_chep')}
+              </Alert>
+            )}
+          </form>
+        </DialogContent>
+        <DialogActions sx={{ justifyContent: 'center', gap: 3, pb: 4, mt: 4 }}>
+          <Button
+            variant='tonal'
+            color='secondary'
+            onClick={() => {
+              setOpenResetPassword(false)
+              resetForm()
+            }}
+            sx={{ minWidth: 120, borderRadius: 2, px: 6, backgroundColor: '#f1f1f2' }}
+          >
+            {t('huy_bo')}
+          </Button>
+          <Button
+            form='form-reset-password'
+            type='submit'
+            variant='contained'
+            color='primary'
+            disabled={resetPasswordMutation.isPending}
+            sx={{ minWidth: 150, borderRadius: 2, px: 6 }}
+          >
+            {t('luu_va_ap_dung')}
+          </Button>
+        </DialogActions>
+      </Dialog>
     </Box>
   )
 }

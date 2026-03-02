@@ -190,7 +190,7 @@ export default function Page() {
   }, [statsData, t])
 
   const columns: Column[] = [
-    { width: 60, align: 'center', label: t('stt') },
+    { width: 50, align: 'center', label: t('stt') },
     { width: 250, label: t('ho_ten') },
     { width: 300, label: t('email') },
     { width: 150, label: t('so_dien_thoai') },

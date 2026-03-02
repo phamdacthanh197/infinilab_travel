@@ -146,7 +146,7 @@ export default function Page() {
 
   const columns: Column[] = [
     {
-      width: 80,
+      width: 50,
       align: 'center',
       label: <Box sx={{ color: '#2F2B3DE5', fontWeight: 600 }}>{t('stt').toUpperCase()}</Box>
     },

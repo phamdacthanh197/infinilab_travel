@@ -134,6 +134,16 @@ export class UserService extends BaseApiService {
   ): Promise<ResponseDto<{ id: string }>> => {
     return userMockService.changePassword(data)
   }
+
+  /**
+   * Bulk import users from Excel.
+   * Replace with a dedicated POST /users/bulk endpoint when available.
+   */
+  importBulk = async (rows: UserCreateRequestDto[]): Promise<ResponseDto<{ count: number }>> => {
+    await Promise.all(rows.map(row => this.create(row)))
+
+    return { statusCode: 200, message: 'Import thành công', data: { count: rows.length } }
+  }
 }
 
 export const userService = new UserService()
