@@ -3,7 +3,9 @@
  * Defines the expected columns and validation rules for the user import Excel template
  */
 
-export type UserExcelRowData = {
+import type { BaseImportPreviewDto, ExcelColumnConfig } from './excel-import.types'
+
+export type UserExcelRowData = BaseImportPreviewDto & {
   'HỌ TÊN': string
   EMAIL: string
   'SỐ ĐIỆN THOẠI': string
@@ -27,6 +29,16 @@ export const USER_EXCEL_PREVIEW_COLUMNS: Array<keyof UserExcelRowData> = [
   'GIỚI TÍNH',
   'NGÀY SINH',
   'ĐỊA CHỈ'
+]
+
+/** Config for display labels */
+export const USER_EXCEL_COLUMNS_CONFIG: ExcelColumnConfig<UserExcelRowData>[] = [
+  { key: 'HỌ TÊN', label: 'Họ tên' },
+  { key: 'EMAIL', label: 'Email' },
+  { key: 'SỐ ĐIỆN THOẠI', label: 'Số điện thoại' },
+  { key: 'GIỚI TÍNH', label: 'Giới tính' },
+  { key: 'NGÀY SINH', label: 'Ngày sinh' },
+  { key: 'ĐỊA CHỈ', label: 'Địa chỉ' }
 ]
 
 /**

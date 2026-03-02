@@ -18,7 +18,21 @@
     "image_3_2_ratio_supported_formats_jpg_png_svg_maximum_size_5mb": "Image: 3:2 ratio, Supported formats: JPG, PNG, SVG, Maximum size: 5MB",
     "video_3_2_ratio_supported_formats_mp4_maximum_size_25mb": "Video: 3:2 ratio, Supported formats: MP4, Maximum size: 25MB",
     "upload_media": "Upload media and image",
-    "done": "Done"
+    "done": "Done",
+    "drop_file": "Drop file here",
+    "or": "or",
+    "browse": "Browse",
+    "format_info": "Format info: XLS, XLSX",
+    "loading_text": "Loading text",
+    "total_count_label": "Total count label",
+    "showing": "Showing",
+    "invalid_rows_label": "Invalid rows label",
+    "reupload_button_label": "Reupload button label",
+    "download_template_label": "Download template label",
+    "here_label": "Here label",
+    "importing_button_label": "Importing button label",
+    "import_button_label": "Import button label",
+    "cancel_button_label": "Cancel button label"
   },
   "auth": {
     "email": "Email",
