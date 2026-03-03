@@ -204,7 +204,10 @@
     "thanh_cong": "Thành công",
     "da_xoa_thanh_cong": "Xóa thành công",
     "cap_nhat_thanh_cong": "Cập nhật thành công",
-    "tao_moi_thanh_cong": "Tạo mới thành công"
+    "tao_moi_thanh_cong": "Tạo mới thành công",
+    "nhap_bang_excel": "Nhập bằng excel",
+    "thong_bao": "Thông báo",
+    "tinh_nang_luu_nhap_dang_duoc_phat_trien": "Feature save draft is being developed"
   },
   "sharedPosts": {
     "tat_ca_chu_de": "Tất cả chủ đề",

@@ -200,7 +200,10 @@
     "chua_co_du_lieu": "No data available",
     "thanh_cong": "Success",
     "cap_nhat_thanh_cong": "Updated successfully",
-    "tao_moi_thanh_cong": "Created successfully"
+    "tao_moi_thanh_cong": "Created successfully",
+    "nhap_bang_excel": "Import by Excel",
+    "thong_bao": "Notification",
+    "tinh_nang_luu_nhap_dang_duoc_phat_trien": "Feature save draft is being developed"
   },
   "sharedPosts": {
     "tat_ca_chu_de": "All Topics",

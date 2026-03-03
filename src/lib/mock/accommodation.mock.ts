@@ -31,7 +31,7 @@ export const initialAccommodationMockData: AccommodationDto[] = [
     ward: 'Tả Van',
     description: 'Homestay view ruộng bậc thang, trải nghiệm văn hóa bản địa.',
     images: [],
-    status: 'pending',
+    status: 'active',
     createdAt: '2025-10-22T00:00:00Z',
     updatedAt: '2025-10-22T00:00:00Z'
   },
@@ -96,7 +96,7 @@ export const initialAccommodationMockData: AccommodationDto[] = [
     ward: 'Đông Minh',
     description: 'Bungalow hướng biển, dịch vụ BBQ buổi tối.',
     images: [],
-    status: 'pending',
+    status: 'active',
     createdAt: '2025-10-21T00:00:00Z',
     updatedAt: '2025-10-21T00:00:00Z'
   },
@@ -162,7 +162,7 @@ export const accommodationMockService = {
       })
     }
 
-    if (params?.status && params.status !== ('all' as 'active' | 'inactive' | 'pending')) {
+    if (params?.status && params.status !== ('all' as 'active' | 'inactive')) {
       data = data.filter(item => item.status === params.status)
     }
 
@@ -234,7 +234,7 @@ export const accommodationMockService = {
       ward: data.ward,
       description: data.description,
       images: data.images ?? [],
-      status: 'pending',
+      status: 'active',
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString()
     }
@@ -336,6 +336,37 @@ export const accommodationMockService = {
       statusCode: 200,
       message: 'Suspended successfully',
       data: { id }
+    }
+  },
+
+  bulkCreate: async (dataList: AccommodationCreateRequestDto[]): Promise<ResponseDto<{ count: number }>> => {
+    await new Promise(resolve => setTimeout(resolve, 1000))
+
+    const storageData = getStorageData()
+    const now = new Date().toISOString()
+
+    const newItems: AccommodationDto[] = dataList.map((data, index) => ({
+      id: String(Date.now() + index),
+      name: data.name,
+      phoneNumber: data.phoneNumber,
+      address: data.address,
+      province: data.province,
+      ward: data.ward,
+      description: data.description,
+      images: data.images ?? [],
+      status: 'active',
+      createdAt: now,
+      updatedAt: now
+    }))
+
+    const updatedData = [...storageData, ...newItems]
+
+    setStorageData(updatedData)
+
+    return {
+      statusCode: 201,
+      message: `Bulk created ${newItems.length} accommodations successfully`,
+      data: { count: newItems.length }
     }
   }
 }
