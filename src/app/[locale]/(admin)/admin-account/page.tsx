@@ -26,8 +26,6 @@ import { ROUTES } from '@/constants/routes'
 
 import AdminAccountForm from './_form'
 
-// ... rest of imports
-
 import ContentHeader from '@/components/share/ContentHeader'
 import ContentPagination from '@/components/share/ContentPagination'
 import type { Column } from '@/components/share/ContentTable'
@@ -41,11 +39,19 @@ import ChipStatus from '@/components/share/ChipStatus'
 import { StatsSummary } from '@/components/share/StatsSummary'
 import { usePagination } from '@/hooks/common/pagination'
 import { useReportDateRange } from '@/hooks/reports/useDestinationReport'
-import { useAdminAccounts } from '@/hooks/admin-account/admin-account'
+import { useAdminAccounts, useBulkCreateAdminAccount } from '@/hooks/admin-account/admin-account'
 import type {
   AdminAccountDto,
   AdminAccountListQueryParams
 } from '@/lib/api/services/admin-account/admin-account.service'
+import ImportExcelDialog from '@/components/share/ImportExcelDialog'
+import {
+  ADMIN_ACCOUNT_EXCEL_COLUMNS_CONFIG,
+  isAdminAccountRowInvalid,
+  mapAdminAccountExcelRowToDto,
+  type AdminAccountExcelRowData
+} from '@/types/excel-import/admin-account-excel.types'
+import { useAppActions } from '@/utils/use-app-actions'
 
 type Row = AdminAccountDto
 
@@ -55,6 +61,10 @@ export default function Page() {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
   const openMenu = Boolean(anchorEl)
   const [mounted, setMounted] = useState(false)
+  const [importDialogOpen, setImportDialogOpen] = useState(false)
+
+  const { mutateAsync: bulkCreate } = useBulkCreateAdminAccount()
+  const { showNotification } = useAppActions()
 
   useEffect(() => {
     setMounted(true)
@@ -468,7 +478,13 @@ export default function Page() {
           }
         }}
       >
-        <MenuItem onClick={handleMenuClose} sx={{ gap: 2 }}>
+        <MenuItem
+          onClick={() => {
+            handleMenuClose()
+            setImportDialogOpen(true)
+          }}
+          sx={{ gap: 2 }}
+        >
           <i className='tabler-file-import' style={{ fontSize: '1.25rem', color: '#7367F0' }} />
           <Typography color='primary.main'>{t('nhap_bang_excel')}</Typography>
         </MenuItem>
@@ -480,55 +496,78 @@ export default function Page() {
     </Box>
   )
 
+  const handleImportAdminAccounts = async (validRows: AdminAccountExcelRowData[]) => {
+    const dtoList = validRows.map(mapAdminAccountExcelRowToDto)
+
+    await bulkCreate(dtoList)
+    refetch()
+    showNotification({
+      title: t('thanh_cong'),
+      message: `Đã nhập ${dtoList.length} tài khoản thành công`
+    })
+  }
+
   return (
-    <Box display='flex' flexDirection='column' gap={6} flex={1}>
-      <Box display='flex' alignItems='center' gap={1}>
-        <Typography variant='body2' color='text.secondary'>
-          {t('quan_ly_danh_muc')}
-        </Typography>
-        <Typography variant='body2' color='text.secondary'>
-          /
-        </Typography>
-        <Typography variant='body2' fontWeight={700} color='text.primary'>
-          {t('danh_sach_tai_khoan')}
-        </Typography>
-      </Box>
-      <Box>
-        <Box className='hidden xl:block'>
-          <StatsSummary stats={stats} />
+    <>
+      <Box display='flex' flexDirection='column' gap={6} flex={1}>
+        <Box display='flex' alignItems='center' gap={1}>
+          <Typography variant='body2' color='text.secondary'>
+            {t('quan_ly_danh_muc')}
+          </Typography>
+          <Typography variant='body2' color='text.secondary'>
+            /
+          </Typography>
+          <Typography variant='body2' fontWeight={700} color='text.primary'>
+            {t('danh_sach_tai_khoan')}
+          </Typography>
         </Box>
-        <Box className='grid grid-cols-1 md:grid-cols-2 gap-4 xl:hidden'>
-          {stats.map((stat, index) => (
-            <StatsSummary key={index} stats={[{ ...stat, showDivider: false }]} />
-          ))}
+        <Box>
+          <Box className='hidden xl:block'>
+            <StatsSummary stats={stats} />
+          </Box>
+          <Box className='grid grid-cols-1 md:grid-cols-2 gap-4 xl:hidden'>
+            {stats.map((stat, index) => (
+              <StatsSummary key={index} stats={[{ ...stat, showDivider: false }]} />
+            ))}
+          </Box>
         </Box>
+
+        <Paper className='flex flex-col flex-1 p-0 common-paper' elevation={0}>
+          <Box p={6} pb={0}>
+            <ContentHeader title={t('danh_sach_tai_khoan')} left={headerLeft} right={headerRight} />
+          </Box>
+          <Box flex={1} display='flex' flexDirection='column'>
+            <ContentTable
+              columns={columns}
+              rows={tableData ?? []}
+              loading={loadingTable}
+              renderRow={renderRow}
+              emptyText={t('chua_co_du_lieu')}
+              calcheight={400}
+            />
+            <ContentPagination
+              page={page}
+              rowsPerPage={rowsPerPage}
+              count={totalEntries}
+              onPageChange={newPage => setPage(newPage)}
+              onRowsPerPageChange={e => {
+                setRowsPerPage(parseInt(e.target.value, 10))
+                setPage(0)
+              }}
+            />
+          </Box>
+        </Paper>
       </Box>
 
-      <Paper className='flex flex-col flex-1 p-0 common-paper' elevation={0}>
-        <Box p={6} pb={0}>
-          <ContentHeader title={t('danh_sach_tai_khoan')} left={headerLeft} right={headerRight} />
-        </Box>
-        <Box flex={1} display='flex' flexDirection='column'>
-          <ContentTable
-            columns={columns}
-            rows={tableData ?? []}
-            loading={loadingTable}
-            renderRow={renderRow}
-            emptyText={t('chua_co_du_lieu')}
-            calcheight={400}
-          />
-          <ContentPagination
-            page={page}
-            rowsPerPage={rowsPerPage}
-            count={totalEntries}
-            onPageChange={newPage => setPage(newPage)}
-            onRowsPerPageChange={e => {
-              setRowsPerPage(parseInt(e.target.value, 10))
-              setPage(0)
-            }}
-          />
-        </Box>
-      </Paper>
-    </Box>
+      <ImportExcelDialog<AdminAccountExcelRowData>
+        open={importDialogOpen}
+        onClose={() => setImportDialogOpen(false)}
+        title={t('nhap_bang_excel')}
+        description='Vui lòng nhập hồ sơ bằng Excel'
+        columns={ADMIN_ACCOUNT_EXCEL_COLUMNS_CONFIG}
+        onImport={handleImportAdminAccounts}
+        isRowInvalid={isAdminAccountRowInvalid}
+      />
+    </>
   )
 }

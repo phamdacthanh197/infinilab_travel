@@ -18,7 +18,21 @@
     "image_3_2_ratio_supported_formats_jpg_png_svg_maximum_size_5mb": "Image: 3:2 ratio, Supported formats: JPG, PNG, SVG, Maximum size: 5MB",
     "video_3_2_ratio_supported_formats_mp4_maximum_size_25mb": "Video: 3:2 ratio, Supported formats: MP4, Maximum size: 25MB",
     "upload_media": "Upload media and image",
-    "done": "Done"
+    "done": "Done",
+    "drop_file": "Drop file here",
+    "or": "or",
+    "browse": "Browse",
+    "format_info": "Format info: XLS, XLSX",
+    "loading_text": "Loading text",
+    "total_count_label": "Total count label",
+    "showing": "Showing",
+    "invalid_rows_label": "Invalid rows label",
+    "reupload_button_label": "Reupload button label",
+    "download_template_label": "Download template label",
+    "here_label": "Here label",
+    "importing_button_label": "Importing button label",
+    "import_button_label": "Import button label",
+    "cancel_button_label": "Cancel button label"
   },
   "auth": {
     "email": "Email",
@@ -135,7 +149,8 @@
     "thoi_gian_bat_dau_phai_nho_hon_ket_thuc": "Start time must be before end time",
     "chon_chu_de": "Select topic",
     "da_luu_nháp_thong_tin": "Information saved as draft",
-    "nhap_bang_excel": "Import by Excel"
+    "nhap_bang_excel": "Import by Excel",
+    "vui_long_nhap_du_lieu_dia_diem_du_lich_bang_excel": "Please enter tourism data by Excel"
   },
   "accommodations": {
     "stt": "STT",
@@ -186,7 +201,20 @@
     "chua_co_du_lieu": "No data available",
     "thanh_cong": "Success",
     "cap_nhat_thanh_cong": "Updated successfully",
-    "tao_moi_thanh_cong": "Created successfully"
+    "tao_moi_thanh_cong": "Created successfully",
+    "nhap_bang_excel": "Import by Excel",
+    "thong_bao": "Notification",
+    "tinh_nang_luu_nhap_dang_duoc_phat_trien": "Feature save draft is being developed",
+    "cap_nhat": "Update",
+    "vui_long_nhap_dia_chi": "Please enter address",
+    "vui_long_nhap_dia_chi_cu_the": "Please enter specific address",
+    "vui_long_nhap_xa_phuong": "Please enter ward/commune",
+    "vui_long_nhap_tinh_thanh": "Please enter province/city",
+    "vui_long_nhap_anh": "Please enter images",
+    "vui_long_nhap_noi_dung": "Please enter content",
+    "vui_long_nhap_mo_ta_chi_tiet": "Please enter detailed description",
+    "vui_long_nhap_link_dia_diem": "Please enter location link",
+    "vui_long_tai_len_phuong_tien": "Please upload media"
   },
   "sharedPosts": {
     "tat_ca_chu_de": "All Topics",

@@ -5,26 +5,23 @@ import { accommodationService } from '@/lib/api/services/category/accommodation/
 import type {
   AccommodationCreateRequestDto,
   AccommodationListQueryParams,
-  AccommodationUpdateRequestDto,
+  AccommodationUpdateRequestDto
 } from '@/lib/api/services/category/accommodation/accommodation.service'
 
 export const useAccommodation = (id: string) => {
   return useQuery({
     queryKey: ['accommodation', id],
     queryFn: () => accommodationService.getById(id),
-    enabled: !!id,
+    enabled: !!id
   })
 }
 
-export const useAccommodations = (
-  params?: AccommodationListQueryParams,
-  options?: { enabled?: boolean }
-) => {
+export const useAccommodations = (params?: AccommodationListQueryParams, options?: { enabled?: boolean }) => {
   return useQuery({
     queryKey: ['accommodations', params],
     queryFn: () => accommodationService.list(params),
     enabled: options?.enabled ?? true,
-    placeholderData: keepPreviousData,
+    placeholderData: keepPreviousData
   })
 }
 
@@ -33,23 +30,18 @@ export const useCreateAccommodation = () => {
     mutationFn: (data: AccommodationCreateRequestDto) => accommodationService.create(data),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['accommodations'] })
-    },
+    }
   })
 }
 
 export const useUpdateAccommodation = () => {
   return useMutation({
-    mutationFn: ({
-      id,
-      data,
-    }: {
-      id: string
-      data: AccommodationUpdateRequestDto
-    }) => accommodationService.update(id, data),
+    mutationFn: ({ id, data }: { id: string; data: AccommodationUpdateRequestDto }) =>
+      accommodationService.update(id, data),
     onSuccess: (_, { id }) => {
       queryClient.invalidateQueries({ queryKey: ['accommodations'] })
       queryClient.invalidateQueries({ queryKey: ['accommodation', id] })
-    },
+    }
   })
 }
 
@@ -58,7 +50,7 @@ export const useDeleteAccommodation = () => {
     mutationFn: (id: string) => accommodationService.deleteById(id),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['accommodations'] })
-    },
+    }
   })
 }
 
@@ -68,7 +60,7 @@ export const useActivateAccommodation = () => {
     onSuccess: (_, id) => {
       queryClient.invalidateQueries({ queryKey: ['accommodations'] })
       queryClient.invalidateQueries({ queryKey: ['accommodation', id] })
-    },
+    }
   })
 }
 
@@ -78,8 +70,15 @@ export const useSuspendAccommodation = () => {
     onSuccess: (_, id) => {
       queryClient.invalidateQueries({ queryKey: ['accommodations'] })
       queryClient.invalidateQueries({ queryKey: ['accommodation', id] })
-    },
+    }
   })
 }
 
-
+export const useBulkCreateAccommodation = () => {
+  return useMutation({
+    mutationFn: (dataList: AccommodationCreateRequestDto[]) => accommodationService.bulkCreate(dataList),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['accommodations'] })
+    }
+  })
+}

@@ -1,8 +1,8 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 
-import { Box, Button, Grid, MenuItem, Paper, Typography } from '@mui/material'
+import { Box, Button, Grid, Paper, Typography, Switch, Autocomplete, Chip } from '@mui/material'
 
 import { zodResolver } from '@hookform/resolvers/zod'
 import { Controller, useForm } from 'react-hook-form'
@@ -11,27 +11,36 @@ import * as z from 'zod'
 import { useTranslations } from 'next-intl'
 
 import CustomTextField from '@core/components/mui/TextField'
-import ImageUploadField from '@/components/share/ImageUploadField'
+import MediaUpload from '@/components/share/MultiMediaUploader'
 import Editor from '@/components/share/TextEditor/RichTextEditor'
 
 import { useDisplayApiError } from '@/hooks/common/error'
 import { useCreateAccommodation } from '@/hooks/category/accommodation/accommodation'
 import { useRouter } from '@/i18n/navigation'
 import { ROUTES } from '@/constants/routes'
-import { useUpload } from '@/hooks/upload'
 import { useAppActions } from '@/utils/use-app-actions'
-import { initialAccommodationMockData } from '@/lib/mock/accommodation.mock'
+import { type MediaFileItem } from '@/lib/api/services/media-upload.service'
+import AppReactDatepicker from '@/components/share/AppReactDatepicker'
 
 const createFormSchema = (t: any) =>
   z.object({
-    topic: z.string().min(1, { message: t('vui_long_nhap_chu_de') }),
+    topic: z.string().min(1, { message: t('vui_long_nhap_day_du_thong_tin') }),
     name: z.string().min(1, { message: t('vui_long_nhap_ten_dia_diem') }),
-    phoneNumber: z.string().min(1, { message: t('vui_long_nhap_sdt') }).regex(/^([+]?[\s0-9]+)?(\d{3}|[(]?[0-9]+[)])?([-]?[\s]?[0-9])+$/, { message: t('sdt_khong_hop_le') }),
-    address: z.string().optional(),
-    province: z.string().optional(),
-    ward: z.string().optional(),
-    image: z.union([z.instanceof(File), z.string()]).optional(),
-    description: z.string().optional(),
+    address: z.string().min(1, { message: t('vui_long_nhap_dia_chi') }),
+    googleMapLink: z.string().min(1, { message: t('vui_long_nhap_link_dia_diem') }),
+    description: z.string().min(1, { message: t('vui_long_nhap_mo_ta_chi_tiet') }),
+    images: z.array(z.any()).min(1, { message: t('vui_long_tai_len_phuong_tien') }),
+
+    // Các trường mới với Switch
+    operatingTimeEnabled: z.boolean(),
+    operatingTimeStart: z.date().optional(),
+    operatingTimeEnd: z.date().optional(),
+    priceEnabled: z.boolean(),
+    price: z.string().optional(),
+    amenitiesEnabled: z.boolean(),
+    amenities: z.array(z.string()).optional(),
+    contactPhoneEnabled: z.boolean(),
+    contactPhone: z.string().optional()
   })
 
 type FormValues = z.infer<ReturnType<typeof createFormSchema>>
@@ -40,78 +49,124 @@ const topicOptions = [
   { value: 'nghi-duong', label: 'Nghỉ dưỡng' },
   { value: 'tham-quan', label: 'Tham quan' },
   { value: 'van-hoa', label: 'Văn hóa' },
+  { value: 'tam-linh', label: 'Tâm linh' }
 ]
+
+const amenityOptions = ['Wifi miễn phí', 'Bãi đậu xe', 'Nhà hàng', 'Hồ bơi', 'Phòng tập gym', 'Dịch vụ phòng']
 
 export default function Page() {
   const t = useTranslations('accommodations')
+  const tCommon = useTranslations('touristDestinations') // Use some shared translations if needed, but primary is accommodations
   const router = useRouter()
   const { showNotification } = useAppActions()
-  const { mutateAsync: createAccommodation } = useCreateAccommodation()
-  const { mutateAsync: uploadImage } = useUpload()
+  const { mutateAsync: createAccommodation, isPending: isCreating } = useCreateAccommodation()
 
   const formSchema = useMemo(() => createFormSchema(t), [t])
-
-  const provinceOptions = useMemo(() => {
-    const uniqueProvinces = Array.from(
-      new Set(initialAccommodationMockData.map(item => item.province).filter(Boolean))
-    )
-
-    return uniqueProvinces.map(prov => ({ value: prov, label: prov }))
-  }, [])
-
-  const wardOptions = useMemo(() => {
-    const uniqueWards = Array.from(new Set(initialAccommodationMockData.map(item => item.ward).filter(Boolean)))
-
-    return uniqueWards.map(ward => ({ value: ward, label: ward }))
-  }, [])
 
   const {
     control,
     handleSubmit,
+    watch,
     formState: { errors, isSubmitting },
     setError,
-    clearErrors,
+    reset
   } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
       topic: '',
       name: '',
-      phoneNumber: '',
       address: '',
-      province: '',
-      ward: '',
+      googleMapLink: '',
       description: '',
-      image: '',
+      images: [],
+      operatingTimeEnabled: true,
+      operatingTimeStart: undefined,
+      operatingTimeEnd: undefined,
+      priceEnabled: true,
+      price: '',
+      amenitiesEnabled: true,
+      amenities: [],
+      contactPhoneEnabled: true,
+      contactPhone: ''
     },
-    mode: 'onBlur',
+    mode: 'onBlur'
   })
+
+  useEffect(() => {
+    const defaultStart = new Date()
+
+    defaultStart.setHours(8, 0, 0, 0)
+    const defaultEnd = new Date()
+
+    defaultEnd.setHours(17, 0, 0, 0)
+
+    reset((prev: any) => ({
+      ...prev,
+      operatingTimeStart: prev.operatingTimeStart || defaultStart,
+      operatingTimeEnd: prev.operatingTimeEnd || defaultEnd
+    }))
+  }, [reset])
+
+  // Watch switches
+  const operatingTimeEnabled = watch('operatingTimeEnabled')
+  const priceEnabled = watch('priceEnabled')
+  const amenitiesEnabled = watch('amenitiesEnabled')
+  const contactPhoneEnabled = watch('contactPhoneEnabled')
 
   const { displayError } = useDisplayApiError(setError)
 
+  const onSaveDraft = async () => {
+    // Current accommodation service doesn't have createDraft, so we just show a notification for now
+    showNotification({
+      title: t('thong_bao'),
+      message: t('tinh_nang_luu_nhap_dang_duoc_phat_trien')
+    })
+  }
+
   const onSubmit = async (values: FormValues) => {
     try {
-      const submitData: any = {
-        name: values.name,
-        phoneNumber: values.phoneNumber,
-        address: values.address,
-        province: values.province,
-        ward: values.ward,
-        description: values.description,
+      // Logic upload files
+      const rawFiles = (values.images || [])
+        .filter((item: MediaFileItem) => item.status === 'done' && item.file)
+        .map((item: MediaFileItem) => item.file)
+
+      // Chuẩn bị payload
+      let formattedOperatingTime = undefined
+
+      if (values.operatingTimeEnabled && values.operatingTimeStart && values.operatingTimeEnd) {
+        const formatTime = (d: Date) => {
+          const h = d.getHours()
+          const m = d.getMinutes()
+          const ampm = h >= 12 ? 'PM' : 'AM'
+          const h12 = h % 12 || 12
+          const hStr = h12 < 10 ? `0${h12}` : `${h12}`
+          const mStr = m < 10 ? `0${m}` : `${m}`
+
+          return `${hStr}:${mStr} ${ampm}`
+        }
+
+        formattedOperatingTime = `${formatTime(values.operatingTimeStart)} - ${formatTime(values.operatingTimeEnd)}`
       }
 
-      if (values.image instanceof File) {
-        submitData.images = [await uploadImage(values.image)]
-      } else if (typeof values.image === 'string' && values.image) {
-        submitData.images = [values.image]
-      } else {
-        submitData.images = []
+      const submitData: any = {
+        name: values.name,
+        address: values.address,
+        description: values.description,
+        phoneNumber: values.contactPhoneEnabled ? values.contactPhone : undefined,
+
+        // Map other fields as needed for Accommodation API
+        images: [], // Backend likely handles rawFiles
+        rawFiles: rawFiles,
+        operatingTime: formattedOperatingTime,
+        price: values.priceEnabled ? values.price : undefined,
+        amenities: values.amenitiesEnabled ? values.amenities : []
       }
 
       await createAccommodation(submitData)
 
       showNotification({
         title: t('thanh_cong'),
-        message: t('tao_moi_thanh_cong'),
+        message: t('tao_moi_thanh_cong')
       })
 
       router.push(ROUTES.CATEGORY.ACCOMMODATION.LIST)
@@ -121,59 +176,36 @@ export default function Page() {
   }
 
   return (
-    <Box display="flex" flexDirection="column" gap={4} flex={1}>
-
-      <Box display="flex" alignItems="center" gap={1}>
-        <Typography variant="body2" color="text.secondary">
+    <Box display='flex' flexDirection='column' gap={4} flex={1}>
+      <Box display='flex' alignItems='center' gap={1}>
+        <Typography variant='body2' color='text.secondary'>
           {t('quan_ly_danh_muc')}
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant='body2' color='text.secondary'>
           /
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant='body2' color='text.secondary'>
           {t('danh_sach_dia_diem_luu_tru')}
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant='body2' color='text.secondary'>
           /
         </Typography>
-        <Typography variant="body2" fontWeight={700} color="text.primary">
+        <Typography variant='body2' fontWeight={700} color='text.primary'>
           {t('them_dia_diem_luu_tru')}
         </Typography>
       </Box>
 
-      <Typography variant="h5" fontWeight={700}>
+      <Typography variant='h5' fontWeight={700}>
         {t('them_dia_diem_luu_tru')}
       </Typography>
 
-      <Paper className="p-6 common-paper" elevation={0}>
+      <Paper className='p-6 common-paper' elevation={0} sx={{ borderRadius: '8px' }}>
         <form onSubmit={handleSubmit(onSubmit)} noValidate>
-          <Grid container spacing={4}>
-            <Grid size={{ xs: 12, md: 4 }}>
+          <Grid container spacing={5}>
+            {/* Tên lưu trú & Chủ đề */}
+            <Grid size={{ xs: 12, md: 7 }}>
               <Controller
-                name="topic"
-                control={control}
-                render={({ field }) => (
-                  <CustomTextField
-                    {...field}
-                    fullWidth
-                    select
-                    label={t('chu_de')}
-                    error={!!errors.topic}
-                    helperText={errors.topic?.message}
-                  >
-                    {topicOptions.map(option => (
-                      <MenuItem key={option.value} value={option.value}>
-                        {option.label}
-                      </MenuItem>
-                    ))}
-                  </CustomTextField>
-                )}
-              />
-            </Grid>
-
-            <Grid size={{ xs: 12, md: 8 }}>
-              <Controller
-                name="name"
+                name='name'
                 control={control}
                 render={({ field }) => (
                   <CustomTextField
@@ -188,153 +220,327 @@ export default function Page() {
                 )}
               />
             </Grid>
-
-            <Grid size={{ xs: 12, md: 4 }}>
+            <Grid size={{ xs: 12, md: 5 }}>
               <Controller
-                name="phoneNumber"
+                name='topic'
                 control={control}
                 render={({ field }) => (
-                  <CustomTextField
-                    {...field}
-                    fullWidth
-                    label={t('so_dien_thoai')}
-                    error={!!errors.phoneNumber}
-                    helperText={errors.phoneNumber?.message}
-                    placeholder="0123456789"
+                  <Autocomplete
+                    options={topicOptions}
+                    value={topicOptions.find(option => option.value === field.value) || null}
+                    onChange={(_, newValue) => field.onChange(newValue?.value || '')}
+                    getOptionLabel={option => option.label || ''}
+                    renderInput={params => (
+                      <CustomTextField
+                        {...params}
+                        fullWidth
+                        label={tCommon('chu_de')}
+                        error={!!errors.topic}
+                        helperText={errors.topic?.message}
+                        placeholder={tCommon('chon_chu_de')}
+                      />
+                    )}
                   />
                 )}
               />
             </Grid>
 
-            <Grid size={{ xs: 12, md: 4 }}>
+            {/* Địa chỉ */}
+            <Grid size={{ xs: 12 }}>
               <Controller
-                name="address"
+                name='address'
                 control={control}
                 render={({ field }) => (
                   <CustomTextField
                     {...field}
                     fullWidth
+                    required
                     label={t('dia_chi')}
+                    placeholder={t('dia_chi')}
                     error={!!errors.address}
                     helperText={errors.address?.message}
-                    placeholder={t('dia_chi')}
                   />
                 )}
               />
             </Grid>
 
-            <Grid size={{ xs: 12, md: 4 }}>
-              <Controller
-                name="province"
-                control={control}
-                render={({ field }) => (
-                  <CustomTextField
-                    {...field}
-                    select
-                    fullWidth
-                    label={t('tinh_thanh')}
-                    error={!!errors.province}
-                    helperText={errors.province?.message}
-                    placeholder={t('tinh_thanh')}
-                  >
-                    {provinceOptions.map(option => (
-                      <MenuItem key={option.value} value={option.value}>
-                        {option.label}
-                      </MenuItem>
-                    ))}
-                  </CustomTextField>
-                )}
-              />
-            </Grid>
-
-            <Grid size={{ xs: 12, md: 4 }}>
-              <Controller
-                name="ward"
-                control={control}
-                render={({ field }) => (
-                  <CustomTextField
-                    {...field}
-                    select
-                    fullWidth
-                    label={t('xa_phuong')}
-                    error={!!errors.ward}
-                    helperText={errors.ward?.message}
-                    placeholder={t('xa_phuong')}
-                  >
-                    {wardOptions.map(option => (
-                      <MenuItem key={option.value} value={option.value}>
-                        {option.label}
-                      </MenuItem>
-                    ))}
-                  </CustomTextField>
-                )}
-              />
-            </Grid>
-
+            {/* Link địa điểm */}
             <Grid size={{ xs: 12 }}>
               <Controller
-                name="description"
+                name='googleMapLink'
                 control={control}
                 render={({ field }) => (
-                  <Editor
-                    value={field.value || ''}
-                    onChange={field.onChange}
-                    label={t('noi_dung')}
-                    error={!!errors.description}
-                    helperText={errors.description?.message}
-                    placeholder={t('noi_dung')}
-                    minHeight={200}
-                    variant="outlined"
+                  <CustomTextField
+                    {...field}
+                    fullWidth
+                    required
+                    label={tCommon('link_dia_diem')}
+                    placeholder={tCommon('nhap_link_dia_diem')}
+                    error={!!errors.googleMapLink}
+                    helperText={errors.googleMapLink?.message}
                   />
                 )}
               />
             </Grid>
 
+            {/* Tải lên phương tiện */}
             <Grid size={{ xs: 12 }}>
               <Controller
-                name="image"
+                name='images'
                 control={control}
                 render={({ field }) => (
-                  <ImageUploadField
-                    label={t('anh')}
-                    value={field.value}
-                    onChange={(file: File | string | null) => {
-                      if (file instanceof File) {
-                        const validTypes = ['image/jpeg', 'image/png', 'image/webp']
-
-                        if (!validTypes.includes(file.type)) {
-                          setError('image', {
-                            type: 'validate',
-                            message: 'Định dạng ảnh không hợp lệ. Chỉ hỗ trợ jpg, png, webp',
-                          })
-
-                          return
-                        }
-
-                        clearErrors('image')
+                  <Box>
+                    <MediaUpload
+                      label={
+                        <Typography
+                          component='span'
+                          variant='inherit'
+                          sx={{
+                            fontWeight: 500,
+                            color: errors.images ? '#EA5455' : 'text.primary'
+                          }}
+                        >
+                          {`${tCommon('tai_len_phuong_tien')} *`}
+                        </Typography>
                       }
-
-                      field.onChange(file ?? '')
-                    }}
-                    onError={errorMessage => setError('image', { type: 'validate', message: errorMessage })}
-                    error={errors.image?.message?.toString()}
-                    required={false}
-                    imageType="thumbnail"
-                    maxSizeMB={5}
-                    accept="image/jpeg,image/png,image/webp"
-                    id="accommodation-image-upload"
-                  />
+                      value={field.value}
+                      onChange={items => field.onChange(items)}
+                    />
+                    {errors.images && (
+                      <Typography
+                        variant='caption'
+                        sx={{
+                          ml: 4,
+                          mt: 1,
+                          display: 'block',
+                          color: '#EA5455'
+                        }}
+                      >
+                        {errors.images.message as string}
+                      </Typography>
+                    )}
+                  </Box>
                 )}
               />
             </Grid>
 
+            {/* Mô tả chi tiết */}
             <Grid size={{ xs: 12 }}>
-              <Box display="flex" gap={2}>
-                <Button type="submit" variant="contained" loading={isSubmitting} disabled={isSubmitting}>
-                  {t('luu')}
-                </Button>
-                <Button variant="tonal" color="secondary" onClick={() => router.back()} disabled={isSubmitting}>
-                  {t('tro_lai')}
+              <Controller
+                name='description'
+                control={control}
+                render={({ field }) => (
+                  <Box>
+                    <Editor
+                      value={field.value || ''}
+                      onChange={field.onChange}
+                      label={`${tCommon('mo_ta_chi_tiet')} *`}
+                      minHeight={150}
+                    />
+                    {errors.description && (
+                      <Typography
+                        variant='caption'
+                        sx={{
+                          mt: 1,
+                          display: 'block',
+                          color: '#EA5455'
+                        }}
+                      >
+                        {errors.description.message as string}
+                      </Typography>
+                    )}
+                  </Box>
+                )}
+              />
+            </Grid>
+
+            {/* Thời gian hoạt động */}
+            <Grid size={{ xs: 12 }}>
+              <Typography variant='subtitle2' sx={{ mb: 1 }}>
+                {tCommon('thoi_gian_hoat_dong')}
+              </Typography>
+              <Box display='flex' alignItems='flex-start' gap={2}>
+                <Box sx={{ flex: 1 }}>
+                  <Controller
+                    name='operatingTimeStart'
+                    control={control}
+                    render={({ field }) => (
+                      <AppReactDatepicker
+                        selected={field.value}
+                        onChange={date => field.onChange(date)}
+                        showTimeSelect
+                        showTimeSelectOnly
+                        timeIntervals={15}
+                        timeCaption='Thời gian'
+                        dateFormat='h:mm aa'
+                        disabled={!operatingTimeEnabled}
+                        placeholderText='Ví dụ: 08:00 AM'
+                        customInput={<CustomTextField {...field} fullWidth />}
+                      />
+                    )}
+                  />
+                </Box>
+                <Typography sx={{ mt: 2 }}>-</Typography>
+                <Box sx={{ flex: 1 }}>
+                  <Controller
+                    name='operatingTimeEnd'
+                    control={control}
+                    render={({ field }) => (
+                      <AppReactDatepicker
+                        selected={field.value}
+                        onChange={date => field.onChange(date)}
+                        showTimeSelect
+                        showTimeSelectOnly
+                        timeIntervals={15}
+                        timeCaption='Thời gian'
+                        dateFormat='h:mm aa'
+                        disabled={!operatingTimeEnabled}
+                        placeholderText='Ví dụ: 05:00 PM'
+                        customInput={<CustomTextField {...field} fullWidth />}
+                      />
+                    )}
+                  />
+                </Box>
+                <Controller
+                  name='operatingTimeEnabled'
+                  control={control}
+                  render={({ field: { value, onChange } }) => (
+                    <Switch checked={value} onChange={e => onChange(e.target.checked)} />
+                  )}
+                />
+              </Box>
+            </Grid>
+
+            {/* Giá vé/ bảng giá */}
+            <Grid size={{ xs: 12 }}>
+              <Box display='flex' alignItems='center' gap={2}>
+                <Controller
+                  name='price'
+                  control={control}
+                  render={({ field }) => (
+                    <CustomTextField
+                      {...field}
+                      fullWidth
+                      label={tCommon('gia_ve_bang_gia')}
+                      disabled={!priceEnabled}
+                      placeholder={tCommon('nhap_gia_ve_bang_gia')}
+                    />
+                  )}
+                />
+                <Controller
+                  name='priceEnabled'
+                  control={control}
+                  render={({ field: { value, onChange } }) => (
+                    <Switch checked={value} onChange={e => onChange(e.target.checked)} sx={{ mt: 5 }} />
+                  )}
+                />
+              </Box>
+            </Grid>
+
+            {/* Tiện ích */}
+            <Grid size={{ xs: 12 }}>
+              <Box display='flex' alignItems='center' gap={2}>
+                <Controller
+                  name='amenities'
+                  control={control}
+                  render={({ field: { value, onChange } }) => (
+                    <Autocomplete
+                      multiple
+                      options={amenityOptions}
+                      value={value || []}
+                      disabled={!amenitiesEnabled}
+                      onChange={(_, newValue) => onChange(newValue)}
+                      fullWidth
+                      renderInput={params => (
+                        <CustomTextField
+                          {...params}
+                          label={tCommon('tien_ich')}
+                          placeholder={tCommon('chon_tien_ich')}
+                        />
+                      )}
+                      renderTags={(tagValue, getTagProps) =>
+                        tagValue.map((option, index) => (
+                          <Chip label={option} {...getTagProps({ index })} key={option} size='small' />
+                        ))
+                      }
+                    />
+                  )}
+                />
+                <Controller
+                  name='amenitiesEnabled'
+                  control={control}
+                  render={({ field: { value, onChange } }) => (
+                    <Switch checked={value} onChange={e => onChange(e.target.checked)} sx={{ mt: 5 }} />
+                  )}
+                />
+              </Box>
+            </Grid>
+
+            {/* SĐT liên hệ */}
+            <Grid size={{ xs: 12 }}>
+              <Box display='flex' alignItems='center' gap={2}>
+                <Controller
+                  name='contactPhone'
+                  control={control}
+                  render={({ field }) => (
+                    <CustomTextField
+                      {...field}
+                      fullWidth
+                      label={tCommon('sdt_lien_he')}
+                      disabled={!contactPhoneEnabled}
+                      placeholder={tCommon('nhap_so_dien_thoai')}
+                    />
+                  )}
+                />
+                <Controller
+                  name='contactPhoneEnabled'
+                  control={control}
+                  render={({ field: { value, onChange } }) => (
+                    <Switch checked={value} onChange={e => onChange(e.target.checked)} sx={{ mt: 5 }} />
+                  )}
+                />
+              </Box>
+            </Grid>
+
+            {/* Footer Buttons */}
+            <Grid size={{ xs: 12 }}>
+              <Box display='flex' justifyContent='space-between' alignItems='center' mt={4}>
+                <Box display='flex' gap={2}>
+                  <Button
+                    type='submit'
+                    variant='contained'
+                    sx={{ bgcolor: '#7367F0', '&:hover': { bgcolor: '#665dd8' } }}
+                    loading={isCreating}
+                    disabled={isSubmitting}
+                  >
+                    {tCommon('them_moi')}
+                  </Button>
+                  <Button
+                    variant='outlined'
+                    color='primary'
+                    sx={{ bgcolor: '#E7E6FF', color: '#7367F0', borderColor: 'transparent' }}
+                    disabled={isSubmitting}
+                  >
+                    {tCommon('xem_truoc')}
+                  </Button>
+                  <Button
+                    variant='outlined'
+                    color='secondary'
+                    sx={{ bgcolor: '#F1F1F2', color: '#808390', borderColor: 'transparent' }}
+                    onClick={() => router.back()}
+                    disabled={isSubmitting}
+                  >
+                    {tCommon('huy')}
+                  </Button>
+                </Box>
+                <Button
+                  variant='outlined'
+                  color='primary'
+                  sx={{ bgcolor: '#E7E6FF', color: '#7367F0', borderColor: 'transparent' }}
+                  onClick={onSaveDraft}
+                  disabled={isSubmitting || isCreating}
+                >
+                  {tCommon('luu_nhap')}
                 </Button>
               </Box>
             </Grid>
@@ -344,4 +550,3 @@ export default function Page() {
     </Box>
   )
 }
-

@@ -18,7 +18,21 @@
     "image_3_2_ratio_supported_formats_jpg_png_svg_maximum_size_5mb": "Ảnh: Tỉ lệ hình 3:2, Định dạng hỗ trợ JPG, PNG, SVG, Kích thước tối đa 5MB",
     "video_3_2_ratio_supported_formats_mp4_maximum_size_25mb": "Video: Tỉ lệ hình 3:2, Định dạng hỗ trợ MP4, Kích thước tối đa 25MB",
     "upload_media": "Tải lên ảnh và video",
-    "done": "Hoàn thành"
+    "done": "Hoàn thành",
+    "drop_file": "Kéo thả tệp vào đây",
+    "or": "hoặc",
+    "browse": "Tải lên từ máy tính",
+    "format_info": "Định dạng hồ sơ Excel: XLS, XLSX",
+    "loading_text": "Đang trong quá trình nhập, vui lòng đợi giây lát...",
+    "total_count_label": "Tổng cộng",
+    "showing": "hiển thị",
+    "invalid_rows_label": "Các dòng đỏ có trường thiếu hoặc không đúng định dạng",
+    "reupload_button_label": "Chọn file khác",
+    "download_template_label": "Tải mẫu tại đây",
+    "here_label": "ở đây",
+    "importing_button_label": "Đang nhập...",
+    "import_button_label": "Nhập dữ liệu",
+    "cancel_button_label": "Hủy bỏ"
   },
   "auth": {
     "email": "Email",
@@ -138,7 +152,8 @@
     "chon_chu_de": "Chọn chủ đề",
     "da_luu_nháp_thong_tin": "Đã lưu nháp thông tin",
     "nhap_bang_excel": "Nhập bằng excel",
-    "tam_dung": "Tạm dừng"
+    "tam_dung": "Tạm dừng",
+    "vui_long_nhap_du_lieu_dia_diem_du_lich_bang_excel": "Vui lòng nhập dữ liệu địa điểm du lịch bằng Excel"
   },
   "accommodations": {
     "stt": "STT",
@@ -190,7 +205,20 @@
     "thanh_cong": "Thành công",
     "da_xoa_thanh_cong": "Xóa thành công",
     "cap_nhat_thanh_cong": "Cập nhật thành công",
-    "tao_moi_thanh_cong": "Tạo mới thành công"
+    "tao_moi_thanh_cong": "Tạo mới thành công",
+    "nhap_bang_excel": "Nhập bằng excel",
+    "thong_bao": "Thông báo",
+    "tinh_nang_luu_nhap_dang_duoc_phat_trien": "Feature save draft is being developed",
+    "cap_nhat": "Cập nhật",
+    "vui_long_nhap_dia_chi": "Vui lòng nhập địa chỉ",
+    "vui_long_nhap_dia_chi_cu_the": "Vui lòng nhập địa chỉ cụ thể",
+    "vui_long_nhap_xa_phuong": "Vui lòng nhập xã/phường",
+    "vui_long_nhap_tinh_thanh": "Vui lòng nhập tỉnh/thành phố",
+    "vui_long_nhap_anh": "Vui lòng nhập ảnh",
+    "vui_long_nhap_noi_dung": "Vui lòng nhập nội dung",
+    "vui_long_nhap_mo_ta_chi_tiet": "Vui lòng nhập mô tả chi tiết",
+    "vui_long_nhap_link_dia_diem": "Vui lòng nhập link địa điểm",
+    "vui_long_tai_len_phuong_tien": "Vui lòng tải lên phương tiện"
   },
   "sharedPosts": {
     "tat_ca_chu_de": "Tất cả chủ đề",

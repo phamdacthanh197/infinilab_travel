@@ -11,7 +11,7 @@ export interface AccommodationDto {
   ward?: string
   description?: string
   images?: string[]
-  status: 'active' | 'inactive' | 'pending'
+  status: 'active' | 'inactive' | 'draft'
   createdAt?: string
   updatedAt?: string
 }
@@ -34,11 +34,11 @@ export interface AccommodationUpdateRequestDto {
   ward?: string
   description?: string
   images?: string[]
-  status?: 'active' | 'inactive' | 'pending'
+  status?: 'active' | 'inactive' | 'draft'
 }
 
 export interface AccommodationListQueryParams extends PaginationRequest {
-  status?: 'active' | 'inactive' | 'pending'
+  status?: 'active' | 'inactive' | 'draft'
   search?: string
 }
 
@@ -108,6 +108,10 @@ export class AccommodationService extends BaseApiService {
     // config?: RequestConfig
   ): Promise<ResponseDto<{ id: string }>> => {
     return accommodationMockService.suspend(id)
+  }
+
+  bulkCreate = async (dataList: AccommodationCreateRequestDto[]): Promise<ResponseDto<{ count: number }>> => {
+    return accommodationMockService.bulkCreate(dataList)
   }
 }
 

@@ -178,6 +178,13 @@ export class TouristDestinationService extends BaseApiService {
     // Use mock service for now
     return touristDestinationMockService.suspend(id)
   }
+
+  /**
+   * Bulk create tourist destinations from Excel import
+   */
+  bulkCreate = async (dataList: TouristDestinationCreateRequestDto[]): Promise<ResponseDto<{ count: number }>> => {
+    return touristDestinationMockService.bulkCreate(dataList)
+  }
 }
 
 export const touristDestinationService = new TouristDestinationService()

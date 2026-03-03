@@ -389,5 +389,38 @@ export const touristDestinationMockService = {
       message: 'Suspended successfully',
       data: { id }
     }
+  },
+
+  bulkCreate: async (dataList: TouristDestinationCreateRequestDto[]): Promise<ResponseDto<{ count: number }>> => {
+    await new Promise(resolve => setTimeout(resolve, 500))
+
+    const storageData = getStorageData()
+
+    const newItems: TouristDestinationDto[] = dataList.map(data => ({
+      id: String(Date.now()) + Math.random().toString(36).substr(2, 5),
+      name: data.name,
+      address: data.address,
+      province: data.province,
+      ward: data.ward,
+      topic: data.topic,
+      description: data.description,
+      images: data.images ?? [],
+      googleMapLink: data.googleMapLink,
+      operatingTime: data.operatingTime,
+      price: data.price,
+      amenities: data.amenities,
+      contactPhone: data.contactPhone,
+      status: 'draft',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString()
+    }))
+
+    setStorageData([...newItems, ...storageData])
+
+    return {
+      statusCode: 201,
+      message: 'Bulk created successfully',
+      data: { count: newItems.length }
+    }
   }
 }
