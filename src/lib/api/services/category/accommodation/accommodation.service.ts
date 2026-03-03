@@ -5,12 +5,18 @@ import { accommodationMockService } from '@/lib/mock/accommodation.mock'
 export interface AccommodationDto {
   id: string
   name: string
+  type?: string
   phoneNumber?: string
   address?: string
   province?: string
   ward?: string
   description?: string
   images?: string[]
+  link?: string
+  openingTime?: string
+  closingTime?: string
+  priceList?: string
+  amenities?: string
   status: 'active' | 'inactive' | 'draft'
   createdAt?: string
   updatedAt?: string
@@ -18,22 +24,34 @@ export interface AccommodationDto {
 
 export interface AccommodationCreateRequestDto {
   name: string
+  type?: string
   phoneNumber?: string
   address?: string
   province?: string
   ward?: string
   description?: string
   images?: string[]
+  link?: string
+  openingTime?: string
+  closingTime?: string
+  priceList?: string
+  amenities?: string
 }
 
 export interface AccommodationUpdateRequestDto {
   name?: string
+  type?: string
   phoneNumber?: string
   address?: string
   province?: string
   ward?: string
   description?: string
   images?: string[]
+  link?: string
+  openingTime?: string
+  closingTime?: string
+  priceList?: string
+  amenities?: string
   status?: 'active' | 'inactive' | 'draft'
 }
 

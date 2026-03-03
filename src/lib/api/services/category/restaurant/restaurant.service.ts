@@ -2,6 +2,7 @@ import { BaseApiService } from '../../base.service'
 import type { PaginationRequest, ResponseDto, ResponsePagingDto } from '../../../types/common'
 import { restaurantMockService } from '@/lib/mock/restaurant.mock'
 import type { RestaurantDto } from '@/lib/mock/restaurant.mock'
+import type { RestaurantExcelRowData } from '@/types/excel-import/restaurant-excel.types'
 
 export interface RestaurantCreateRequestDto {
   name: string
@@ -60,6 +61,10 @@ export class RestaurantService extends BaseApiService {
 
   suspend = async (id: string): Promise<ResponseDto<{ id: string }>> => {
     return restaurantMockService.suspend(id)
+  }
+
+  bulkCreate = async (dataList: RestaurantCreateRequestDto[]): Promise<ResponseDto<{ count: number }>> => {
+    return restaurantMockService.bulkCreate(dataList)
   }
 }
 

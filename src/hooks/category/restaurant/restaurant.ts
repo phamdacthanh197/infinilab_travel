@@ -81,3 +81,14 @@ export const useSuspendRestaurant = () => {
     }
   })
 }
+
+export const useBulkCreateRestaurant = () => {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: (dataList: RestaurantCreateRequestDto[]) => restaurantService.bulkCreate(dataList),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [QUERY_KEY] })
+    }
+  })
+}

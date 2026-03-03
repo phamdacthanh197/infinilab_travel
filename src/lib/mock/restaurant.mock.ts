@@ -183,5 +183,27 @@ export const restaurantMockService = {
 
   suspend: async (id: string): Promise<ResponseDto<{ id: string }>> => {
     return restaurantMockService.update(id, { status: 'inactive' })
+  },
+
+  bulkCreate: async (dataList: any[]): Promise<ResponseDto<{ count: number }>> => {
+    await new Promise(resolve => setTimeout(resolve, 500))
+
+    const items = getRestaurants()
+
+    const newItems = dataList.map((data, index) => ({
+      ...data,
+      id: Math.random().toString(36).substring(7) + index,
+      status: 'active',
+      createdAt: new Date().toISOString()
+    }))
+
+    items.unshift(...newItems)
+    saveRestaurants(items)
+
+    return {
+      statusCode: 201,
+      message: 'Success',
+      data: { count: newItems.length }
+    }
   }
 }

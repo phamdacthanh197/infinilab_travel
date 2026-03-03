@@ -726,7 +726,10 @@
     "ngay_tao": "Created At",
     "xem_chi_tiet": "View Details",
     "email": "Email",
-    "chi_tiet_nha_hang": "Restaurant Details"
+    "chi_tiet_nha_hang": "Restaurant Details",
+    "da_nhap_x_nha_hang_thanh_cong": "Successfully imported {count} restaurants",
+    "nhap_bang_excel": "Import by Excel",
+    "nhap_bang_excel_mo_ta": "Please import restaurant data by Excel"
   },
   "dashboard": {
     "luot_truy_cap": "Total Visits",

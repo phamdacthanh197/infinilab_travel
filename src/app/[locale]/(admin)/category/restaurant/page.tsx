@@ -1,12 +1,14 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 import {
   Box,
   Button,
+  ButtonGroup,
   IconButton,
   InputAdornment,
+  Menu,
   MenuItem,
   Paper,
   Switch,
@@ -27,23 +29,46 @@ import ChipStatus from '@/components/share/ChipStatus'
 import { StatsSummary } from '@/components/share/StatsSummary'
 import CustomIconButton from '@/@core/components/mui/IconButton'
 import { usePagination } from '@/hooks/common/pagination'
-import { useRestaurants } from '@/hooks/category/restaurant/restaurant'
-import type { RestaurantDto, RestaurantListQueryParams } from '@/lib/api/services/category/restaurant/restaurant.service'
+import { useRestaurants, useBulkCreateRestaurant } from '@/hooks/category/restaurant/restaurant'
+import type {
+  RestaurantDto,
+  RestaurantListQueryParams
+} from '@/lib/api/services/category/restaurant/restaurant.service'
 import DateTime from '@/utils/date-time'
 import { Link as NextLink } from '@/i18n/navigation'
 import { ROUTES } from '@/constants/routes'
+import ImportExcelDialog from '@/components/share/ImportExcelDialog'
+import {
+  RESTAURANT_EXCEL_COLUMNS_CONFIG,
+  isRestaurantRowInvalid,
+  mapRestaurantExcelRowToDto,
+  type RestaurantExcelRowData
+} from '@/types/excel-import/restaurant-excel.types'
+import { useAppActions } from '@/utils/use-app-actions'
 
 import { useActions } from './action'
 
 type Row = RestaurantDto
 
 export default function Page() {
-
-
   const { handleDelete, handleSuspend, handleActivate, loading: actionLoading } = useActions()
 
-  const { page, rowsPerPage, searchTerm, debouncedSearchTerm, setPage, setRowsPerPage, setSearchTerm } =
-    usePagination()
+  const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
+  const openMenu = Boolean(anchorEl)
+  const [importDialogOpen, setImportDialogOpen] = useState(false)
+
+  const { mutateAsync: bulkCreate } = useBulkCreateRestaurant()
+  const { showNotification } = useAppActions()
+
+  const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    setAnchorEl(event.currentTarget)
+  }
+
+  const handleMenuClose = () => {
+    setAnchorEl(null)
+  }
+
+  const { page, rowsPerPage, searchTerm, debouncedSearchTerm, setPage, setRowsPerPage, setSearchTerm } = usePagination()
 
   const [statusFilter, setStatusFilter] = useState<'active' | 'inactive' | 'pending' | 'all'>('all')
 
@@ -51,7 +76,7 @@ export default function Page() {
     page: page + 1,
     perPage: rowsPerPage,
     search: debouncedSearchTerm || undefined,
-    status: statusFilter === 'all' ? undefined : statusFilter,
+    status: statusFilter === 'all' ? undefined : statusFilter
   }
 
   const { data, isFetching: loadingTable, refetch } = useRestaurants(params)
@@ -81,7 +106,7 @@ export default function Page() {
         total: allData.length,
         totalNew: allData.filter(item => item.createdAt && new Date(item.createdAt) >= thirtyDaysAgo).length,
         totalActive: allData.filter(item => item.status === 'active').length,
-        totalInactive: allData.filter(item => item.status === 'inactive' || item.status === 'pending').length,
+        totalInactive: allData.filter(item => item.status === 'inactive' || item.status === 'pending').length
       }
     } catch (error) {
       return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 }
@@ -124,29 +149,29 @@ export default function Page() {
         iconBg: '#F3F4F6',
         iconColor: 'text-gray-900',
         icon: 'tabler-shopping-bag',
-        showDivider: true,
+        showDivider: true
       },
       {
         value: statsData.totalNew,
         label: t('moi_30_ngay_gan_nhat'),
         iconBg: '#DBEAFF',
         iconColor: 'text-blue-600',
-        icon: 'tabler-clock-hour-4',
+        icon: 'tabler-clock-hour-4'
       },
       {
         value: statsData.totalActive,
         label: t('dang_hoat_dong'),
         iconBg: '#D1FAE5',
         iconColor: 'text-green-600',
-        icon: 'tabler-circle-check',
+        icon: 'tabler-circle-check'
       },
       {
         value: statsData.totalInactive,
         label: t('chua_duyet'),
         iconBg: '#FEE2E2',
         iconColor: 'text-red-600',
-        icon: 'tabler-ban',
-      },
+        icon: 'tabler-ban'
+      }
     ]
   }, [statsData, t])
 
@@ -158,7 +183,7 @@ export default function Page() {
     { width: 140, label: t('so_dien_thoai') },
     { width: 140, align: 'center', label: t('ngay_tao') },
     { width: 140, align: 'center', label: t('trang_thai') },
-    { width: 140, align: 'right', label: '' },
+    { width: 140, align: 'right', label: '' }
   ]
 
   const renderRow = (row: Row, idx: number) => {
@@ -167,68 +192,60 @@ export default function Page() {
 
     return (
       <TableRow key={row.id} hover sx={{ height: 50 }}>
-        <TableCell align="center" padding="none">
+        <TableCell align='center' padding='none'>
           {globalIndex}
         </TableCell>
-        <TableCell padding="none">
-          <Tooltip title={row.name} placement="top">
-            <Typography color="text.primary" variant="body1" className="w-[250px] truncate">
+        <TableCell padding='none'>
+          <Tooltip title={row.name} placement='top'>
+            <Typography color='text.primary' variant='body1' className='w-[250px] truncate'>
               {row.name}
             </Typography>
           </Tooltip>
         </TableCell>
-        <TableCell padding="none">
-          <Tooltip title={row.address || '-'} placement="top">
-            <Typography variant="body2" color="text.secondary" className="w-[200px] truncate">
+        <TableCell padding='none'>
+          <Tooltip title={row.address || '-'} placement='top'>
+            <Typography variant='body2' color='text.secondary' className='w-[200px] truncate'>
               {row.address || '-'}
             </Typography>
           </Tooltip>
         </TableCell>
-        <TableCell padding="none">
-          <Tooltip title={row.email || '-'} placement="top">
-            <Typography variant="body2" color="text.secondary" className="w-[220px] truncate">
+        <TableCell padding='none'>
+          <Tooltip title={row.email || '-'} placement='top'>
+            <Typography variant='body2' color='text.secondary' className='w-[220px] truncate'>
               {row.email || '-'}
             </Typography>
           </Tooltip>
         </TableCell>
-        <TableCell padding="none">
-          <Tooltip title={row.phoneNumber || '-'} placement="top">
-            <Typography variant="body2" color="text.secondary" className="w-[140px] truncate">
+        <TableCell padding='none'>
+          <Tooltip title={row.phoneNumber || '-'} placement='top'>
+            <Typography variant='body2' color='text.secondary' className='w-[140px] truncate'>
               {row.phoneNumber || '-'}
             </Typography>
           </Tooltip>
         </TableCell>
-        <TableCell align="center" padding="none">
-          <Typography variant="body2">
-            {row.createdAt ? DateTime.format(row.createdAt) : '-'}
-          </Typography>
+        <TableCell align='center' padding='none'>
+          <Typography variant='body2'>{row.createdAt ? DateTime.format(row.createdAt) : '-'}</Typography>
         </TableCell>
-        <TableCell align="center" padding="none">
+        <TableCell align='center' padding='none'>
           <ChipStatus status={row.status} />
         </TableCell>
-        <TableCell align="right" padding="none">
-          <Box display="flex" gap={0.5} justifyContent="flex-end">
-            <Tooltip placement="top" title={isActive ? t('khoa') : t('mo_khoa')}>
+        <TableCell align='right' padding='none'>
+          <Box display='flex' gap={0.5} justifyContent='flex-end'>
+            <Tooltip placement='top' title={isActive ? t('khoa') : t('mo_khoa')}>
               <Switch
                 checked={isActive}
                 onChange={() => handleToggleItemStatus(row)}
                 disabled={actionLoading.activating || actionLoading.suspending}
               />
             </Tooltip>
-            <Tooltip placement="top" title={t('sua')}>
-              <IconButton
-                component={NextLink}
-                href={ROUTES.CATEGORY.RESTAURANT.EDIT(row.id)}
-              >
-                <i className="tabler-edit" />
+            <Tooltip placement='top' title={t('sua')}>
+              <IconButton component={NextLink} href={ROUTES.CATEGORY.RESTAURANT.EDIT(row.id)}>
+                <i className='tabler-edit' />
               </IconButton>
             </Tooltip>
-            <Tooltip placement="top" title={t('xoa')}>
-              <IconButton
-                onClick={() => handleDeleteItem(row)}
-                loading={actionLoading.deleting}
-              >
-                <i className="tabler-trash" />
+            <Tooltip placement='top' title={t('xoa')}>
+              <IconButton onClick={() => handleDeleteItem(row)} loading={actionLoading.deleting}>
+                <i className='tabler-trash' />
               </IconButton>
             </Tooltip>
           </Box>
@@ -238,17 +255,20 @@ export default function Page() {
   }
 
   const headerLeft = (
-    <Box display="flex" gap={2}
+    <Box
+      display='flex'
+      gap={2}
       sx={{
         flexDirection: { xs: 'column', md: 'row' },
         width: { xs: '100%', md: 'auto' }
-      }}>
+      }}
+    >
       <CustomTextField
         slotProps={{
           input: {
             startAdornment: (
-              <InputAdornment position="start">
-                <i className="tabler-search" />
+              <InputAdornment position='start'>
+                <i className='tabler-search' />
               </InputAdornment>
             )
           }
@@ -270,72 +290,115 @@ export default function Page() {
         }}
         sx={{ minWidth: 150 }}
       >
-        <MenuItem value="all">{t('tat_ca_trang_thai')}</MenuItem>
-        <MenuItem value="active">{t('hoat_dong')}</MenuItem>
-        <MenuItem value="pending">{t('chua_duyet')}</MenuItem>
-        <MenuItem value="inactive">{t('tam_dung')}</MenuItem>
+        <MenuItem value='all'>{t('tat_ca_trang_thai')}</MenuItem>
+        <MenuItem value='active'>{t('hoat_dong')}</MenuItem>
+        <MenuItem value='pending'>{t('chua_duyet')}</MenuItem>
+        <MenuItem value='inactive'>{t('tam_dung')}</MenuItem>
       </CustomTextField>
     </Box>
   )
 
+  const handleImportRestaurant = async (validRows: RestaurantExcelRowData[]) => {
+    const dtoList = validRows.map(mapRestaurantExcelRowToDto)
+
+    await bulkCreate(dtoList)
+    refetch()
+    showNotification({
+      title: t('thanh_cong'),
+      message: t('da_nhap_x_nha_hang_thanh_cong', { count: dtoList.length })
+    })
+  }
+
   const headerRight = (
-    <>
-      <CustomIconButton
-        component={NextLink}
-        href={ROUTES.CATEGORY.RESTAURANT.CREATE}
-        variant="contained"
-        className="flex md:hidden"
-        color="primary"
-        sx={{ width: { xs: '100%', md: 'auto' } }}
+    <Box display='flex' alignItems='center'>
+      <ButtonGroup variant='contained' color='primary' sx={{ height: 40, borderRadius: 2 }}>
+        <Button
+          component={NextLink}
+          href={ROUTES.CATEGORY.RESTAURANT.CREATE}
+          startIcon={<i className='tabler-plus' />}
+          sx={{ px: 4, textTransform: 'none', fontWeight: 500 }}
+        >
+          {t('them_moi')}
+        </Button>
+        <Button size='small' sx={{ minWidth: 40, p: 0 }} onClick={handleMenuClick}>
+          <i className='tabler-chevron-down' />
+        </Button>
+      </ButtonGroup>
+      <Menu
+        anchorEl={anchorEl}
+        open={openMenu}
+        onClose={handleMenuClose}
+        anchorOrigin={{
+          vertical: 'bottom',
+          horizontal: 'right'
+        }}
+        transformOrigin={{
+          vertical: 'top',
+          horizontal: 'right'
+        }}
+        sx={{
+          '& .MuiPaper-root': {
+            borderRadius: 2,
+            mt: 1,
+            minWidth: 180,
+            boxShadow: '0px 4px 18px 0px rgba(15, 20, 34, 0.1)'
+          }
+        }}
       >
-        <i className="tabler-plus" />
-      </CustomIconButton>
-      <Button
-        component={NextLink}
-        href={ROUTES.CATEGORY.RESTAURANT.CREATE}
-        variant="contained"
-        startIcon={<i className="tabler-plus" />}
-        color="primary"
-        className="hidden md:flex"
-        sx={{ width: { xs: '100%', md: 175 }, height: 40 }}
-      >
-        {t('them_moi')}
-      </Button>
-    </>
+        <MenuItem
+          onClick={() => {
+            handleMenuClose()
+            setImportDialogOpen(true)
+          }}
+          sx={{ gap: 2 }}
+        >
+          <i className='tabler-file-import' style={{ fontSize: '1.25rem', color: '#7367F0' }} />
+          <Typography color='primary.main'>{t('nhap_bang_excel')}</Typography>
+        </MenuItem>
+        <MenuItem
+          component={NextLink}
+          href={ROUTES.CATEGORY.RESTAURANT.CREATE}
+          onClick={handleMenuClose}
+          sx={{ gap: 2 }}
+        >
+          <i className='tabler-file-plus' style={{ fontSize: '1.25rem' }} />
+          <Typography>{t('them_moi')}</Typography>
+        </MenuItem>
+      </Menu>
+    </Box>
   )
 
   return (
-    <Box display="flex" flexDirection="column" gap={4} flex={1}>
-
-      <Box display="flex" alignItems="center" gap={1}>
-        <Typography variant="body2" color="text.secondary">
+    <Box display='flex' flexDirection='column' gap={4} flex={1}>
+      <Box display='flex' alignItems='center' gap={1}>
+        <Typography variant='body2' color='text.secondary'>
           {t('quan_ly_danh_muc')}
         </Typography>
-        <Typography variant="body2" color="text.secondary">
+        <Typography variant='body2' color='text.secondary'>
           /
         </Typography>
-        <Typography variant="body2" fontWeight={700} color="text.primary">
+        <Typography variant='body2' fontWeight={700} color='text.primary'>
           {t('nha_hang_quan_an')}
         </Typography>
       </Box>
 
-      <Box display="flex" flexDirection="column" gap={6} flex={1}>
+      <Box display='flex' flexDirection='column' gap={6} flex={1}>
         <Box>
-          <Box className="hidden xl:block">
+          <Box className='hidden xl:block'>
             <StatsSummary stats={stats} />
           </Box>
-          <Box className="grid grid-cols-1 md:grid-cols-2 gap-4 xl:hidden">
+          <Box className='grid grid-cols-1 md:grid-cols-2 gap-4 xl:hidden'>
             {stats.map((stat, index) => (
               <StatsSummary key={index} stats={[{ ...stat, showDivider: false }]} />
             ))}
           </Box>
         </Box>
 
-        <Paper className="flex flex-col flex-1 p-0 common-paper" elevation={0}>
+        <Paper className='flex flex-col flex-1 p-0 common-paper' elevation={0}>
           <Box p={6} pb={0}>
             <ContentHeader title={t('danh_sach_nha_hang')} left={headerLeft} right={headerRight} />
           </Box>
-          <Box flex={1} display="flex" flexDirection="column">
+          <Box flex={1} display='flex' flexDirection='column'>
             <ContentTable
               columns={columns}
               rows={tableData ?? []}
@@ -357,6 +420,16 @@ export default function Page() {
           </Box>
         </Paper>
       </Box>
+
+      <ImportExcelDialog<RestaurantExcelRowData>
+        open={importDialogOpen}
+        onClose={() => setImportDialogOpen(false)}
+        title={t('nhap_bang_excel')}
+        description={t('nhap_bang_excel_mo_ta')}
+        columns={RESTAURANT_EXCEL_COLUMNS_CONFIG}
+        onImport={handleImportRestaurant}
+        isRowInvalid={isRestaurantRowInvalid}
+      />
     </Box>
   )
 }
