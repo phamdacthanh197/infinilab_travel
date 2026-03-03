@@ -208,8 +208,6 @@
     "cap_nhat": "Update",
     "vui_long_nhap_dia_chi": "Please enter address",
     "vui_long_nhap_dia_chi_cu_the": "Please enter specific address",
-    "vui_long_nhap_xa_phuong": "Please enter ward/commune",
-    "vui_long_nhap_tinh_thanh": "Please enter province/city",
     "vui_long_nhap_anh": "Please enter images",
     "vui_long_nhap_noi_dung": "Please enter content",
     "vui_long_nhap_mo_ta_chi_tiet": "Please enter detailed description",
@@ -729,7 +727,16 @@
     "chi_tiet_nha_hang": "Restaurant Details",
     "da_nhap_x_nha_hang_thanh_cong": "Successfully imported {count} restaurants",
     "nhap_bang_excel": "Import by Excel",
-    "nhap_bang_excel_mo_ta": "Please import restaurant data by Excel"
+    "nhap_bang_excel_mo_ta": "Please import restaurant data by Excel",
+    "cap_nhat": "Update",
+    "vui_long_nhap_dia_chi": "Please enter address",
+    "vui_long_nhap_link_dia_diem": "Please enter location link",
+    "vui_long_tai_len_phuong_tien": "Please upload media",
+    "vui_long_nhap_mo_ta_chi_tiet": "Please enter detailed description",
+    "vui_long_nhap_chu_de": "Please enter topic",
+    "chon_chu_de": "Select topic",
+    "chon_loai_hinh": "Select category",
+    "chon_tinh_thanh": "Select province/city"
   },
   "dashboard": {
     "luot_truy_cap": "Total Visits",

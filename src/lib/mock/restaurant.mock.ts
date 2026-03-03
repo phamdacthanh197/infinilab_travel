@@ -4,12 +4,15 @@ export interface RestaurantDto {
   id: string
   name: string
   type: string
-  email?: string
   phoneNumber?: string
   address?: string
   description?: string
   images?: string[]
-  status: 'active' | 'inactive' | 'pending'
+  googleMapLink?: string
+  operatingTime?: string
+  price?: string
+  amenities?: string[]
+  status: 'active' | 'inactive' | 'pending' | 'draft'
   createdAt?: string
   updatedAt?: string
 }
@@ -41,7 +44,6 @@ if (typeof window !== 'undefined' && !localStorage.getItem(STORAGE_KEY)) {
       id: '1',
       name: 'Nhà hàng Sen Tây Hồ',
       type: 'nha_hang',
-      email: 'contact@sentayho.com',
       phoneNumber: '02437199242',
       address: '614 Lạc Long Quân, Tây Hồ, Hà Nội',
       description: 'Nhà hàng buffet nổi tiếng tại Hà Nội.',
@@ -52,7 +54,6 @@ if (typeof window !== 'undefined' && !localStorage.getItem(STORAGE_KEY)) {
       id: '2',
       name: 'Nhà hàng Ngon',
       type: 'quan_an',
-      email: 'info@quannhangon.com.vn',
       phoneNumber: '02439428162',
       address: '18 Phan Bội Châu, Hoàn Kiếm, Hà Nội',
       description: 'Nơi hội tụ tinh hoa ẩm thực ba miền.',

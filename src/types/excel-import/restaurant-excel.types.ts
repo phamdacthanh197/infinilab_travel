@@ -4,7 +4,6 @@ export type RestaurantExcelRowData = BaseImportPreviewDto & {
   'TÊN NHÀ HÀNG': string
   'LOẠI HÌNH': string
   'SỐ ĐIỆN THOẠI'?: string
-  EMAIL?: string
   'ĐỊA CHỈ': string
   'MÔ TẢ': string
   [key: string]: any
@@ -21,7 +20,6 @@ export const RESTAURANT_EXCEL_COLUMNS_CONFIG: ExcelColumnConfig<RestaurantExcelR
   { key: 'TÊN NHÀ HÀNG', label: 'Tên nhà hàng' },
   { key: 'LOẠI HÌNH', label: 'Loại hình' },
   { key: 'SỐ ĐIỆN THOẠI', label: 'Số điện thoại' },
-  { key: 'EMAIL', label: 'Email' },
   { key: 'ĐỊA CHỈ', label: 'Địa chỉ' },
   { key: 'MÔ TẢ', label: 'Mô tả' }
 ]
@@ -42,7 +40,6 @@ export function mapRestaurantExcelRowToDto(row: RestaurantExcelRowData): {
   name: string
   type: string
   phoneNumber?: string
-  email?: string
   address: string
   description: string
 } {
@@ -50,7 +47,6 @@ export function mapRestaurantExcelRowToDto(row: RestaurantExcelRowData): {
     name: String(row['TÊN NHÀ HÀNG']).trim(),
     type: String(row['LOẠI HÌNH']).trim(),
     phoneNumber: row['SỐ ĐIỆN THOẠI'] ? String(row['SỐ ĐIỆN THOẠI']).trim() : undefined,
-    email: row['EMAIL'] ? String(row['EMAIL']).trim() : undefined,
     address: String(row['ĐỊA CHỈ']).trim(),
     description: String(row['MÔ TẢ']).trim()
   }

@@ -2,31 +2,36 @@ import { BaseApiService } from '../../base.service'
 import type { PaginationRequest, ResponseDto, ResponsePagingDto } from '../../../types/common'
 import { restaurantMockService } from '@/lib/mock/restaurant.mock'
 import type { RestaurantDto } from '@/lib/mock/restaurant.mock'
-import type { RestaurantExcelRowData } from '@/types/excel-import/restaurant-excel.types'
 
 export interface RestaurantCreateRequestDto {
   name: string
   type: string
-  email?: string
   phoneNumber?: string
   address?: string
   description?: string
   images?: string[]
+  googleMapLink?: string
+  operatingTime?: string
+  price?: string
+  amenities?: string[]
 }
 
 export interface RestaurantUpdateRequestDto {
   name?: string
   type?: string
-  email?: string
   phoneNumber?: string
   address?: string
   description?: string
   images?: string[]
-  status?: 'active' | 'inactive' | 'pending'
+  googleMapLink?: string
+  operatingTime?: string
+  price?: string
+  amenities?: string[]
+  status?: 'active' | 'inactive' | 'pending' | 'draft'
 }
 
 export interface RestaurantListQueryParams extends PaginationRequest {
-  status?: 'active' | 'inactive' | 'pending'
+  status?: 'active' | 'inactive' | 'pending' | 'draft'
   search?: string
 }
 

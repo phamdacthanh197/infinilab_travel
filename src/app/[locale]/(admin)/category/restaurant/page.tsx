@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 
 import {
   Box,
@@ -27,7 +27,6 @@ import ContentTable from '@/components/share/ContentTable'
 import CustomTextField from '@core/components/mui/TextField'
 import ChipStatus from '@/components/share/ChipStatus'
 import { StatsSummary } from '@/components/share/StatsSummary'
-import CustomIconButton from '@/@core/components/mui/IconButton'
 import { usePagination } from '@/hooks/common/pagination'
 import { useRestaurants, useBulkCreateRestaurant } from '@/hooks/category/restaurant/restaurant'
 import type {
@@ -179,7 +178,6 @@ export default function Page() {
     { width: 60, align: 'center', label: t('stt') },
     { width: 250, label: t('ten_nha_hang') },
     { width: 200, label: t('dia_chi') },
-    { width: 220, label: t('email') },
     { width: 140, label: t('so_dien_thoai') },
     { width: 140, align: 'center', label: t('ngay_tao') },
     { width: 140, align: 'center', label: t('trang_thai') },
@@ -206,13 +204,6 @@ export default function Page() {
           <Tooltip title={row.address || '-'} placement='top'>
             <Typography variant='body2' color='text.secondary' className='w-[200px] truncate'>
               {row.address || '-'}
-            </Typography>
-          </Tooltip>
-        </TableCell>
-        <TableCell padding='none'>
-          <Tooltip title={row.email || '-'} placement='top'>
-            <Typography variant='body2' color='text.secondary' className='w-[220px] truncate'>
-              {row.email || '-'}
             </Typography>
           </Tooltip>
         </TableCell>

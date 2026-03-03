@@ -736,7 +736,16 @@
     "chi_tiet_nha_hang": "Chi tiết nhà hàng",
     "da_nhap_x_nha_hang_thanh_cong": "Đã nhập {count} nhà hàng thành công",
     "nhap_bang_excel": "Nhập bằng Excel",
-    "nhap_bang_excel_mo_ta": "Vui lòng nhập dữ liệu nhà hàng bằng Excel"
+    "nhap_bang_excel_mo_ta": "Vui lòng nhập dữ liệu nhà hàng bằng Excel",
+    "cap_nhat": "Cập nhật",
+    "vui_long_nhap_dia_chi": "Vui lòng nhập địa chỉ",
+    "vui_long_nhap_link_dia_diem": "Vui lòng nhập link địa điểm",
+    "vui_long_tai_len_phuong_tien": "Vui lòng tải lên phương tiện",
+    "vui_long_nhap_mo_ta_chi_tiet": "Vui lòng nhập mô tả chi tiết",
+    "vui_long_nhap_chu_de": "Vui lòng nhập chủ đề",
+    "chon_chu_de": "Chọn chủ đề",
+    "chon_loai_hinh": "Chọn loại hình",
+    "chon_tinh_thanh": "Chọn tỉnh/thành phố"
   },
   "dashboard": {
     "luot_truy_cap": "Lượt Truy cập",
