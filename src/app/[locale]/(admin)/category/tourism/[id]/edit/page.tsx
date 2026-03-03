@@ -85,8 +85,8 @@ export default function Page() {
       description: '',
       images: [],
       operatingTimeEnabled: true,
-      operatingTimeStart: new Date(new Date().setHours(8, 0, 0, 0)),
-      operatingTimeEnd: new Date(new Date().setHours(17, 0, 0, 0)),
+      operatingTimeStart: undefined,
+      operatingTimeEnd: undefined,
       priceEnabled: true,
       price: '',
       amenitiesEnabled: true,
@@ -98,6 +98,21 @@ export default function Page() {
   })
 
   const { displayError } = useDisplayApiError(setError)
+
+  useEffect(() => {
+    const defaultStart = new Date()
+
+    defaultStart.setHours(8, 0, 0, 0)
+    const defaultEnd = new Date()
+
+    defaultEnd.setHours(17, 0, 0, 0)
+
+    reset(prev => ({
+      ...prev,
+      operatingTimeStart: prev.operatingTimeStart || defaultStart,
+      operatingTimeEnd: prev.operatingTimeEnd || defaultEnd
+    }))
+  }, [reset])
 
   // Hydrate data from API
   useEffect(() => {
@@ -205,7 +220,8 @@ export default function Page() {
       operatingTime: formattedOperatingTime,
       price: values.priceEnabled ? values.price : undefined,
       amenities: values.amenitiesEnabled ? values.amenities : [],
-      contactPhone: values.contactPhoneEnabled ? values.contactPhone : undefined
+      contactPhone: values.contactPhoneEnabled ? values.contactPhone : undefined,
+      status: 'active'
     }
   }
 
@@ -373,6 +389,7 @@ export default function Page() {
                     <MediaUpload
                       label={
                         <Typography
+                          component='span'
                           variant='inherit'
                           sx={{
                             fontWeight: 500,

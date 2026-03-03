@@ -53,15 +53,10 @@ export default function Page() {
   const { handleDelete, handleSuspend, handleActivate, loading: actionLoading } = useActions()
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null)
   const openMenu = Boolean(anchorEl)
-  const [mounted, setMounted] = useState(false)
   const [importDialogOpen, setImportDialogOpen] = useState(false)
 
   const { mutateAsync: bulkCreate } = useBulkCreateTouristDestination()
   const { showNotification } = useAppActions()
-
-  useEffect(() => {
-    setMounted(true)
-  }, [])
 
   const handleMenuClick = (event: React.MouseEvent<HTMLButtonElement>) => {
     setAnchorEl(event.currentTarget)
@@ -69,11 +64,6 @@ export default function Page() {
 
   const handleMenuClose = () => {
     setAnchorEl(null)
-  }
-
-  // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  const handleOpenCreate = () => {
-    handleMenuClose()
   }
 
   // State for pagination and filtering
@@ -95,16 +85,18 @@ export default function Page() {
   const tableData = data?.data ?? []
 
   // Calculate stats from all data
-  const statsData = useMemo(() => {
-    if (typeof window === 'undefined') {
-      return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 }
-    }
+  const [statsData, setStatsData] = useState({ total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 })
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return
 
     try {
       const stored = sessionStorage.getItem('tourist_destinations')
 
       if (!stored) {
-        return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 }
+        setStatsData({ total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 })
+
+        return
       }
 
       const allData: TouristDestinationDto[] = JSON.parse(stored)
@@ -112,16 +104,15 @@ export default function Page() {
 
       thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30)
 
-      return {
+      setStatsData({
         total: allData.length,
         totalNew: allData.filter(item => item.createdAt && new Date(item.createdAt) >= thirtyDaysAgo).length,
         totalActive: allData.filter(item => item.status === 'active').length,
         totalInactive: allData.filter(item => item.status === 'inactive').length
-      }
+      })
     } catch (error) {
-      return { total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 }
+      setStatsData({ total: 0, totalNew: 0, totalActive: 0, totalInactive: 0 })
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data])
 
   const handleDeleteItem = async (data: Row) => {
@@ -413,7 +404,7 @@ export default function Page() {
         open={importDialogOpen}
         onClose={() => setImportDialogOpen(false)}
         title={t('nhap_bang_excel')}
-        description='Vui lòng nhập dữ liệu địa điểm du lịch bằng Excel'
+        description={t('vui_long_nhap_du_lieu_dia_diem_du_lich_bang_excel')}
         columns={TOURISM_EXCEL_COLUMNS_CONFIG}
         onImport={handleImportTourism}
         isRowInvalid={isTourismRowInvalid}

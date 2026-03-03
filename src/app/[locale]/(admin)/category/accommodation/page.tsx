@@ -87,6 +87,8 @@ export default function Page() {
   } | null>(null)
 
   useEffect(() => {
+    if (typeof window === 'undefined') return
+
     try {
       const stored = sessionStorage.getItem('accommodations')
 

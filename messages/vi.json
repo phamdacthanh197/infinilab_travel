@@ -152,7 +152,8 @@
     "chon_chu_de": "Chọn chủ đề",
     "da_luu_nháp_thong_tin": "Đã lưu nháp thông tin",
     "nhap_bang_excel": "Nhập bằng excel",
-    "tam_dung": "Tạm dừng"
+    "tam_dung": "Tạm dừng",
+    "vui_long_nhap_du_lieu_dia_diem_du_lich_bang_excel": "Vui lòng nhập dữ liệu địa điểm du lịch bằng Excel"
   },
   "accommodations": {
     "stt": "STT",
@@ -207,7 +208,17 @@
     "tao_moi_thanh_cong": "Tạo mới thành công",
     "nhap_bang_excel": "Nhập bằng excel",
     "thong_bao": "Thông báo",
-    "tinh_nang_luu_nhap_dang_duoc_phat_trien": "Feature save draft is being developed"
+    "tinh_nang_luu_nhap_dang_duoc_phat_trien": "Feature save draft is being developed",
+    "cap_nhat": "Cập nhật",
+    "vui_long_nhap_dia_chi": "Vui lòng nhập địa chỉ",
+    "vui_long_nhap_dia_chi_cu_the": "Vui lòng nhập địa chỉ cụ thể",
+    "vui_long_nhap_xa_phuong": "Vui lòng nhập xã/phường",
+    "vui_long_nhap_tinh_thanh": "Vui lòng nhập tỉnh/thành phố",
+    "vui_long_nhap_anh": "Vui lòng nhập ảnh",
+    "vui_long_nhap_noi_dung": "Vui lòng nhập nội dung",
+    "vui_long_nhap_mo_ta_chi_tiet": "Vui lòng nhập mô tả chi tiết",
+    "vui_long_nhap_link_dia_diem": "Vui lòng nhập link địa điểm",
+    "vui_long_tai_len_phuong_tien": "Vui lòng tải lên phương tiện"
   },
   "sharedPosts": {
     "tat_ca_chu_de": "Tất cả chủ đề",

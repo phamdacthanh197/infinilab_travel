@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useEffect, useMemo } from 'react'
 
 import { Box, Button, Grid, Paper, Typography, Switch, Autocomplete, Chip } from '@mui/material'
 
@@ -68,7 +68,8 @@ export default function Page() {
     handleSubmit,
     watch,
     formState: { errors, isSubmitting },
-    setError
+    setError,
+    reset
   } = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -79,8 +80,8 @@ export default function Page() {
       description: '',
       images: [],
       operatingTimeEnabled: true,
-      operatingTimeStart: new Date(new Date().setHours(8, 0, 0, 0)),
-      operatingTimeEnd: new Date(new Date().setHours(17, 0, 0, 0)),
+      operatingTimeStart: undefined,
+      operatingTimeEnd: undefined,
       priceEnabled: true,
       price: '',
       amenitiesEnabled: true,
@@ -90,6 +91,21 @@ export default function Page() {
     },
     mode: 'onBlur'
   })
+
+  useEffect(() => {
+    const defaultStart = new Date()
+
+    defaultStart.setHours(8, 0, 0, 0)
+    const defaultEnd = new Date()
+
+    defaultEnd.setHours(17, 0, 0, 0)
+
+    reset((prev: any) => ({
+      ...prev,
+      operatingTimeStart: prev.operatingTimeStart || defaultStart,
+      operatingTimeEnd: prev.operatingTimeEnd || defaultEnd
+    }))
+  }, [reset])
 
   // Watch switches
   const operatingTimeEnabled = watch('operatingTimeEnabled')
@@ -277,6 +293,7 @@ export default function Page() {
                     <MediaUpload
                       label={
                         <Typography
+                          component='span'
                           variant='inherit'
                           sx={{
                             fontWeight: 500,

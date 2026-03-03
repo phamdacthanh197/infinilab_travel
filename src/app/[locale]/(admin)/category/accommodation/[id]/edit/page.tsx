@@ -85,8 +85,8 @@ export default function Page() {
       description: '',
       images: [],
       operatingTimeEnabled: true,
-      operatingTimeStart: new Date(new Date().setHours(8, 0, 0, 0)),
-      operatingTimeEnd: new Date(new Date().setHours(17, 0, 0, 0)),
+      operatingTimeStart: undefined,
+      operatingTimeEnd: undefined,
       priceEnabled: true,
       price: '',
       amenitiesEnabled: true,
@@ -105,9 +105,58 @@ export default function Page() {
   const { displayError } = useDisplayApiError(setError)
 
   useEffect(() => {
+    const defaultStart = new Date()
+
+    defaultStart.setHours(8, 0, 0, 0)
+    const defaultEnd = new Date()
+
+    defaultEnd.setHours(17, 0, 0, 0)
+
+    reset(prev => ({
+      ...prev,
+      operatingTimeStart: prev.operatingTimeStart || defaultStart,
+      operatingTimeEnd: prev.operatingTimeEnd || defaultEnd
+    }))
+  }, [reset])
+
+  useEffect(() => {
     const detail = accommodationRes?.data as any
 
     if (detail) {
+      let startTime: Date | undefined = undefined
+      let endTime: Date | undefined = undefined
+
+      if (detail.operatingTime) {
+        const [startStr, endStr] = detail.operatingTime.split(' - ')
+
+        const parseTime = (timeStr: string) => {
+          if (!timeStr) return undefined
+          const [time, ampm] = timeStr.split(' ')
+          const timeParts = time.split(':').map(Number)
+
+          let hours = timeParts[0]
+          const minutes = timeParts[1]
+
+          const date = new Date()
+
+          if (ampm === 'PM' && hours < 12) hours += 12
+          if (ampm === 'AM' && hours === 12) hours = 0
+          date.setHours(hours, minutes, 0, 0)
+
+          return date
+        }
+
+        startTime = parseTime(startStr)
+        endTime = parseTime(endStr)
+      }
+
+      const defaultStart = new Date()
+
+      defaultStart.setHours(8, 0, 0, 0)
+      const defaultEnd = new Date()
+
+      defaultEnd.setHours(17, 0, 0, 0)
+
       reset({
         topic: detail.topic || 'nghi-duong',
         name: detail.name ?? '',
@@ -116,8 +165,8 @@ export default function Page() {
         description: detail.description ?? '',
         images: detail.images || [],
         operatingTimeEnabled: true,
-        operatingTimeStart: new Date(new Date().setHours(8, 0, 0, 0)),
-        operatingTimeEnd: new Date(new Date().setHours(17, 0, 0, 0)),
+        operatingTimeStart: startTime || defaultStart,
+        operatingTimeEnd: endTime || defaultEnd,
         priceEnabled: true,
         price: detail.price ?? '',
         amenitiesEnabled: true,
@@ -159,7 +208,8 @@ export default function Page() {
         rawFiles: rawFiles,
         operatingTime: formattedOperatingTime,
         price: values.priceEnabled ? values.price : undefined,
-        amenities: values.amenitiesEnabled ? values.amenities : []
+        amenities: values.amenitiesEnabled ? values.amenities : [],
+        status: 'active'
       }
 
       await updateAccommodation({
@@ -349,6 +399,7 @@ export default function Page() {
                     <MediaUpload
                       label={
                         <Typography
+                          component='span'
                           variant='inherit'
                           sx={{
                             fontWeight: 500,
@@ -563,7 +614,7 @@ export default function Page() {
                     loading={isUpdating}
                     disabled={isSubmitting}
                   >
-                    {t('sua')}
+                    {t('cap_nhat')}
                   </Button>
                   <Button
                     variant='outlined'

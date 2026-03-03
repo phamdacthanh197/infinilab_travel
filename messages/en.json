@@ -149,7 +149,8 @@
     "thoi_gian_bat_dau_phai_nho_hon_ket_thuc": "Start time must be before end time",
     "chon_chu_de": "Select topic",
     "da_luu_nháp_thong_tin": "Information saved as draft",
-    "nhap_bang_excel": "Import by Excel"
+    "nhap_bang_excel": "Import by Excel",
+    "vui_long_nhap_du_lieu_dia_diem_du_lich_bang_excel": "Please enter tourism data by Excel"
   },
   "accommodations": {
     "stt": "STT",
@@ -203,7 +204,17 @@
     "tao_moi_thanh_cong": "Created successfully",
     "nhap_bang_excel": "Import by Excel",
     "thong_bao": "Notification",
-    "tinh_nang_luu_nhap_dang_duoc_phat_trien": "Feature save draft is being developed"
+    "tinh_nang_luu_nhap_dang_duoc_phat_trien": "Feature save draft is being developed",
+    "cap_nhat": "Update",
+    "vui_long_nhap_dia_chi": "Please enter address",
+    "vui_long_nhap_dia_chi_cu_the": "Please enter specific address",
+    "vui_long_nhap_xa_phuong": "Please enter ward/commune",
+    "vui_long_nhap_tinh_thanh": "Please enter province/city",
+    "vui_long_nhap_anh": "Please enter images",
+    "vui_long_nhap_noi_dung": "Please enter content",
+    "vui_long_nhap_mo_ta_chi_tiet": "Please enter detailed description",
+    "vui_long_nhap_link_dia_diem": "Please enter location link",
+    "vui_long_tai_len_phuong_tien": "Please upload media"
   },
   "sharedPosts": {
     "tat_ca_chu_de": "All Topics",
