@@ -6,26 +6,32 @@ import type { RestaurantDto } from '@/lib/mock/restaurant.mock'
 export interface RestaurantCreateRequestDto {
   name: string
   type: string
-  email?: string
   phoneNumber?: string
   address?: string
   description?: string
   images?: string[]
+  googleMapLink?: string
+  operatingTime?: string
+  price?: string
+  amenities?: string[]
 }
 
 export interface RestaurantUpdateRequestDto {
   name?: string
   type?: string
-  email?: string
   phoneNumber?: string
   address?: string
   description?: string
   images?: string[]
-  status?: 'active' | 'inactive' | 'pending'
+  googleMapLink?: string
+  operatingTime?: string
+  price?: string
+  amenities?: string[]
+  status?: 'active' | 'inactive' | 'pending' | 'draft'
 }
 
 export interface RestaurantListQueryParams extends PaginationRequest {
-  status?: 'active' | 'inactive' | 'pending'
+  status?: 'active' | 'inactive' | 'pending' | 'draft'
   search?: string
 }
 
@@ -60,6 +66,10 @@ export class RestaurantService extends BaseApiService {
 
   suspend = async (id: string): Promise<ResponseDto<{ id: string }>> => {
     return restaurantMockService.suspend(id)
+  }
+
+  bulkCreate = async (dataList: RestaurantCreateRequestDto[]): Promise<ResponseDto<{ count: number }>> => {
+    return restaurantMockService.bulkCreate(dataList)
   }
 }
 
